@@ -1,0 +1,17 @@
+# secrets et environnements
+.env
+*.env
+!*.env.example
+env/
+.venv/
+# Python
+__pycache__/
+*.pyc
+# données locales
+data/
+*.sqlite
+*.log
+# sources tierces téléchargées (archives), les modules portés sont versionnés
+*.tar.gz
+*.zip
+.DS_Store
