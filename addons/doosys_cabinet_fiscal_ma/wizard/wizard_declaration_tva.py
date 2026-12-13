@@ -43,6 +43,19 @@ class WizardDeclarationTva(models.TransientModel):
             res['move_ids_context'] = [(6, 0, self._obligation_moves(obligation).ids)]
         return res
 
+    @api.onchange('regime')
+    def _onchange_regime(self):
+        # L'onchange d'origine vide la période ; depuis une obligation, on la repose (le formulaire déclenche
+        # l'onchange sur les valeurs par défaut).
+        super()._onchange_regime()
+        obligation = self._cabinet_obligation()
+        if obligation and obligation.period_start:
+            start = obligation.period_start
+            if self.regime == '2':
+                self.periode_trimestrielle = str((start.month - 1) // 3 + 1)
+            else:
+                self.periode_mensuelle = str(start.month)
+
     def action_generer_declaration(self):
         # Depuis une obligation, les factures viennent de la période (pas de la sélection de liste).
         obligation = self._cabinet_obligation()

@@ -15,7 +15,7 @@
 
                     <group string="Société &amp; Période">
                         <field name="company_id"/>
-                        <field name="annee"/>
+                        <field name="annee" options="{'enable_formatting': false}"/>
                         <field name="regime" widget="radio" options="{'horizontal': true}"/>
                         <field name="periode_mensuelle"
                                invisible="regime != '1'"
