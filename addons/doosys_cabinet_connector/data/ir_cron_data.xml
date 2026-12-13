@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_cabinet_sync" model="ir.cron">
+        <field name="name">Cabinet : synchronisation des bases clientes</field>
+        <field name="model_id" ref="model_cabinet_sync_endpoint"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync()</field>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

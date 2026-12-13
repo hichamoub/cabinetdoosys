@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_dossier_form_connector" model="ir.ui.view">
+        <field name="name">cabinet.dossier.form.connector</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="inherit_id" ref="doosys_cabinet.view_cabinet_dossier_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_sync_endpoints" type="object" class="oe_stat_button" icon="fa-refresh"
+                        invisible="mode in ('depot', 'gestion') and not sync_endpoint_count">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="sync_endpoint_count"/></span>
+                        <span class="o_stat_text">Connecteur</span>
+                    </div>
+                </button>
+            </div>
+            <field name="mode" position="after">
+                <field name="sync_state" invisible="sync_state == 'none'"
+                       decoration-danger="sync_state == 'error'" decoration-success="sync_state == 'ok'"/>
+                <field name="sync_last" invisible="sync_state == 'none'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

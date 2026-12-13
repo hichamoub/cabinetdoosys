@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="doosys_cabinet.Dashboard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_cabinet_dashboard')]" position="inside">
+            <div t-if="this.state.data and this.state.data.sync and this.state.data.sync.errors.length" class="alert alert-danger mt-3" role="alert">
+                <strong>Synchronisation en erreur :</strong>
+                <ul class="mb-0">
+                    <li t-foreach="this.state.data.sync.errors" t-as="e" t-key="e.id">
+                        <t t-out="e.dossier"/> — <t t-out="e.name"/> : <t t-out="e.error"/>
+                    </li>
+                </ul>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_sync_endpoint_form" model="ir.ui.view">
+        <field name="name">cabinet.sync.endpoint.form</field>
+        <field name="model">cabinet.sync.endpoint</field>
+        <field name="arch" type="xml">
+            <form string="Point de synchronisation">
+                <header>
+                    <button name="action_test_connection" type="object" string="Tester la connexion" class="btn-secondary"/>
+                    <button name="action_sync_now" type="object" string="Synchroniser maintenant" class="btn-primary"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="job_count" widget="statinfo" string="Exécutions"/>
+                        </button>
+                        <button name="action_view_maps" type="object" class="oe_stat_button" icon="fa-link">
+                            <field name="map_count" widget="statinfo" string="Correspondances"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <field name="last_error" nolabel="1"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="ex. Atlas Négoce — Odoo client"/></h1></div>
+                    <group>
+                        <group string="Dossier">
+                            <field name="active" invisible="1"/>
+                            <field name="dossier_id"/>
+                            <field name="company_id"/>
+                            <field name="direction"/>
+                            <field name="interval_hours"/>
+                            <field name="since_date"/>
+                        </group>
+                        <group string="Odoo du client">
+                            <field name="url" placeholder="http://doo6-ext1-odoo:8069"/>
+                            <field name="db"/>
+                            <field name="login"/>
+                            <field name="api_key_env" placeholder="CABINET_SYNC_KEY_ATLAS"/>
+                            <field name="api_key" password="True"/>
+                            <field name="remote_company_id"/>
+                            <field name="remote_company_name"/>
+                            <field name="remote_version"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Flux montants (client → cabinet)" name="up">
+                            <group>
+                                <group>
+                                    <field name="sync_partners"/>
+                                    <field name="sync_products"/>
+                                    <field name="sync_moves"/>
+                                </group>
+                                <group>
+                                    <field name="sync_payments"/>
+                                    <field name="sync_statements"/>
+                                    <field name="sync_attachments"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Flux descendants (cabinet → client)" name="down">
+                            <group>
+                                <group>
+                                    <field name="sync_coa"/>
+                                    <field name="sync_taxes"/>
+                                    <field name="sync_journals"/>
+                                </group>
+                                <group>
+                                    <field name="sync_down_partners"/>
+                                    <field name="sync_lock_dates"/>
+                                    <field name="sync_od"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Dernières exécutions" name="jobs">
+                            <field name="job_ids" readonly="1" limit="20">
+                                <list decoration-danger="state == 'error'" decoration-warning="state == 'warning'">
+                                    <field name="date_start"/>
+                                    <field name="flow"/>
+                                    <field name="state"/>
+                                    <field name="count_read"/>
+                                    <field name="count_created"/>
+                                    <field name="count_updated"/>
+                                    <field name="count_skipped"/>
+                                    <field name="count_error"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cabinet_sync_endpoint_list" model="ir.ui.view">
+        <field name="name">cabinet.sync.endpoint.list</field>
+        <field name="model">cabinet.sync.endpoint</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'error'" decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="dossier_id"/>
+                <field name="url"/>
+                <field name="db"/>
+                <field name="direction"/>
+                <field name="remote_version"/>
+                <field name="last_sync"/>
+                <field name="error_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_cabinet_sync_endpoint" model="ir.actions.act_window">
+        <field name="name">Connecteurs clients</field>
+        <field name="res_model">cabinet.sync.endpoint</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucun point de synchronisation</p>
+            <p>Reliez la base Odoo d'un client (pile dédiée, pile d'extension ou Odoo externe) au dossier du cabinet :
+               les factures, écritures, paiements et pièces remontent ; le plan comptable, les tiers validés, les dates de
+               verrouillage et les OD du cabinet descendent.</p>
+        </field>
+    </record>
+
+    <record id="view_cabinet_sync_job_list" model="ir.ui.view">
+        <field name="name">cabinet.sync.job.list</field>
+        <field name="model">cabinet.sync.job</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'error'" decoration-warning="state == 'warning'" create="false">
+                <field name="date_start"/>
+                <field name="endpoint_id"/>
+                <field name="dossier_id"/>
+                <field name="flow"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'error'"
+                       decoration-warning="state == 'warning'"/>
+                <field name="count_read"/>
+                <field name="count_created"/>
+                <field name="count_updated"/>
+                <field name="count_skipped"/>
+                <field name="count_error"/>
+                <field name="date_end"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cabinet_sync_job_form" model="ir.ui.view">
+        <field name="name">cabinet.sync.job.form</field>
+        <field name="model">cabinet.sync.job</field>
+        <field name="arch" type="xml">
+            <form string="Exécution" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="endpoint_id"/>
+                            <field name="dossier_id"/>
+                            <field name="flow"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="count_read"/>
+                            <field name="count_created"/>
+                            <field name="count_updated"/>
+                            <field name="count_skipped"/>
+                            <field name="count_error"/>
+                        </group>
+                    </group>
+                    <group string="Erreur" invisible="not error"><field name="error" nolabel="1"/></group>
+                    <group string="Journal"><field name="log" nolabel="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cabinet_sync_job" model="ir.actions.act_window">
+        <field name="name">Synchronisations</field>
+        <field name="res_model">cabinet.sync.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_cabinet_sync_map_list" model="ir.ui.view">
+        <field name="name">cabinet.sync.map.list</field>
+        <field name="model">cabinet.sync.map</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="endpoint_id"/>
+                <field name="model"/>
+                <field name="direction"/>
+                <field name="remote_id"/>
+                <field name="local_id"/>
+                <field name="remote_write_date"/>
+                <field name="hash" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <menuitem id="menu_cabinet_sync_jobs" name="Synchronisations" parent="doosys_cabinet.menu_cabinet_root"
+              action="action_cabinet_sync_job" sequence="45"/>
+    <menuitem id="menu_cabinet_sync_endpoints" name="Connecteurs clients" parent="doosys_cabinet.menu_cabinet_config"
+              action="action_cabinet_sync_endpoint" sequence="40"/>
+</odoo>

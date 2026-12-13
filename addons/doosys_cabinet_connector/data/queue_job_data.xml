@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="channel_cabinet_sync" model="queue.job.channel">
+        <field name="name">cabinet_sync</field>
+        <field name="parent_id" ref="queue_job.channel_root"/>
+    </record>
+    <record id="job_function_sync_run_direction" model="queue.job.function">
+        <field name="model_id" ref="model_cabinet_sync_endpoint"/>
+        <field name="method">run_direction</field>
+        <field name="channel_id" ref="channel_cabinet_sync"/>
+        <field name="retry_pattern" eval="{1: 120, 3: 900, 5: 3600}"/>
+    </record>
+</odoo>

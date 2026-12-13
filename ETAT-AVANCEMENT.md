@@ -152,3 +152,22 @@ curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
 - **Reste (paie)** : règles MA à valider par le cabinet (IR, frais pro, CNSS/AMO, ancienneté ; part patronale, heures sup, absences non
   couvertes), structure `PAIE_MA` par société (aujourd'hui `base.main_company`), comptes comptables des règles, déclarations CNSS /
   SIMPL-IR, vérification à l'écran. Partie « maître Tower » du lot 8 non commencée.
+
+## 2026-12-13 ~15:45 UTC — PAUSE demandée par l'utilisateur (lot 6 connecteur en cours)
+
+- `addons/doosys_cabinet_connector` **écrit mais non terminé, installé nulle part** (ni cab_demo ni cab_test) : modèles
+  `cabinet.sync.endpoint` / `.job` / `.map`, client JSON-RPC (`X-Odoo-Database`, Odoo 16 → 20), 12 flux (6 montants, 6 descendants),
+  queue_job (canal `root.cabinet_sync`, fonction `run_direction`), cron 30 min, vues, menu, bouton sur le dossier, alerte dashboard,
+  tests avec un client « distant » local (`tests/common.py`, seconde société = Odoo du client).
+- **Tests : 1 OK / 3 KO sur 4** (`-i l10n_ma,doosys_cabinet_connector --test-tags /doosys_cabinet_connector`, base `port_j` supprimée) :
+  1. `up_attachments` : `Invalid field 'datas' on 'ir.attachment'` → en Odoo 20 lire le contenu autrement (`raw` n'est pas lisible
+     en RPC ; vérifier `fields_get` de ir.attachment, sinon `/web/content/<id>` avec session).
+  2. `down_partners` : le tiers validé n'est pas créé chez le client → lire le `log` de l'exécution `down_partners` (erreur par
+     enregistrement consignée, le test a été durci pour l'afficher).
+  3. `test_04` : 6 écritures lues au lieu de 4 → l'exclusion `payment_id` / `statement_line_id` du flux `up_moves` ne s'applique pas
+     (vérifier `client.fields('account.move')` du client local) ; attendu : 3 créées + 1 erreur.
+- Après les tests : installer sur `cab_demo`, relier un vrai Odoo (`demo` d'odoodoosys, admin/admin, conteneur `odoo20` sur le réseau
+  `doosys-net` : `docker network connect doosys-net doo6-demo-odoo` le temps du test), importer les 20 factures (critère § 9), puis
+  `extension.yml` (RAM VPS limite : ~2,2 Go disponibles ; une 2e base dans la même pile reproduit la mécanique).
+- Autre session Claude : lot 5 identifiants (350d74d) et **lot 8 paie** (1f6cebd, 1703f03) poussés ; `doosys_cabinet` mis à jour sur
+  cab_demo et cab_test (doosys_ma_identifiers installé). Reste pour le lot 8 : Tower (maître).
