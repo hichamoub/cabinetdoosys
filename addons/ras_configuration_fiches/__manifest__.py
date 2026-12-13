@@ -9,9 +9,9 @@ Ce module ajoute les champs de configuration nécessaires à la gestion
 de la Retenue à la Source (RAS TVA) au Maroc.
 
 L'identifiant fiscal (IF) et l'ICE des fournisseurs et de la société sont
-ceux du module doosys_cabinet (champs ma_if / ma_ice sur le partenaire).
+ceux du module socle doosys_ma_identifiers (champs ma_if / ma_ice sur le partenaire).
     """,
-    'depends': ['base', 'account', 'product', 'doosys_cabinet'],
+    'depends': ['base', 'account', 'product', 'doosys_ma_identifiers'],
     'data': [
         'security/ir.access.csv',
         'data/ir_cron_data.xml',

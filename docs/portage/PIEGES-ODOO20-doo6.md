@@ -127,3 +127,20 @@
 - `odoo shell` hors processus web : wkhtmltopdf ne trouve pas les bundles CSS (`ContentNotFoundError` /
   `ConnectionRefusedError` selon `web.base.url`) ; le PDF est produit sans style.
 
+
+
+## Complément (socle doosys_ma_identifiers, installation sur l'Odoo 20 Doosys ; détails : docs/portage/2026-12-13-lot5-ma-identifiers.md)
+
+- Méthode `search=` d'un champ calculé : Odoo 20 réécrit `=` en `in` **et `!=` en `not in`** avant l'appel ; une méthode
+  qui ne traite que `=`/`!=`/`ilike` renvoie `[]` (aucune restriction) pour `not in` → tester les opérateurs négatifs.
+- Tests qui cherchent un montant formaté (« 610,000.00 ») : dépendent de la langue de l'utilisateur de test (fr_FR →
+  « 610 000,00 » avec espace insécable) → `env["res.lang"]._lang_get(env.user.lang).format("%.2f", v, grouping=True)` et
+  normaliser `\xa0`/`\u202f`. `res.lang._get_data()` renvoie un `LangData` sans `format`.
+- Tests OCA qui prennent `en_US` comme langue de référence (`mis_builder/tests/test_render.py`) : `res.lang.format` lève
+  « langue non installée » si `en_US` est désactivé → `_activate_lang("en_US")` dans `setUp`.
+- Installation sur une base servie par un serveur à workers : `ALTER TABLE` bloqué par les connexions poolées
+  (« canceling statement due to lock timeout ») → `pg_terminate_backend` sur la base juste avant `-i`.
+- `odoo shell` : les `data` d'un `report_action` gardent des `date` Python ; les rapports OCA attendent les chaînes du
+  client web (`strptime`) → `json.loads(json.dumps(data, default=str))` avant `_render_qweb_*`.
+- Un module de démonstration qui choisit « la société au plan MA » doit exclure celles qui ont de vraies écritures
+  comptabilisées (balance_doosys_demo 20.0.3.1.0), sinon il pollue une comptabilité réelle.

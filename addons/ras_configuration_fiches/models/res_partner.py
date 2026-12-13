@@ -6,7 +6,7 @@ class ResPartner(models.Model):
     _inherit = 'res.partner'
 
     # Identifiant fiscal (IF) et ICE : champs ma_if / ma_ice du module
-    # doosys_cabinet (page « Identifiants Maroc » de la fiche partenaire),
+    # doosys_ma_identifiers (page « Identifiants Maroc » de la fiche partenaire),
     # repris dans les déclarations de retenue à la source.
 
     # --- Type du fournisseur ---

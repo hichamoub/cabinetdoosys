@@ -15,13 +15,13 @@ Cœur de la plateforme doo6 pour cabinets d'expertise comptable au Maroc :
 * Types d'obligations et échéancier généré par dossier (TVA, acomptes et liasse IS, IR, CNSS/AMO, état 9421,
   rémunérations versées à des tiers, retenues à la source, taxe professionnelle, tenue mensuelle, AGO…).
 * Missions : projet par dossier, tâches créées automatiquement depuis les obligations, feuilles de temps.
-* Identifiants marocains sur les partenaires : ICE (identifiant natif Odoo), IF, RC, CNSS, TP.
+* Identifiants marocains sur les partenaires (ICE natif Odoo, IF, RC, CNSS, TP) : module socle doosys_ma_identifiers.
 * Groupes : Collaborateur, Chef de mission, Associé.
 """,
     'author': 'Doosys',
     'website': 'https://doo6.ma',
     'license': 'AGPL-3',
-    'depends': ['account', 'l10n_ma', 'project', 'hr_timesheet', 'contract', 'mail'],
+    'depends': ['account', 'l10n_ma', 'project', 'hr_timesheet', 'contract', 'mail', 'doosys_ma_identifiers'],
     'data': [
         'security/cabinet_security.xml',
         'security/ir.access.csv',

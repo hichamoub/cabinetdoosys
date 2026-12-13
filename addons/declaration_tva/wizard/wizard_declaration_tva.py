@@ -73,8 +73,11 @@ class WizardDeclarationTva(models.TransientModel):
     # ── Valeurs par défaut depuis le dossier cabinet de la société ────────
     @api.model
     def _dossier_defaults(self, company):
-        """Périodicité et régime TVA du dossier cabinet rattaché à la société (vide si aucun dossier)."""
-        dossier = company.cabinet_dossier_id if company else False
+        """Périodicité et régime TVA du dossier cabinet rattaché à la société (vide si aucun dossier,
+        ou si le module doosys_cabinet n'est pas installé : le champ res.company.cabinet_dossier_id vient de lui)."""
+        if not company or 'cabinet.dossier' not in self.env or 'cabinet_dossier_id' not in company._fields:
+            return {}
+        dossier = company.cabinet_dossier_id
         if not dossier:
             return {}
         vals = {}
@@ -252,7 +255,7 @@ class WizardDeclarationTva(models.TransientModel):
 
     # ── Helpers internes ──────────────────────────────────────────────────
     def _get_company_if(self):
-        """IF de la société = champ ma_if (doosys_cabinet) de son contact."""
+        """IF de la société = champ ma_if (doosys_ma_identifiers) de son contact."""
         return (self.company_id.partner_id.ma_if or '').strip()
 
     def _reopen_wizard(self):

@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
 
             <!-- L'IF et l'ICE sont saisis dans la page « Identifiants Maroc »
-                 (champs ma_if / ma_ice du module doosys_cabinet). -->
+                 (champs ma_if / ma_ice du module doosys_ma_identifiers). -->
 
             <notebook position="inside">
                 <page string="RAS" name="ras_page">

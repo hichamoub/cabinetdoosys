@@ -12,22 +12,6 @@
                     <field name="cabinet_dossier_count" widget="statinfo" string="Dossiers"/>
                 </button>
             </div>
-            <page name="sales_purchases" position="before">
-                <page string="Identifiants Maroc" name="cabinet_ma_ids" invisible="not is_company">
-                    <group>
-                        <group>
-                            <field name="ma_ice"/>
-                            <field name="ma_if"/>
-                            <field name="ma_rc"/>
-                            <field name="ma_rc_city"/>
-                        </group>
-                        <group>
-                            <field name="ma_cnss"/>
-                            <field name="ma_tp"/>
-                        </group>
-                    </group>
-                </page>
-            </page>
         </field>
     </record>
 </odoo>

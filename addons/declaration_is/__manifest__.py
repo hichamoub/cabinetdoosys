@@ -12,12 +12,12 @@
 
         Portage Odoo 18 → Odoo 20 (plateforme doo6) : les valeurs ne sont plus lues dans le
         gabarit de tableur Enterprise mais dans les rapports mis_builder (service
-        balance.doosys.cgnc) ; l'identifiant fiscal vient du module cœur doosys_cabinet
+        balance.doosys.cgnc) ; l'identifiant fiscal vient du module socle doosys_ma_identifiers
         (res.partner.ma_if de la société).
     """,
     'author': 'Khadija, Doosys',
     'website': 'https://doo6.ma',
-    'depends': ['account', 'balance_doosys', 'doosys_cabinet'],
+    'depends': ['account', 'balance_doosys', 'doosys_ma_identifiers'],
     'data': [
         'security/ir.access.csv',
         'wizard/declaration_is_wizard_views.xml',

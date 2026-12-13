@@ -12,12 +12,12 @@
         - Marquage automatique des factures déclarées
 
         Portage Odoo 18 → Odoo 20 (plateforme doo6) : les identifiants marocains (IF, ICE) viennent du module
-        cœur doosys_cabinet (res.partner.ma_if / ma_ice) ; le dossier cabinet de la société fournit la
-        périodicité et le régime TVA par défaut de l'assistant.
+        socle doosys_ma_identifiers (res.partner.ma_if / ma_ice) ; si doosys_cabinet est installé, le dossier
+        cabinet de la société fournit la périodicité et le régime TVA par défaut de l'assistant.
     """,
     'author': 'Custom nikouri, Doosys',
     'website': 'https://doo6.ma',
-    'depends': ['account', 'doosys_cabinet'],
+    'depends': ['account', 'doosys_ma_identifiers'],
     'data': [
         'security/ir.access.csv',
         'views/account_move_views.xml',

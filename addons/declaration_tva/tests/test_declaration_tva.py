@@ -217,7 +217,9 @@ class TestDeclarationTva(AccountTestInvoicingCommon):
 
     def test_04_dossier_cabinet_defaults_regime_debit_trimestriel(self):
         """Société rattachée à un dossier cabinet : périodicité trimestrielle et régime débit par défaut."""
-        dossier = self.env['cabinet.dossier'].create({
+        if 'cabinet.dossier' not in self.env:
+            self.skipTest("doosys_cabinet non installé : pas de dossier cabinet (défauts régime/périodicité non testables)")
+        dossier = self.env['cabinet.dossier'].sudo().create({  # le test n'est pas dans les groupes cabinet
             'name': 'Dossier test TVA',
             'partner_id': self.company.partner_id.id,
             'company_id': self.company.id,

@@ -12,11 +12,21 @@ _logger = logging.getLogger(__name__)
 DEMO_COMPANY_NAME = "Démo CGNC (Maroc)"
 
 
+def _has_real_moves(env, company):
+    """Une société qui a déjà des écritures comptabilisées tient une vraie comptabilité : on n'y pose
+    jamais le jeu de démonstration (sauf si ces écritures sont celles de la démo, cas de la réinstallation)."""
+    moves = env["account.move"].sudo().search([("company_id", "=", company.id), ("state", "=", "posted")], limit=1)
+    return bool(moves) and not cgnc_demo.demo_moves(env, company)
+
+
 def _demo_company(env):
     company = env.company
-    if company.chart_template == "ma":
+    if company.chart_template == "ma" and not _has_real_moves(env, company):
         return company
-    company = env["res.company"].search([("chart_template", "=", "ma")], limit=1)
+    for company in env["res.company"].search([("chart_template", "=", "ma")]):
+        if not _has_real_moves(env, company):
+            return company
+    company = env["res.company"].search([("name", "=", DEMO_COMPANY_NAME)], limit=1)
     if company:
         return company
     company = env["res.company"].create({

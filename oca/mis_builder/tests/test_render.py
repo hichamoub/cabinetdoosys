@@ -13,6 +13,8 @@ class TestRendering(common.TransactionCase):
         super().setUp()
         self.style_obj = self.env["mis.report.style"]
         self.kpi_obj = self.env["mis.report.kpi"]
+        # en_US peut être désactivé sur une base en français : la langue de référence du test doit être active
+        self.env["res.lang"]._activate_lang("en_US")
         self.style = self.style_obj.create(dict(name="teststyle"))
         self.lang = (
             self.env["res.lang"]

@@ -213,7 +213,10 @@ class TestRasDeclaration(RasCommon):
         self.assertIn("Q-2026-0425-001", texte)
         self.assertIn("03/2026", texte)
         self.assertIn(">75</span>%", texte)
-        self.assertIn("1,500.00", texte)
+        # montant formaté dans la langue de l'utilisateur (en_US « 1,500.00 », fr_FR « 1 500,00 »)
+        lang = self.env["res.lang"]._lang_get(self.env.user.lang or "en_US")
+        normalize = lambda t: t.replace("\xa0", " ").replace("\u202f", " ")
+        self.assertIn(normalize(lang.format("%.2f", 1500.0, grouping=True)), normalize(texte))
         self.assertEqual(texte.count("<!DOCTYPE html>"), 1)
         contenu, type_contenu = Report._render_qweb_pdf(
             'ras_declaration.action_report_ras_attestation', declaration.ids)

@@ -15,7 +15,7 @@ class RasCommon(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
-        # IF / ICE de la société : champs doosys_cabinet de son partenaire
+        # IF / ICE de la société : champs doosys_ma_identifiers de son partenaire
         cls.company.partner_id.write({
             'ma_if': '40123456',
             'ma_ice': '001234567000062',

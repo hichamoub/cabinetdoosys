@@ -6,7 +6,7 @@ class ResCompany(models.Model):
 
     # Identifiant fiscal de la société, repris dans les déclarations de
     # retenue à la source : c'est l'IF du partenaire de la société
-    # (champ ma_if du module doosys_cabinet, qui porte aussi l'ICE ma_ice).
+    # (champ ma_if du module doosys_ma_identifiers, qui porte aussi l'ICE ma_ice).
     ras_identifiant_fiscal = fields.Char(
         string="Identifiant fiscal (IF)",
         related='partner_id.ma_if',

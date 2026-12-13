@@ -247,7 +247,12 @@ class TestBilanCpcWizard(CgncCase):
         for label in ("Frais préliminaires", "Banques, TG et CCP", "Capital social ou personnel (1)",
                       "Ventes de marchandises (en l'état)", "CAPACITÉ D'AUTOFINANCEMENT"):
             self.assertIn(label, html)
-        self.assertIn("610,000.00", html.replace("\xa0", ","))
+        # montant formaté dans la langue de l'utilisateur (en_US « 610,000.00 », fr_FR « 610 000,00 ») ;
+        # les espaces insécables (\xa0, \u202f) sont ramenées à une espace simple des deux côtés
+        lang = self.env["res.lang"]._lang_get(self.env.user.lang or "en_US")
+        expected = lang.format("%.2f", 610000.0, grouping=True)
+        normalize = lambda t: t.replace("\xa0", " ").replace("\u202f", " ")
+        self.assertIn(normalize(expected), normalize(html))
         xlsx = self.env["ir.actions.report"]._render("mis_builder.xls_export", instances.ids, data={"dummy": True})
         self.assertEqual(xlsx[1], "xlsx")
         wb = openpyxl.load_workbook(io.BytesIO(xlsx[0]), data_only=True)
