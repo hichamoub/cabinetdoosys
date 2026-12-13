@@ -1,6 +1,6 @@
 # État d'avancement — plateforme experts-comptables doo6.ma
 
-Dernière mise à jour : 2026-12-13 après-midi (session Claude Code), lot 1 terminé. Sections datées en bas de fichier, la plus récente en dernier. Lire d'abord `docs/CONCEPTION.md`, puis ce fichier.
+Dernière mise à jour : 2026-12-13 fin d'après-midi (session Claude Code), lot 5 terminé, lot 6 entamé (gestion). Sections datées en bas de fichier, la plus récente en dernier. Lire d'abord `docs/CONCEPTION.md`, puis ce fichier.
 
 ## Fait
 - 13/12 : vérification de l'existant (aucun projet cabinet comptable ; packs fiscaux Doosys trouvés sur GitLab : `doosys1/balance_doosys`, `doosys1/ras`, `doosys_commun/teledeclaration`).
@@ -34,7 +34,11 @@ Lot 0 Socle → 1 Communautaire → 2 Cœur → 3 Pièces + OCR → 4 Portail �
 
 ## Points en attente de l'utilisateur
 - Accès DNS `doo6.ma` (wildcard, Let's Encrypt).
-- Confirmer avec l'auteur de `balance_doosys` la bascule `documents_spreadsheet` → `mis_builder`.
+- Confirmer avec l'auteur de `balance_doosys` la bascule `documents_spreadsheet` → `mis_builder` (faite, 19 tests ; voir les
+  doutes métier listés dans `docs/portage/2026-12-13-lot5-balance-is.md` : Net = Brut + |amort.|, Résultat courant = III + V,
+  6 cellules N-1 alignées sur N).
+- `declaration_tva` : un `rd` par facture au premier taux de taxe, factures non payées en régime encaissement → à valider métier.
+- `ras_*` : règles de retenue (taux, assiette, paiements partiels) non validées par un fiscaliste.
 
 ## Commandes utiles
 ```bash
@@ -95,3 +99,39 @@ curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
    committées, `installable=False` tant que la version reste 18.0), écrire `doosys_fiscal_ma_etats`, bascule `balance_doosys` → mis_builder.
 2. Lot 6 : installer/tester `doosys_cabinet_gestion` sur `cab_test`, puis `doosys_cabinet_connector` + `extension.yml`.
 3. Lot 7 IA (le conteneur `mcp` de la pile demo est marqué unhealthy : à regarder en ouvrant le lot), lot 8 Tower + paie.
+
+## 2026-12-13 fin d'après-midi — lot 5 terminé, lot 6 entamé, correctifs transverses
+
+- **Lot 5 Fiscal MA terminé** (3 agents en parallèle, vérifiés par rejeu des tests) :
+  - `addons/declaration_tva` (SIMPL-TVA, ZIP XML, 7 tests), `addons/ras_configuration_fiches` + `ras_payment` + `ras_declaration`
+    (retenues à la source au paiement + fichier de déclaration, 22 tests), `addons/balance_doosys` + `balance_doosys_demo` (Bilan
+    actif/passif, CPC, ESG, T04 CGNC sur **mis_builder**, 206 KPI générés depuis `cgnc_rubriques.py`, PDF/XLSX, 13 tests) et
+    `addons/declaration_is` (liasse SIMPL-IS lue dans mis_builder, 6 tests). Comptes rendus : `docs/portage/2026-12-13-lot5-*.md`.
+  - **Pont `doosys_cabinet_fiscal_ma`** (auto-install) : les types d'obligation TVA_M / TVA_T / RAS_M / IS_LIASSE portent l'action de leur
+    assistant ; « Préparer la déclaration » sur une obligation ouvre l'assistant **pré-rempli** (société, période, régime du dossier,
+    factures de la période) ; le fichier généré (ZIP) est attaché à l'obligation, qui passe « En cours », avec boutons d'accès aux
+    déclarations. 5 tests ; **vérifié dans le navigateur sur `cab_demo`** (Playwright) : TVA novembre 2026 d'Atlas Négoce générée et
+    confirmée, obligation en cours avec PJ ; assistant liasse IS pré-rempli sur l'exercice 2026.
+  - Non porté : `custom_company_ma` (l'IF vient de `res.partner.ma_if`). `doosys_fiscal_ma_etats` prévu au § 9 n'a plus d'objet :
+    les états sont ceux de `balance_doosys`.
+- **Lot 6 (partie gestion)** : `doosys_cabinet_gestion` testé (3 tests) et installé sur `cab_demo`. Reste le connecteur
+  `doosys_cabinet_connector` + `extension.yml`.
+- **Correctifs transverses** :
+  - Sécurité : les lignes `ir.access` « base.group_user + domaine société » ouvraient cabinet.dossier / obligation / pièce / revue à tous
+    les internes (les droits sont l'union des lignes). Supprimées, domaine reporté sur les lignes des groupes du cabinet (de18716).
+  - MCP (`doo6/ai`) : avec plusieurs bases, `/jsonrpc` renvoie 404 sans en-tête `X-Odoo-Database` → ajouté dans `odoo_rpc.py` ;
+    `/health` OK (liste des bases hors `nextcloud`).
+  - **Dépôt** : `.gitignore` ignorait tous les dossiers `data/` et `static/src/` des modules (0 fichier de données versionné jusqu'à
+    e0fb696). Règles limitées à la racine, 216 fichiers ajoutés. Un clone antérieur ne pouvait pas installer les modules.
+  - `ras_payment` : taxes RAS créées par fonction pour chaque société à plan comptable (le XML sur `base.main_company` échouait sur
+    base vierge : `country_id` obligatoire). Installation complète vérifiée sur base vierge (`-i l10n_ma,doosys_cabinet_fiscal_ma`).
+  - Portail : zone de dépôt portée de `publicWidget` (disparu en 20) vers `@web/public/interaction`.
+- **Autre session Claude en parallèle** (« Tâches en cours ») : ses agents extraient les identifiants marocains dans un module socle
+  `doosys_ma_identifiers` (dont dépendront `declaration_tva`, `declaration_is`, `ras_configuration_fiches`, `doosys_cabinet`) et
+  portent la paie OCA (`oca/payroll*`, lot 8). Non committé à l'heure de cette note ; `test_04` de declaration_tva doit recevoir le
+  groupe `group_cabinet_chef` (message envoyé).
+- Bases : `demo`, `cab_demo` (admin / admin ; modules cabinet + gestion + fiscal installés), `cab_test` ; bases `port_*` supprimées.
+
+### Reprise (ordre)
+1. Lot 6 : `doosys_cabinet_connector` + `extension.yml` (synchro 2 bases, 20 factures importées depuis l'Odoo `demo` d'odoodoosys).
+2. Lot 7 Plateforme IA (service `mcp` réparé ; outils cabinet à écrire), lot 8 Tower (+ paie en cours côté autre session).
