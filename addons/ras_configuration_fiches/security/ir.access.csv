@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ras_categorie_remuneration_user,ras.categorie.remuneration user,ras.categorie.remuneration,base.group_user,r,
+access_ras_categorie_remuneration_manager,ras.categorie.remuneration manager,ras.categorie.remuneration,account.group_account_manager,crud,
+access_ras_motif_exclusion_user,ras.motif.exclusion user,ras.motif.exclusion,base.group_user,r,
+access_ras_motif_exclusion_manager,ras.motif.exclusion manager,ras.motif.exclusion,account.group_account_manager,crud,

@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ras_declaration_wizard,ras.declaration.wizard,ras.declaration.wizard,account.group_account_invoice,crud,
+access_ras_declaration_user,ras.declaration user,ras.declaration,account.group_account_invoice,r,
+access_ras_declaration_manager,ras.declaration manager,ras.declaration,account.group_account_manager,crud,
+access_ras_attestation_wizard,ras.attestation.wizard,ras.attestation.wizard,account.group_account_invoice,crud,

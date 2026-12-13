@@ -75,3 +75,18 @@
 - Paiement en test : `account.payment.register` avec `active_model/active_ids` puis `_create_payments()` ; retrouvé par `move._get_reconciled_payments()`.
 - Le conteneur ne peut pas écrire dans `/mnt/addons` (bind mount) : un script `odoo shell` écrit dans `/tmp` puis `docker cp`. Détails : `docs/portage/2026-12-13-lot5-declaration_tva.md`.
 - `ir.attachment.create({'datas': b64})` échoue (`AssertionError: _check_contents should handle that`) → passer `raw` (octets) ; une valeur `Binary` lue est un `BinaryValue` : `rec.champ.content` donne les octets.
+
+## Complément (portage RAS, lot 5 ; détails : docs/portage/2026-12-13-lot5-ras.md)
+
+- `company_registry` n'est plus dans `base.view_partner_form` ni `base.view_company_form` : tout xpath dessus casse. Les identifiants (ICE…) vivent dans `res.partner.additional_identifiers` ; l'ICE est **validé** (stdnum `ma.ice`, clé mod 97) → dans les tests utiliser un ICE valide (`001561191000066`, `001234567000062`, `009876543000016`).
+- `res.partner.title` a disparu : un `t-field="partner.title.name"` fait planter le rapport (`'res.partner' object has no attribute 'title'`).
+- Champ `Binary` : écrire des `bytes` base64 lève `TypeError: use BinaryValue instead of bytes` → `b64encode(...).decode()` (chaîne) ou `BinaryValue` ; lecture : `.content` (octets bruts).
+- Vue `search` : `<group expand="0" string="…">` refusé par le RNG (`expand` **et** `string`) → `<group>` nu.
+- Deux champs d'un même modèle avec le même libellé = WARNING à l'installation (« Two fields … have the same label ») → libellés distincts (`string=`).
+- `web.basic_layout` appelle lui‑même `web.html_container` : à l'intérieur d'un `html_container`, il produit un second `<!DOCTYPE html>` imbriqué → poser directement `<div class="article" t-att-data-oe-model t-att-data-oe-id>` (attributs nécessaires au découpage PDF par enregistrement).
+- `--test-tags /module` ne joue que les tests des modules **installés ou mis à jour dans la commande** : `-u <module racine>` (ex. `ras_configuration_fiches`) met à jour la chaîne descendante et fait tourner les tests des trois modules.
+- Tests avec plan comptable localisé : `AccountTestInvoicingCommon` + décorateurs `@AccountTestInvoicingCommon.setup_country('ma')` et `@…setup_chart_template('ma')` sur `setUpClass` → société MA avec `l10n_ma` chargé par `try_loading`, donc les hooks `_post_load_data` des modules s'exécutent (bon banc d'essai pour les données créées au chargement du plan).
+- `_render_qweb_pdf` en mode test renvoie le HTML (`('…', 'html')`) ; `with_context(force_report_rendering=True)` force wkhtmltopdf (les 404 d'assets `/web/assets/...` sur le port de test sont sans effet, le PDF sort).
+- `account.payment.state` vaut `reconciled` après rapprochement (plus `paid`).
+- `account.payment.register.payment_difference_handling` ne dépend que de `early_payment_discount_mode` : une valeur écrite par code (`'reconcile'`) n'est pas écrasée au recalcul de `amount`.
+

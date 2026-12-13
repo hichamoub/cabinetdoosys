@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="paperformat_ras_attestation" model="report.paperformat">
+        <field name="name">Attestation RAS (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">15</field>
+        <field name="margin_right">15</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ras_attestation" model="ir.actions.report">
+        <field name="name">Attestation RAS</field>
+        <field name="model">ras.declaration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ras_declaration.report_ras_attestation</field>
+        <field name="print_report_name">'Attestation RAS %s-%s' % (object.annee, object.periode)</field>
+        <field name="paperformat_id" ref="paperformat_ras_attestation"/>
+    </record>
+
+    <template id="report_ras_attestation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="societe" t-value="doc.company_id"/>
+                <t t-set="devise" t-value="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                <t t-foreach="doc.attestation_par_fournisseur()" t-as="groupe">
+                    <t t-set="fournisseur" t-value="groupe['partner']"/>
+                    <!-- Une attestation (page) par fournisseur. Odoo 20 : web.basic_layout
+                         appelle lui-même web.html_container, on pose donc directement
+                         l'article (les attributs data-oe-* servent au découpage PDF). -->
+                    <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id"
+                         t-att-style="'page-break-after: always;' if not groupe_last else None">
+                        <div class="page" style="font-family:Arial, sans-serif; font-size:12px;">
+
+                            <!-- En-tête de l'entreprise -->
+                            <div style="border-bottom:1px solid #333; padding-bottom:6px; margin-bottom:12px;">
+                                <div><strong t-field="societe.name"/></div>
+                                <div>Adresse du siège social :
+                                    <span t-out="', '.join(filter(None, [societe.street, societe.street2, societe.zip, societe.city, societe.country_id.name]))"/>
+                                </div>
+                                <div>Identifiant Fiscal (IF) :&#160;<span t-field="societe.partner_id.ma_if"/>
+                                    | ICE :&#160;<span t-field="societe.partner_id.ma_ice"/></div>
+                            </div>
+
+                            <p style="font-size:16px; font-weight:bold; margin-top:10px;">Objet : Attestation de retenue à la source au titre&#160;<span t-out="doc._titre_type_ras()"/></p>
+                            <p>Fait à <span t-out="societe.city"/>, le
+                                <span t-out="doc._date_en_lettres(context_timestamp(datetime.datetime.now()).date())"/></p>
+
+                            <p>Nous soussignés, <strong t-field="societe.name"/>, certifions par la présente
+                                avoir procédé, au titre de l'année <span t-out="doc.annee"/>, à la retenue à la source sur les paiements effectués au profit
+                                de notre fournisseur ci-dessous désigné, conformément à la législation
+                                fiscale en vigueur au Maroc.</p>
+
+                            <!-- 1. Fournisseur -->
+                            <div style="font-size:14px; font-weight:bold; margin-top:16px; margin-bottom:6px;">Informations sur le Fournisseur</div>
+                            <ul>
+                                <!-- Odoo 20 : plus de champ res.partner.title -->
+                                <li>Raison sociale :&#160;<span t-field="fournisseur.name"/></li>
+                                <li>Identifiant Fiscal (IF) :&#160;<span t-field="fournisseur.ma_if"/></li>
+                                <li t-if="fournisseur.ma_ice">ICE :&#160;<span t-field="fournisseur.ma_ice"/></li>
+                            </ul>
+
+                            <!-- 2. Détail -->
+                            <div style="font-size:14px; font-weight:bold; margin-top:16px; margin-bottom:6px;">Détails des opérations et de la Retenue à la Source (RAS)</div>
+                            <p>Voici le détail de la retenue opérée sur la (les) facture(s) concernée(s) :</p>
+                            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                                <thead>
+                                    <tr>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:left;">Opération</th>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:center;">Mois de paiement</th>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:right;">Base de calcul</th>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:center;">Taux RAS</th>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:right;">Montant RAS</th>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:center;">Date versement RAS</th>
+                                        <th style="border:1px solid #444; padding:4px; background:#eee; text-align:center;">Réf. Versement DGI</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="groupe['lignes']" t-as="ligne">
+                                        <td style="border:1px solid #444; padding:4px;" t-out="ligne['operation']"/>
+                                        <td style="border:1px solid #444; padding:4px; text-align:center;" t-out="ligne['mois_paiement']"/>
+                                        <td style="border:1px solid #444; padding:4px; text-align:right;" t-out="ligne['base_calcul']" t-options='{"widget": "float", "precision": 2}'/>
+                                        <td style="border:1px solid #444; padding:4px; text-align:center;"><span t-out="'%g' % ligne['taux_ras']"/>%</td>
+                                        <td style="border:1px solid #444; padding:4px; text-align:right;" t-out="ligne['montant_ras']" t-options='{"widget": "float", "precision": 2}'/>
+                                        <td style="border:1px solid #444; padding:4px; text-align:center;"><span t-field="doc.date_reversement"/></td>
+                                        <td style="border:1px solid #444; padding:4px; text-align:center;"><span t-field="doc.reference_quittance"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p style="margin-top:16px;">La présente attestation est délivrée à la demande de l'intéressé pour servir et valoir ce que de droit.</p>
+
+                            <div style="margin-top:30px; margin-left:55%; text-align:center;">
+                                <strong t-out="societe.name.upper()"/>
+                            </div>
+
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

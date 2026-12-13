@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_move_ras_wizard,account.move.ras.wizard,account.move.ras.wizard,account.group_account_invoice,crud,
+access_account_move_ras_wizard_line,account.move.ras.wizard.line,account.move.ras.wizard.line,account.group_account_invoice,crud,
+access_account_payment_register_ras,account.payment.register.ras,account.payment.register.ras,account.group_account_invoice,crud,
