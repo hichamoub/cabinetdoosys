@@ -147,6 +147,12 @@ class AccountTax(models.Model):
         return tax, True
 
     @api.model
+    def _ras_installer_taxes_par_defaut(self):
+        """À l'installation : taxes RAS par défaut pour chaque société dont le plan comptable est chargé."""
+        for company in self.env['res.company'].sudo().search([('chart_template', '!=', False)]):
+            self.sudo()._ras_create_default_taxes(company)
+
+    @api.model
     def _ras_get_or_create_export_tax(self, company, taux):
         """Taxe RAS Non-résident au taux donné (créée si absente)."""
         return self._ras_get_or_create_tax(company, 'export', taux)

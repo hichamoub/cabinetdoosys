@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mt_piece_to_validate" model="mail.message.subtype">
+        <field name="name">Pièce à valider</field>
+        <field name="res_model">cabinet.piece</field>
+        <field name="default" eval="True"/>
+        <field name="description">Une proposition d'écriture attend la validation du collaborateur.</field>
+    </record>
+</odoo>

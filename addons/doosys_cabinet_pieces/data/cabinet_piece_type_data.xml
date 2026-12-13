@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ptype_achat" model="cabinet.piece.type">
+        <field name="code">achat</field><field name="name">Facture d'achat</field><field name="sequence">10</field>
+        <field name="kind">achat</field><field name="engine">tesseract</field><field name="move_type">in_invoice</field>
+    </record>
+    <record id="ptype_vente" model="cabinet.piece.type">
+        <field name="code">vente</field><field name="name">Facture de vente</field><field name="sequence">20</field>
+        <field name="kind">vente</field><field name="engine">tesseract</field><field name="move_type">out_invoice</field>
+    </record>
+    <record id="ptype_banque" model="cabinet.piece.type">
+        <field name="code">banque</field><field name="name">Relevé bancaire</field><field name="sequence">30</field>
+        <field name="kind">banque</field><field name="engine">none</field><field name="auto_propose" eval="False"/>
+        <field name="expected_monthly" eval="True"/>
+        <field name="description">Importé via les relevés bancaires (CSV/XLSX/OFX) ; la pièce PDF sert d'archive.</field>
+    </record>
+    <record id="ptype_caisse" model="cabinet.piece.type">
+        <field name="code">caisse</field><field name="name">Brouillard de caisse</field><field name="sequence">40</field>
+        <field name="kind">caisse</field><field name="engine">tesseract</field><field name="auto_propose" eval="False"/>
+    </record>
+    <record id="ptype_frais" model="cabinet.piece.type">
+        <field name="code">frais</field><field name="name">Note de frais / ticket</field><field name="sequence">50</field>
+        <field name="kind">frais</field><field name="engine">tesseract+llm</field><field name="move_type">in_invoice</field>
+    </record>
+    <record id="ptype_social" model="cabinet.piece.type">
+        <field name="code">social</field><field name="name">Social (bulletins, CNSS)</field><field name="sequence">60</field>
+        <field name="kind">social</field><field name="engine">none</field><field name="auto_propose" eval="False"/>
+    </record>
+    <record id="ptype_fiscal" model="cabinet.piece.type">
+        <field name="code">fiscal</field><field name="name">Fiscal (avis, quittances, déclarations)</field><field name="sequence">70</field>
+        <field name="kind">fiscal</field><field name="engine">none</field><field name="auto_propose" eval="False"/>
+    </record>
+    <record id="ptype_juridique" model="cabinet.piece.type">
+        <field name="code">juridique</field><field name="name">Juridique (statuts, PV, contrats)</field><field name="sequence">80</field>
+        <field name="kind">juridique</field><field name="engine">none</field><field name="auto_propose" eval="False"/>
+    </record>
+    <record id="ptype_autre" model="cabinet.piece.type">
+        <field name="code">autre</field><field name="name">Autre</field><field name="sequence">90</field>
+        <field name="kind">autre</field><field name="engine">tesseract</field><field name="auto_propose" eval="False"/>
+    </record>
+</odoo>

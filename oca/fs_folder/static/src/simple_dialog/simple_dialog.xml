@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+  <t t-name="fs_folder.SimpleDialog">
+        <Dialog
+            size="'md'"
+            title="this.props.title"
+            modalRef="this.modalRef"
+            contentClass="'o_field_widget'"
+        >
+            <p t-out="this.props.body" class="text-prewrap" />
+            <input
+                t-ref="this.inputRef"
+                class="o_input"
+                style="outline: none"
+                t-att-value="this.props.value"
+                placeholder="Folder Name"
+            />
+            <t t-set-slot="footer">
+                <button
+                    class="btn"
+                    t-att-class="this.props.confirmClass"
+                    t-on-click="this._confirm"
+                    t-out="this.props.confirmLabel"
+                />
+                <button
+                    t-if="this.props.cancel"
+                    class="btn btn-secondary"
+                    t-on-click="this._cancel"
+                    t-out="this.props.cancelLabel"
+                />
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

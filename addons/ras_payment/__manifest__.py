@@ -8,7 +8,6 @@
     'depends': ['account', 'ras_configuration_fiches'],
     'data': [
         'security/ir.access.csv',
-        'data/account_tax_data.xml',
         'data/ras_compte_data.xml',
         'views/account_tax_views.xml',
         'views/ras_tax_menu_views.xml',

@@ -1,0 +1,8 @@
+.o_cab_dropzone {
+    border: 2px dashed var(--bs-border-color, #ccc); border-radius: .5rem; padding: 2rem; text-align: center; cursor: pointer;
+    transition: background .15s;
+    &.o_cab_dragover { background: rgba(var(--bs-primary-rgb), .08); border-color: var(--bs-primary); }
+    input[type=file] { display: none; }
+}
+.o_cab_kpi { .o_cab_kpi_value { font-size: 1.6rem; font-weight: 700; } }
+.o_cab_nav .nav-link.active { font-weight: 600; }

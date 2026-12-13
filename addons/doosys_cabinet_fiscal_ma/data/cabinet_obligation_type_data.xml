@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Les types d'obligation sont en noupdate dans doosys_cabinet : l'action de déclaration est posée par une fonction,
+         exécutée à l'installation et à chaque mise à jour du module. -->
+    <function model="cabinet.obligation.type" name="_fiscal_ma_link_declaration_actions"/>
+</odoo>

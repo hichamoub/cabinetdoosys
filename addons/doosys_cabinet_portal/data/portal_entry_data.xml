@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="portal_cabinet" model="portal.entry">
+        <field name="name">Mon cabinet</field>
+        <field name="description">Situation, dépôt de pièces, échéances et documents de votre cabinet comptable</field>
+        <field name="url">/my/cabinet</field>
+        <field name="image" type="bytes" file="doosys_cabinet_portal/static/description/icon.png"/>
+        <field name="placeholder_count">cabinet_dossier_count</field>
+        <field name="category">common_category</field>
+        <field name="sequence" eval="5"/>
+    </record>
+</odoo>

@@ -1,0 +1,3343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FICHIER GÉNÉRÉ par tools/gen_mis_report_xml.py depuis cgnc_rubriques.py : ne pas éditer à la main. -->
+<odoo>
+
+    <!-- Bilan actif (CGNC) (feuille 18.0 « Bilan Actif », tableau DGI 2) -->
+    <record id="mis_report_bilan_actif" model="mis.report">
+        <field name="name">Bilan actif (CGNC)</field>
+        <field name="description">Gabarit CGNC Doosys, généré depuis cgnc_rubriques.py (feuille « Bilan Actif » du classeur Bilan/CPC 18.0).</field>
+        <field name="style_id" ref="style_cgnc_report"/>
+    </record>
+    <record id="subkpi_ba_brut" model="mis.report.subkpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">brut</field>
+        <field name="description">Brut</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="subkpi_ba_amort" model="mis.report.subkpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">amort</field>
+        <field name="description">Amortissements et provisions</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="subkpi_ba_net" model="mis.report.subkpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">net</field>
+        <field name="description">Net</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="kpi_ba7" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba7</field>
+        <field name="description">IMMOBILISATIONS EN NON VALEURS (A)</field>
+        <field name="sequence">70</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba8 + ba9 + ba10</field>
+    </record>
+    <record id="kpi_ba8" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba8</field>
+        <field name="description">Frais préliminaires</field>
+        <field name="sequence">80</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba8_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba8"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[211%]</field>
+    </record>
+    <record id="kpi_ba8_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba8"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2811%]</field>
+    </record>
+    <record id="kpi_ba8_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba8"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[211%] - balp[2811%]</field>
+    </record>
+    <record id="kpi_ba9" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba9</field>
+        <field name="description">Charges à répartir sur plusieurs exercices</field>
+        <field name="sequence">90</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba9_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba9"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[212%]</field>
+    </record>
+    <record id="kpi_ba9_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba9"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2812%]</field>
+    </record>
+    <record id="kpi_ba9_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba9"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[212%] - balp[2812%]</field>
+    </record>
+    <record id="kpi_ba10" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba10</field>
+        <field name="description">Primes de remboursement des obligations</field>
+        <field name="sequence">100</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba10_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba10"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[213%]</field>
+    </record>
+    <record id="kpi_ba10_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba10"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2813%]</field>
+    </record>
+    <record id="kpi_ba10_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba10"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[213%] - balp[2813%]</field>
+    </record>
+    <record id="kpi_ba11" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba11</field>
+        <field name="description">IMMOBILISATIONS INCORPORELLES (B)</field>
+        <field name="sequence">110</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba12 + ba13 + ba14 + ba15</field>
+    </record>
+    <record id="kpi_ba12" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba12</field>
+        <field name="description">Immobilisations en recherche et développement</field>
+        <field name="sequence">120</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba12_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba12"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[221%]</field>
+    </record>
+    <record id="kpi_ba12_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba12"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2821%] - balp[2921%]</field>
+    </record>
+    <record id="kpi_ba12_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba12"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[221%] - balp[2821%] - balp[2921%]</field>
+    </record>
+    <record id="kpi_ba13" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba13</field>
+        <field name="description">Brevets, marques, droits et valeurs similaires</field>
+        <field name="sequence">130</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba13_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba13"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[222%]</field>
+    </record>
+    <record id="kpi_ba13_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba13"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2822%] - balp[2922%]</field>
+    </record>
+    <record id="kpi_ba13_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba13"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[222%] - balp[2822%] - balp[2922%]</field>
+    </record>
+    <record id="kpi_ba14" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba14</field>
+        <field name="description">Fonds commercial</field>
+        <field name="sequence">140</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba14_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba14"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[223%]</field>
+    </record>
+    <record id="kpi_ba14_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba14"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2823%] - balp[2923%]</field>
+    </record>
+    <record id="kpi_ba14_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba14"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[223%] - balp[2823%] - balp[2923%]</field>
+    </record>
+    <record id="kpi_ba15" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba15</field>
+        <field name="description">Autres immobilisations incorporelles</field>
+        <field name="sequence">150</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba15_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba15"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[228%]</field>
+    </record>
+    <record id="kpi_ba15_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba15"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2828%] - balp[2928%]</field>
+    </record>
+    <record id="kpi_ba15_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba15"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[228%] - balp[2828%] - balp[2928%]</field>
+    </record>
+    <record id="kpi_ba16" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba16</field>
+        <field name="description">IMMOBILISATIONS CORPORELLES (C)</field>
+        <field name="sequence">160</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba17 + ba18 + ba19 + ba20 + ba21 + ba22 + ba23</field>
+    </record>
+    <record id="kpi_ba17" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba17</field>
+        <field name="description">Terrains</field>
+        <field name="sequence">170</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba17_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba17"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[231%]</field>
+    </record>
+    <record id="kpi_ba17_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba17"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2831%] - balp[2931%]</field>
+    </record>
+    <record id="kpi_ba17_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba17"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[231%] - balp[2831%] - balp[2931%]</field>
+    </record>
+    <record id="kpi_ba18" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba18</field>
+        <field name="description">Constructions</field>
+        <field name="sequence">180</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba18_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba18"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[232%]</field>
+    </record>
+    <record id="kpi_ba18_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba18"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2832%] - balp[2932%]</field>
+    </record>
+    <record id="kpi_ba18_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba18"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[232%] - balp[2832%] - balp[2932%]</field>
+    </record>
+    <record id="kpi_ba19" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba19</field>
+        <field name="description">Installations techniques, matériel et outillage</field>
+        <field name="sequence">190</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba19_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba19"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[233%]</field>
+    </record>
+    <record id="kpi_ba19_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba19"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2833%] - balp[2933%]</field>
+    </record>
+    <record id="kpi_ba19_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba19"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[233%] - balp[2833%] - balp[2933%]</field>
+    </record>
+    <record id="kpi_ba20" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba20</field>
+        <field name="description">Matériel de transport</field>
+        <field name="sequence">200</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba20_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba20"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[234%]</field>
+    </record>
+    <record id="kpi_ba20_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba20"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2834%] - balp[2934%]</field>
+    </record>
+    <record id="kpi_ba20_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba20"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[234%] - balp[2834%] - balp[2934%]</field>
+    </record>
+    <record id="kpi_ba21" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba21</field>
+        <field name="description">Mobilier, matériel de bureau et aménagements divers</field>
+        <field name="sequence">210</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba21_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba21"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[235%]</field>
+    </record>
+    <record id="kpi_ba21_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba21"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2835%] - balp[2935%]</field>
+    </record>
+    <record id="kpi_ba21_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba21"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[235%] - balp[2835%] - balp[2935%]</field>
+    </record>
+    <record id="kpi_ba22" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba22</field>
+        <field name="description">Autres immobilisations corporelles</field>
+        <field name="sequence">220</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba22_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba22"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[238%]</field>
+    </record>
+    <record id="kpi_ba22_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba22"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2838%] - balp[2938%]</field>
+    </record>
+    <record id="kpi_ba22_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba22"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[238%] - balp[2838%] - balp[2938%]</field>
+    </record>
+    <record id="kpi_ba23" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba23</field>
+        <field name="description">Immobilisations corporelles en cours</field>
+        <field name="sequence">230</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba23_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba23"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[239%]</field>
+    </record>
+    <record id="kpi_ba23_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba23"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2839%] - balp[2939%]</field>
+    </record>
+    <record id="kpi_ba23_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba23"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[239%] - balp[2839%] - balp[2939%]</field>
+    </record>
+    <record id="kpi_ba24" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba24</field>
+        <field name="description">IMMOBILISATIONS FINANCIÈRES (D)</field>
+        <field name="sequence">240</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba25 + ba26 + ba27 + ba28</field>
+    </record>
+    <record id="kpi_ba25" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba25</field>
+        <field name="description">Prêts immobilisés</field>
+        <field name="sequence">250</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba25_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba25"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[241%]</field>
+    </record>
+    <record id="kpi_ba25_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba25"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2941%]</field>
+    </record>
+    <record id="kpi_ba25_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba25"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[241%] - balp[2941%]</field>
+    </record>
+    <record id="kpi_ba26" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba26</field>
+        <field name="description">Autres créances financières</field>
+        <field name="sequence">260</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba26_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba26"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[248%]</field>
+    </record>
+    <record id="kpi_ba26_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba26"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2948%]</field>
+    </record>
+    <record id="kpi_ba26_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba26"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[248%] - balp[2948%]</field>
+    </record>
+    <record id="kpi_ba27" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba27</field>
+        <field name="description">Titres de participation</field>
+        <field name="sequence">270</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba27_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba27"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[251%]</field>
+    </record>
+    <record id="kpi_ba27_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba27"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2951%]</field>
+    </record>
+    <record id="kpi_ba27_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba27"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[251%] - balp[2951%]</field>
+    </record>
+    <record id="kpi_ba28" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba28</field>
+        <field name="description">Autres titres immobilisés</field>
+        <field name="sequence">280</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba28_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba28"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[258%]</field>
+    </record>
+    <record id="kpi_ba28_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba28"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[2958%]</field>
+    </record>
+    <record id="kpi_ba28_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba28"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[258%] - balp[2958%]</field>
+    </record>
+    <record id="kpi_ba29" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba29</field>
+        <field name="description">ÉCARTS DE CONVERSION - ACTIF (E)</field>
+        <field name="sequence">290</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba30 + ba31</field>
+    </record>
+    <record id="kpi_ba30" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba30</field>
+        <field name="description">Diminution des créances immobilisées</field>
+        <field name="sequence">300</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba30_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba30"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[271%]</field>
+    </record>
+    <record id="kpi_ba30_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba30"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_ba30_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba30"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[271%]</field>
+    </record>
+    <record id="kpi_ba31" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba31</field>
+        <field name="description">Augmentation des dettes de financement</field>
+        <field name="sequence">310</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba31_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba31"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[272%]</field>
+    </record>
+    <record id="kpi_ba31_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba31"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_ba31_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba31"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[272%]</field>
+    </record>
+    <record id="kpi_ba32" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba32</field>
+        <field name="description">TOTAL I (A+B+C+D+E)</field>
+        <field name="sequence">320</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba7 + ba11 + ba16 + ba24 + ba29</field>
+    </record>
+    <record id="kpi_ba34" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba34</field>
+        <field name="description">STOCKS (F)</field>
+        <field name="sequence">340</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba35 + ba36 + ba37 + ba38 + ba39</field>
+    </record>
+    <record id="kpi_ba35" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba35</field>
+        <field name="description">Marchandises</field>
+        <field name="sequence">350</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba35_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba35"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[311%]</field>
+    </record>
+    <record id="kpi_ba35_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba35"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3911%]</field>
+    </record>
+    <record id="kpi_ba35_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba35"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[311%] - balp[3911%]</field>
+    </record>
+    <record id="kpi_ba36" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba36</field>
+        <field name="description">Matières et fournitures consommables</field>
+        <field name="sequence">360</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba36_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba36"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[312%]</field>
+    </record>
+    <record id="kpi_ba36_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba36"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3912%]</field>
+    </record>
+    <record id="kpi_ba36_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba36"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[312%] - balp[3912%]</field>
+    </record>
+    <record id="kpi_ba37" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba37</field>
+        <field name="description">Produits en cours</field>
+        <field name="sequence">370</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba37_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba37"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[313%]</field>
+    </record>
+    <record id="kpi_ba37_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba37"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3913%]</field>
+    </record>
+    <record id="kpi_ba37_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba37"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[313%] - balp[3913%]</field>
+    </record>
+    <record id="kpi_ba38" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba38</field>
+        <field name="description">Produits intermédiaires et produits résiduels</field>
+        <field name="sequence">380</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba38_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba38"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[314%]</field>
+    </record>
+    <record id="kpi_ba38_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba38"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3914%]</field>
+    </record>
+    <record id="kpi_ba38_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba38"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[314%] - balp[3914%]</field>
+    </record>
+    <record id="kpi_ba39" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba39</field>
+        <field name="description">Produits finis</field>
+        <field name="sequence">390</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba39_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba39"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[315%]</field>
+    </record>
+    <record id="kpi_ba39_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba39"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3915%]</field>
+    </record>
+    <record id="kpi_ba39_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba39"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[315%] - balp[3915%]</field>
+    </record>
+    <record id="kpi_ba40" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba40</field>
+        <field name="description">CRÉANCES DE L'ACTIF CIRCULANT (G)</field>
+        <field name="sequence">400</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba41 + ba42 + ba43 + ba44 + ba45 + ba46 + ba47</field>
+    </record>
+    <record id="kpi_ba41" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba41</field>
+        <field name="description">Fournisseurs débiteurs, avances et acomptes</field>
+        <field name="sequence">410</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba41_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba41"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[341%]</field>
+    </record>
+    <record id="kpi_ba41_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba41"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3941%]</field>
+    </record>
+    <record id="kpi_ba41_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba41"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[341%] - balp[3941%]</field>
+    </record>
+    <record id="kpi_ba42" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba42</field>
+        <field name="description">Clients et comptes rattachés</field>
+        <field name="sequence">420</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba42_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba42"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[342%]</field>
+    </record>
+    <record id="kpi_ba42_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba42"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3942%]</field>
+    </record>
+    <record id="kpi_ba42_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba42"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[342%] - balp[3942%]</field>
+    </record>
+    <record id="kpi_ba43" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba43</field>
+        <field name="description">Personnel</field>
+        <field name="sequence">430</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba43_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba43"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[343%]</field>
+    </record>
+    <record id="kpi_ba43_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba43"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3943%]</field>
+    </record>
+    <record id="kpi_ba43_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba43"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[343%] - balp[3943%]</field>
+    </record>
+    <record id="kpi_ba44" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba44</field>
+        <field name="description">État</field>
+        <field name="sequence">440</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba44_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba44"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[345%]</field>
+    </record>
+    <record id="kpi_ba44_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba44"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3945%]</field>
+    </record>
+    <record id="kpi_ba44_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba44"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[345%] - balp[3945%]</field>
+    </record>
+    <record id="kpi_ba45" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba45</field>
+        <field name="description">Comptes d'associés</field>
+        <field name="sequence">450</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba45_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba45"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[346%]</field>
+    </record>
+    <record id="kpi_ba45_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba45"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3946%]</field>
+    </record>
+    <record id="kpi_ba45_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba45"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[346%] - balp[3946%]</field>
+    </record>
+    <record id="kpi_ba46" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba46</field>
+        <field name="description">Autres débiteurs</field>
+        <field name="sequence">460</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba46_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba46"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[348%]</field>
+    </record>
+    <record id="kpi_ba46_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba46"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3948%]</field>
+    </record>
+    <record id="kpi_ba46_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba46"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[348%] - balp[3948%]</field>
+    </record>
+    <record id="kpi_ba47" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba47</field>
+        <field name="description">Comptes de régularisation - Actif</field>
+        <field name="sequence">470</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba47_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba47"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[349%]</field>
+    </record>
+    <record id="kpi_ba47_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba47"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[3949%]</field>
+    </record>
+    <record id="kpi_ba47_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba47"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[349%] - balp[3949%]</field>
+    </record>
+    <record id="kpi_ba48" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba48</field>
+        <field name="description">TITRES ET VALEURS DE PLACEMENT (H)</field>
+        <field name="sequence">480</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba48_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba48"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[35%]</field>
+    </record>
+    <record id="kpi_ba48_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba48"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[395%]</field>
+    </record>
+    <record id="kpi_ba48_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba48"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[35%] - balp[395%]</field>
+    </record>
+    <record id="kpi_ba49" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba49</field>
+        <field name="description">ÉCARTS DE CONVERSION - ACTIF (I) (éléments circulants)</field>
+        <field name="sequence">490</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba49_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba49"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[37%]</field>
+    </record>
+    <record id="kpi_ba49_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba49"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_ba49_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba49"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[37%]</field>
+    </record>
+    <record id="kpi_ba51" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba51</field>
+        <field name="description">TOTAL II (F+G+H+I)</field>
+        <field name="sequence">510</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba34 + ba40 + ba48 + ba49</field>
+    </record>
+    <record id="kpi_ba53" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba53</field>
+        <field name="description">TRÉSORERIE - ACTIF</field>
+        <field name="sequence">530</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba54 + ba55 + ba56</field>
+    </record>
+    <record id="kpi_ba54" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba54</field>
+        <field name="description">Chèques et valeurs à encaisser</field>
+        <field name="sequence">540</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba54_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba54"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[511%]</field>
+    </record>
+    <record id="kpi_ba54_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba54"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[5911%]</field>
+    </record>
+    <record id="kpi_ba54_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba54"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[511%] - balp[5911%]</field>
+    </record>
+    <record id="kpi_ba55" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba55</field>
+        <field name="description">Banques, TG et CCP</field>
+        <field name="sequence">550</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba55_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba55"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[514%]</field>
+    </record>
+    <record id="kpi_ba55_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba55"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[5914%]</field>
+    </record>
+    <record id="kpi_ba55_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba55"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[514%] - balp[5914%]</field>
+    </record>
+    <record id="kpi_ba56" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba56</field>
+        <field name="description">Caisse, régies d'avances et accréditifs</field>
+        <field name="sequence">560</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_ba56_brut" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba56"/>
+        <field name="subkpi_id" ref="subkpi_ba_brut"/>
+        <field name="name">balp[516%]</field>
+    </record>
+    <record id="kpi_ba56_amort" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba56"/>
+        <field name="subkpi_id" ref="subkpi_ba_amort"/>
+        <field name="name">-balp[5916%]</field>
+    </record>
+    <record id="kpi_ba56_net" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_ba56"/>
+        <field name="subkpi_id" ref="subkpi_ba_net"/>
+        <field name="name">balp[516%] - balp[5916%]</field>
+    </record>
+    <record id="kpi_ba57" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba57</field>
+        <field name="description">TOTAL III</field>
+        <field name="sequence">570</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba53</field>
+    </record>
+    <record id="kpi_ba59" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_actif"/>
+        <field name="name">ba59</field>
+        <field name="description">TOTAL GÉNÉRAL I+II+III</field>
+        <field name="sequence">590</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">ba32 + ba51 + ba57</field>
+    </record>
+
+    <!-- Bilan passif (CGNC) (feuille 18.0 « Bilan Passif », tableau DGI 1) -->
+    <record id="mis_report_bilan_passif" model="mis.report">
+        <field name="name">Bilan passif (CGNC)</field>
+        <field name="description">Gabarit CGNC Doosys, généré depuis cgnc_rubriques.py (feuille « Bilan Passif » du classeur Bilan/CPC 18.0).</field>
+        <field name="style_id" ref="style_cgnc_report"/>
+    </record>
+    <record id="kpi_bp7" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp7</field>
+        <field name="description">CAPITAUX PROPRES</field>
+        <field name="sequence">70</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">AccountingNone</field>
+    </record>
+    <record id="kpi_bp8" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp8</field>
+        <field name="description">Capital social ou personnel (1)</field>
+        <field name="sequence">80</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[111%]</field>
+    </record>
+    <record id="kpi_bp9" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp9</field>
+        <field name="description">Moins : actionnaires, capital souscrit non appelé</field>
+        <field name="sequence">90</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[1119%]</field>
+    </record>
+    <record id="kpi_bp12" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp12</field>
+        <field name="description">Prime d'émission, de fusion, d'apport</field>
+        <field name="sequence">120</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[112%]</field>
+    </record>
+    <record id="kpi_bp13" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp13</field>
+        <field name="description">Écarts de réévaluation</field>
+        <field name="sequence">130</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[113%]</field>
+    </record>
+    <record id="kpi_bp14" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp14</field>
+        <field name="description">Réserve légale</field>
+        <field name="sequence">140</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[114%]</field>
+    </record>
+    <record id="kpi_bp15" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp15</field>
+        <field name="description">Autres réserves</field>
+        <field name="sequence">150</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[115%]</field>
+    </record>
+    <record id="kpi_bp16" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp16</field>
+        <field name="description">Report à nouveau (2)</field>
+        <field name="sequence">160</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[116%]</field>
+    </record>
+    <record id="kpi_bp17" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp17</field>
+        <field name="description">Résultats nets en instance d'affectation (2)</field>
+        <field name="sequence">170</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[118%]</field>
+    </record>
+    <record id="kpi_bp18" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp18</field>
+        <field name="description">Résultat net de l'exercice (2)</field>
+        <field name="sequence">180</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[7%] - balp[6%]</field>
+    </record>
+    <record id="kpi_bp19" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp19</field>
+        <field name="description">Total des capitaux propres (A)</field>
+        <field name="sequence">190</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp8 + bp9 + bp12 + bp13 + bp14 + bp15 + bp16 + bp17 + bp18</field>
+    </record>
+    <record id="kpi_bp20" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp20</field>
+        <field name="description">CAPITAUX PROPRES ASSIMILÉS (B)</field>
+        <field name="sequence">200</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp21 + bp22</field>
+    </record>
+    <record id="kpi_bp21" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp21</field>
+        <field name="description">Subventions d'investissement</field>
+        <field name="sequence">210</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[131%]</field>
+    </record>
+    <record id="kpi_bp22" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp22</field>
+        <field name="description">Provisions réglementées</field>
+        <field name="sequence">220</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[135%]</field>
+    </record>
+    <record id="kpi_bp23" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp23</field>
+        <field name="description">DETTES DE FINANCEMENT (C)</field>
+        <field name="sequence">230</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp24 + bp25</field>
+    </record>
+    <record id="kpi_bp24" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp24</field>
+        <field name="description">Emprunts obligataires</field>
+        <field name="sequence">240</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[141%]</field>
+    </record>
+    <record id="kpi_bp25" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp25</field>
+        <field name="description">Autres dettes de financement</field>
+        <field name="sequence">250</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[148%]</field>
+    </record>
+    <record id="kpi_bp26" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp26</field>
+        <field name="description">PROVISIONS DURABLES POUR RISQUES ET CHARGES (D)</field>
+        <field name="sequence">260</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp27 + bp28</field>
+    </record>
+    <record id="kpi_bp27" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp27</field>
+        <field name="description">Provisions pour risques</field>
+        <field name="sequence">270</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[151%]</field>
+    </record>
+    <record id="kpi_bp28" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp28</field>
+        <field name="description">Provisions pour charges</field>
+        <field name="sequence">280</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[155%]</field>
+    </record>
+    <record id="kpi_bp29" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp29</field>
+        <field name="description">COMPTES DE LIAISON DES ÉTABLISSEMENTS ET SUCCURSALES</field>
+        <field name="sequence">290</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">AccountingNone</field>
+    </record>
+    <record id="kpi_bp30" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp30</field>
+        <field name="description">ÉCARTS DE CONVERSION - PASSIF (E)</field>
+        <field name="sequence">300</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp31 + bp32</field>
+    </record>
+    <record id="kpi_bp31" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp31</field>
+        <field name="description">Augmentation des créances immobilisées</field>
+        <field name="sequence">310</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[171%]</field>
+    </record>
+    <record id="kpi_bp32" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp32</field>
+        <field name="description">Diminution des dettes de financement</field>
+        <field name="sequence">320</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[172%]</field>
+    </record>
+    <record id="kpi_bp33" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp33</field>
+        <field name="description">TOTAL I (A+B+C+D+E+F)</field>
+        <field name="sequence">330</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp19 + bp20 + bp23 + bp26 + bp30</field>
+    </record>
+    <record id="kpi_bp35" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp35</field>
+        <field name="description">DETTES DU PASSIF CIRCULANT (F)</field>
+        <field name="sequence">350</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp36 + bp37 + bp38 + bp39 + bp40 + bp41 + bp42 + bp43</field>
+    </record>
+    <record id="kpi_bp36" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp36</field>
+        <field name="description">Fournisseurs et comptes rattachés</field>
+        <field name="sequence">360</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[441%]</field>
+    </record>
+    <record id="kpi_bp37" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp37</field>
+        <field name="description">Clients créditeurs, avances et acomptes</field>
+        <field name="sequence">370</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[442%]</field>
+    </record>
+    <record id="kpi_bp38" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp38</field>
+        <field name="description">Personnel</field>
+        <field name="sequence">380</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[443%]</field>
+    </record>
+    <record id="kpi_bp39" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp39</field>
+        <field name="description">Organismes sociaux</field>
+        <field name="sequence">390</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[444%]</field>
+    </record>
+    <record id="kpi_bp40" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp40</field>
+        <field name="description">État</field>
+        <field name="sequence">400</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[445%]</field>
+    </record>
+    <record id="kpi_bp41" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp41</field>
+        <field name="description">Comptes d'associés</field>
+        <field name="sequence">410</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[446%]</field>
+    </record>
+    <record id="kpi_bp42" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp42</field>
+        <field name="description">Autres créanciers</field>
+        <field name="sequence">420</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[447%]</field>
+    </record>
+    <record id="kpi_bp43" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp43</field>
+        <field name="description">Comptes de régularisation - Passif</field>
+        <field name="sequence">430</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[448%]</field>
+    </record>
+    <record id="kpi_bp44" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp44</field>
+        <field name="description">AUTRES PROVISIONS POUR RISQUES ET CHARGES (G)</field>
+        <field name="sequence">440</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[45%]</field>
+    </record>
+    <record id="kpi_bp45" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp45</field>
+        <field name="description">ÉCARTS DE CONVERSION - PASSIF (H) (éléments circulants)</field>
+        <field name="sequence">450</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[47%]</field>
+    </record>
+    <record id="kpi_bp46" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp46</field>
+        <field name="description">TOTAL II (F+G+H)</field>
+        <field name="sequence">460</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp35 + bp44 + bp45</field>
+    </record>
+    <record id="kpi_bp48" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp48</field>
+        <field name="description">TRÉSORERIE - PASSIF</field>
+        <field name="sequence">480</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp49 + bp50 + bp51</field>
+    </record>
+    <record id="kpi_bp49" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp49</field>
+        <field name="description">Crédits d'escompte</field>
+        <field name="sequence">490</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[552%]</field>
+    </record>
+    <record id="kpi_bp50" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp50</field>
+        <field name="description">Crédits de trésorerie</field>
+        <field name="sequence">500</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[553%]</field>
+    </record>
+    <record id="kpi_bp51" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp51</field>
+        <field name="description">Banques (soldes créditeurs)</field>
+        <field name="sequence">510</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[554%]</field>
+    </record>
+    <record id="kpi_bp52" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp52</field>
+        <field name="description">TOTAL III</field>
+        <field name="sequence">520</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp48</field>
+    </record>
+    <record id="kpi_bp54" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_bilan_passif"/>
+        <field name="name">bp54</field>
+        <field name="description">TOTAL GÉNÉRAL I+II+III</field>
+        <field name="sequence">540</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">bp33 + bp46 + bp52</field>
+    </record>
+
+    <!-- Compte de produits et charges (CGNC) (feuille 18.0 « CPC », tableau DGI 6) -->
+    <record id="mis_report_cpc" model="mis.report">
+        <field name="name">Compte de produits et charges (CGNC)</field>
+        <field name="description">Gabarit CGNC Doosys, généré depuis cgnc_rubriques.py (feuille « CPC » du classeur Bilan/CPC 18.0).</field>
+        <field name="style_id" ref="style_cgnc_report"/>
+    </record>
+    <record id="subkpi_cpc_propres" model="mis.report.subkpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">propres</field>
+        <field name="description">Propres à l'exercice</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="subkpi_cpc_precedents" model="mis.report.subkpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">precedents</field>
+        <field name="description">Exercices précédents</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="subkpi_cpc_total" model="mis.report.subkpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">total</field>
+        <field name="description">Totaux de l'exercice</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="kpi_cpc9" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc9</field>
+        <field name="description">I. PRODUITS D'EXPLOITATION</field>
+        <field name="sequence">90</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc9_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc9"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc9_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc9"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc9_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc9"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc10" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc10</field>
+        <field name="description">Ventes de marchandises (en l'état)</field>
+        <field name="sequence">100</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc10_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc10"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[711%]) - (-balp[7118%])</field>
+    </record>
+    <record id="kpi_cpc10_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc10"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7118%]</field>
+    </record>
+    <record id="kpi_cpc10_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc10"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[711%]</field>
+    </record>
+    <record id="kpi_cpc11" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc11</field>
+        <field name="description">Ventes de biens et services produits</field>
+        <field name="sequence">110</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc11_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc11"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[712%]) - (-balp[7128%])</field>
+    </record>
+    <record id="kpi_cpc11_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc11"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7128%]</field>
+    </record>
+    <record id="kpi_cpc11_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc11"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[712%]</field>
+    </record>
+    <record id="kpi_cpc12" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc12</field>
+        <field name="description">Chiffre d'affaires</field>
+        <field name="sequence">120</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc10 + cpc11</field>
+    </record>
+    <record id="kpi_cpc13" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc13</field>
+        <field name="description">Variation de stocks de produits (1)</field>
+        <field name="sequence">130</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc13_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc13"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[713%]) - (-balp[7138%])</field>
+    </record>
+    <record id="kpi_cpc13_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc13"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7138%]</field>
+    </record>
+    <record id="kpi_cpc13_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc13"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[713%]</field>
+    </record>
+    <record id="kpi_cpc14" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc14</field>
+        <field name="description">Immobilisations produites par l'entreprise pour elle-même</field>
+        <field name="sequence">140</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc14_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc14"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[714%]) - (-balp[7148%])</field>
+    </record>
+    <record id="kpi_cpc14_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc14"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7148%]</field>
+    </record>
+    <record id="kpi_cpc14_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc14"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[714%]</field>
+    </record>
+    <record id="kpi_cpc15" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc15</field>
+        <field name="description">Subventions d'exploitation</field>
+        <field name="sequence">150</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc15_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc15"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[716%]) - (-balp[7168%])</field>
+    </record>
+    <record id="kpi_cpc15_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc15"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7168%]</field>
+    </record>
+    <record id="kpi_cpc15_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc15"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[716%]</field>
+    </record>
+    <record id="kpi_cpc16" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc16</field>
+        <field name="description">Autres produits d'exploitation</field>
+        <field name="sequence">160</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc16_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc16"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[718%]) - (-balp[7188%])</field>
+    </record>
+    <record id="kpi_cpc16_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc16"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7188%]</field>
+    </record>
+    <record id="kpi_cpc16_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc16"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[718%]</field>
+    </record>
+    <record id="kpi_cpc17" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc17</field>
+        <field name="description">Reprises d'exploitation, transferts de charges</field>
+        <field name="sequence">170</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc17_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc17"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[719%]) - (-balp[7198%])</field>
+    </record>
+    <record id="kpi_cpc17_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc17"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7198%]</field>
+    </record>
+    <record id="kpi_cpc17_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc17"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[719%]</field>
+    </record>
+    <record id="kpi_cpc18" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc18</field>
+        <field name="description">Total I</field>
+        <field name="sequence">180</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc12 + cpc13 + cpc14 + cpc15 + cpc16 + cpc17</field>
+    </record>
+    <record id="kpi_cpc19" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc19</field>
+        <field name="description">II. CHARGES D'EXPLOITATION</field>
+        <field name="sequence">190</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc19_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc19"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc19_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc19"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc19_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc19"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc20" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc20</field>
+        <field name="description">Achats revendus (2) de marchandises</field>
+        <field name="sequence">200</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc20_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc20"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[611%]) - (balp[6118%])</field>
+    </record>
+    <record id="kpi_cpc20_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc20"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6118%]</field>
+    </record>
+    <record id="kpi_cpc20_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc20"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[611%]</field>
+    </record>
+    <record id="kpi_cpc21" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc21</field>
+        <field name="description">Achats consommés (2) de matières et fournitures</field>
+        <field name="sequence">210</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc21_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc21"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[612%]) - (balp[6128%])</field>
+    </record>
+    <record id="kpi_cpc21_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc21"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6128%]</field>
+    </record>
+    <record id="kpi_cpc21_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc21"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[612%]</field>
+    </record>
+    <record id="kpi_cpc22" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc22</field>
+        <field name="description">Autres charges externes</field>
+        <field name="sequence">220</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc22_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc22"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[613%] + balp[614%]) - (balp[6138%] + balp[6148%])</field>
+    </record>
+    <record id="kpi_cpc22_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc22"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6138%] + balp[6148%]</field>
+    </record>
+    <record id="kpi_cpc22_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc22"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[613%] + balp[614%]</field>
+    </record>
+    <record id="kpi_cpc23" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc23</field>
+        <field name="description">Impôts et taxes</field>
+        <field name="sequence">230</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc23_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc23"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[616%]) - (balp[6168%])</field>
+    </record>
+    <record id="kpi_cpc23_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc23"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6168%]</field>
+    </record>
+    <record id="kpi_cpc23_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc23"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[616%]</field>
+    </record>
+    <record id="kpi_cpc24" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc24</field>
+        <field name="description">Charges de personnel</field>
+        <field name="sequence">240</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc24_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc24"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[617%]) - (balp[6178%])</field>
+    </record>
+    <record id="kpi_cpc24_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc24"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6178%]</field>
+    </record>
+    <record id="kpi_cpc24_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc24"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[617%]</field>
+    </record>
+    <record id="kpi_cpc25" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc25</field>
+        <field name="description">Autres charges d'exploitation</field>
+        <field name="sequence">250</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc25_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc25"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[618%]) - (balp[6188%])</field>
+    </record>
+    <record id="kpi_cpc25_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc25"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6188%]</field>
+    </record>
+    <record id="kpi_cpc25_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc25"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[618%]</field>
+    </record>
+    <record id="kpi_cpc26" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc26</field>
+        <field name="description">Dotations d'exploitation</field>
+        <field name="sequence">260</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc26_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc26"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[619%]) - (balp[6198%])</field>
+    </record>
+    <record id="kpi_cpc26_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc26"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6198%]</field>
+    </record>
+    <record id="kpi_cpc26_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc26"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[619%]</field>
+    </record>
+    <record id="kpi_cpc27" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc27</field>
+        <field name="description">Total II</field>
+        <field name="sequence">270</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc20 + cpc21 + cpc22 + cpc23 + cpc24 + cpc25 + cpc26</field>
+    </record>
+    <record id="kpi_cpc28" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc28</field>
+        <field name="description">III. RÉSULTAT D'EXPLOITATION (I-II)</field>
+        <field name="sequence">280</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc28_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc28"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc28_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc28"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc28_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc28"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc18.total - cpc27.total</field>
+    </record>
+    <record id="kpi_cpc29" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc29</field>
+        <field name="description">IV. PRODUITS FINANCIERS</field>
+        <field name="sequence">290</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc29_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc29"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc29_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc29"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc29_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc29"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc30" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc30</field>
+        <field name="description">Produits des titres de participation et autres titres immobilisés</field>
+        <field name="sequence">300</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc30_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc30"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[732%]) - (-balp[7328%])</field>
+    </record>
+    <record id="kpi_cpc30_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc30"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7328%]</field>
+    </record>
+    <record id="kpi_cpc30_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc30"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[732%]</field>
+    </record>
+    <record id="kpi_cpc31" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc31</field>
+        <field name="description">Gains de change</field>
+        <field name="sequence">310</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc31_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc31"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[733%]) - (-balp[7338%])</field>
+    </record>
+    <record id="kpi_cpc31_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc31"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7338%]</field>
+    </record>
+    <record id="kpi_cpc31_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc31"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[733%]</field>
+    </record>
+    <record id="kpi_cpc32" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc32</field>
+        <field name="description">Intérêts et autres produits financiers</field>
+        <field name="sequence">320</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc32_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc32"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[738%]) - (-balp[7388%])</field>
+    </record>
+    <record id="kpi_cpc32_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc32"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7388%]</field>
+    </record>
+    <record id="kpi_cpc32_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc32"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[738%]</field>
+    </record>
+    <record id="kpi_cpc33" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc33</field>
+        <field name="description">Reprises financières, transferts de charges</field>
+        <field name="sequence">330</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc33_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc33"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[739%]) - (-balp[7398%])</field>
+    </record>
+    <record id="kpi_cpc33_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc33"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7398%]</field>
+    </record>
+    <record id="kpi_cpc33_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc33"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[739%]</field>
+    </record>
+    <record id="kpi_cpc34" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc34</field>
+        <field name="description">Total IV</field>
+        <field name="sequence">340</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc30 + cpc31 + cpc32 + cpc33</field>
+    </record>
+    <record id="kpi_cpc35" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc35</field>
+        <field name="description">V. CHARGES FINANCIÈRES</field>
+        <field name="sequence">350</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc35_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc35"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc35_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc35"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc35_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc35"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc36" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc36</field>
+        <field name="description">Charges d'intérêts</field>
+        <field name="sequence">360</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc36_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc36"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[631%]) - (balp[6338%])</field>
+    </record>
+    <record id="kpi_cpc36_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc36"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6338%]</field>
+    </record>
+    <record id="kpi_cpc36_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc36"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[631%]</field>
+    </record>
+    <record id="kpi_cpc37" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc37</field>
+        <field name="description">Pertes de change</field>
+        <field name="sequence">370</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc37_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc37"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[633%]) - (balp[6338%])</field>
+    </record>
+    <record id="kpi_cpc37_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc37"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6338%]</field>
+    </record>
+    <record id="kpi_cpc37_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc37"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[633%]</field>
+    </record>
+    <record id="kpi_cpc38" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc38</field>
+        <field name="description">Autres charges financières</field>
+        <field name="sequence">380</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc38_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc38"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[638%]) - (balp[6388%])</field>
+    </record>
+    <record id="kpi_cpc38_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc38"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6388%]</field>
+    </record>
+    <record id="kpi_cpc38_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc38"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[638%]</field>
+    </record>
+    <record id="kpi_cpc39" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc39</field>
+        <field name="description">Dotations financières</field>
+        <field name="sequence">390</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc39_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc39"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[6398%]) - (balp[6398%])</field>
+    </record>
+    <record id="kpi_cpc39_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc39"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6398%]</field>
+    </record>
+    <record id="kpi_cpc39_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc39"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[6398%]</field>
+    </record>
+    <record id="kpi_cpc40" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc40</field>
+        <field name="description">Total V</field>
+        <field name="sequence">400</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc36 + cpc37 + cpc38 + cpc39</field>
+    </record>
+    <record id="kpi_cpc41" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc41</field>
+        <field name="description">VI. RÉSULTAT FINANCIER (IV-V)</field>
+        <field name="sequence">410</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc41_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc41"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc41_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc41"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc41_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc41"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc34.total - cpc40.total</field>
+    </record>
+    <record id="kpi_cpc42" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc42</field>
+        <field name="description">VII. RÉSULTAT COURANT (III+VI)</field>
+        <field name="sequence">420</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc42_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc42"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc42_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc42"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc42_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc42"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc28.total + cpc40.total</field>
+    </record>
+    <record id="kpi_cpc53" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc53</field>
+        <field name="description">VII. RÉSULTAT COURANT (report)</field>
+        <field name="sequence">530</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc53_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc53"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc53_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc53"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc53_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc53"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc42.total</field>
+    </record>
+    <record id="kpi_cpc54" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc54</field>
+        <field name="description">VIII. PRODUITS NON COURANTS</field>
+        <field name="sequence">540</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc54_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc54"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc54_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc54"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc54_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc54"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc55" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc55</field>
+        <field name="description">Produits des cessions d'immobilisations</field>
+        <field name="sequence">550</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc55_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc55"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[751%]) - (-balp[7518%])</field>
+    </record>
+    <record id="kpi_cpc55_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc55"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7518%]</field>
+    </record>
+    <record id="kpi_cpc55_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc55"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[751%]</field>
+    </record>
+    <record id="kpi_cpc56" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc56</field>
+        <field name="description">Subventions d'équilibre</field>
+        <field name="sequence">560</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc56_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc56"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[756%]) - (-balp[7568%])</field>
+    </record>
+    <record id="kpi_cpc56_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc56"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7568%]</field>
+    </record>
+    <record id="kpi_cpc56_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc56"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[756%]</field>
+    </record>
+    <record id="kpi_cpc57" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc57</field>
+        <field name="description">Reprises sur subventions d'investissement</field>
+        <field name="sequence">570</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc57_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc57"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[757%]) - (-balp[7578%])</field>
+    </record>
+    <record id="kpi_cpc57_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc57"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7578%]</field>
+    </record>
+    <record id="kpi_cpc57_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc57"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[757%]</field>
+    </record>
+    <record id="kpi_cpc58" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc58</field>
+        <field name="description">Autres produits non courants</field>
+        <field name="sequence">580</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc58_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc58"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[758%]) - (-balp[7588%])</field>
+    </record>
+    <record id="kpi_cpc58_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc58"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7588%]</field>
+    </record>
+    <record id="kpi_cpc58_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc58"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[758%]</field>
+    </record>
+    <record id="kpi_cpc59" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc59</field>
+        <field name="description">Reprises non courantes, transferts de charges</field>
+        <field name="sequence">590</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc59_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc59"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(-balp[759%]) - (-balp[7598%])</field>
+    </record>
+    <record id="kpi_cpc59_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc59"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">-balp[7598%]</field>
+    </record>
+    <record id="kpi_cpc59_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc59"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">-balp[759%]</field>
+    </record>
+    <record id="kpi_cpc60" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc60</field>
+        <field name="description">Total VIII</field>
+        <field name="sequence">600</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc55 + cpc56 + cpc57 + cpc58 + cpc59</field>
+    </record>
+    <record id="kpi_cpc61" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc61</field>
+        <field name="description">IX. CHARGES NON COURANTES</field>
+        <field name="sequence">610</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc61_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc61"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc61_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc61"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc61_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc61"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc62" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc62</field>
+        <field name="description">Valeurs nettes d'amortissements des immobilisations cédées</field>
+        <field name="sequence">620</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc62_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc62"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[651%]) - (balp[6518%])</field>
+    </record>
+    <record id="kpi_cpc62_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc62"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6518%]</field>
+    </record>
+    <record id="kpi_cpc62_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc62"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[651%]</field>
+    </record>
+    <record id="kpi_cpc63" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc63</field>
+        <field name="description">Subventions accordées</field>
+        <field name="sequence">630</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc63_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc63"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[656%]) - (balp[6568%])</field>
+    </record>
+    <record id="kpi_cpc63_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc63"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6568%]</field>
+    </record>
+    <record id="kpi_cpc63_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc63"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[656%]</field>
+    </record>
+    <record id="kpi_cpc64" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc64</field>
+        <field name="description">Autres charges non courantes</field>
+        <field name="sequence">640</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc64_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc64"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[658%]) - (balp[6588%])</field>
+    </record>
+    <record id="kpi_cpc64_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc64"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6588%]</field>
+    </record>
+    <record id="kpi_cpc64_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc64"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[658%]</field>
+    </record>
+    <record id="kpi_cpc65" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc65</field>
+        <field name="description">Dotations non courantes aux amortissements et aux provisions</field>
+        <field name="sequence">650</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc65_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc65"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[6598%]) - (balp[6598%])</field>
+    </record>
+    <record id="kpi_cpc65_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc65"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6598%]</field>
+    </record>
+    <record id="kpi_cpc65_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc65"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[6598%]</field>
+    </record>
+    <record id="kpi_cpc66" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc66</field>
+        <field name="description">Total IX</field>
+        <field name="sequence">660</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">cpc62 + cpc63 + cpc64 + cpc65</field>
+    </record>
+    <record id="kpi_cpc67" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc67</field>
+        <field name="description">X. RÉSULTAT NON COURANT (VIII-IX)</field>
+        <field name="sequence">670</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc67_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc67"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc67_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc67"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc67_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc67"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc60.total - cpc66.total</field>
+    </record>
+    <record id="kpi_cpc68" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc68</field>
+        <field name="description">XI. RÉSULTAT AVANT IMPÔTS (VII+X)</field>
+        <field name="sequence">680</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc68_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc68"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc68_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc68"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc68_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc68"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc42.total + cpc67.total</field>
+    </record>
+    <record id="kpi_cpc69" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc69</field>
+        <field name="description">XII. IMPÔTS SUR LES RÉSULTATS</field>
+        <field name="sequence">690</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc69_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc69"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">(balp[670%]) - (balp[6708%])</field>
+    </record>
+    <record id="kpi_cpc69_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc69"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">balp[6708%]</field>
+    </record>
+    <record id="kpi_cpc69_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc69"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">balp[670%]</field>
+    </record>
+    <record id="kpi_cpc70" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc70</field>
+        <field name="description">XIII. RÉSULTAT NET (XI-XII)</field>
+        <field name="sequence">700</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc70_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc70"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc70_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc70"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc70_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc70"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc68.total - cpc69.total</field>
+    </record>
+    <record id="kpi_cpc72" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc72</field>
+        <field name="description">XIV. TOTAL DES PRODUITS (I+IV+VIII)</field>
+        <field name="sequence">720</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc72_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc72"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc72_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc72"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc72_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc72"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc18.total + cpc34.total + cpc60.total</field>
+    </record>
+    <record id="kpi_cpc73" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc73</field>
+        <field name="description">XV. TOTAL DES CHARGES (II+V+IX+XII)</field>
+        <field name="sequence">730</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc73_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc73"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc73_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc73"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc73_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc73"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc27.total + cpc40.total + cpc66.total + cpc69.total</field>
+    </record>
+    <record id="kpi_cpc74" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_cpc"/>
+        <field name="name">cpc74</field>
+        <field name="description">XVI. RÉSULTAT NET (total des produits - total des charges)</field>
+        <field name="sequence">740</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="True"/>
+    </record>
+    <record id="kpi_cpc74_propres" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc74"/>
+        <field name="subkpi_id" ref="subkpi_cpc_propres"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc74_precedents" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc74"/>
+        <field name="subkpi_id" ref="subkpi_cpc_precedents"/>
+        <field name="name">AccountingNone</field>
+    </record>
+    <record id="kpi_cpc74_total" model="mis.report.kpi.expression">
+        <field name="kpi_id" ref="kpi_cpc74"/>
+        <field name="subkpi_id" ref="subkpi_cpc_total"/>
+        <field name="name">cpc72.total - cpc73.total</field>
+    </record>
+
+    <!-- État des soldes intermédiaires de gestion (CGNC) (feuille 18.0 « T05 », tableau DGI 32) -->
+    <record id="mis_report_esg" model="mis.report">
+        <field name="name">État des soldes intermédiaires de gestion (CGNC)</field>
+        <field name="description">Gabarit CGNC Doosys, généré depuis cgnc_rubriques.py (feuille « T05 » du classeur Bilan/CPC 18.0).</field>
+        <field name="style_id" ref="style_cgnc_report"/>
+    </record>
+    <record id="kpi_esg4" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg4</field>
+        <field name="description">I. TABLEAU DE FORMATION DU RÉSULTAT (T.F.R.)</field>
+        <field name="sequence">40</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">AccountingNone</field>
+    </record>
+    <record id="kpi_esg6" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg6</field>
+        <field name="description">1. Ventes de marchandises (en l'état)</field>
+        <field name="sequence">60</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[711%]</field>
+    </record>
+    <record id="kpi_esg7" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg7</field>
+        <field name="description">2. Achats revendus de marchandises</field>
+        <field name="sequence">70</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[611%]</field>
+    </record>
+    <record id="kpi_esg8" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg8</field>
+        <field name="description">I. MARGE BRUTE SUR VENTES EN L'ÉTAT</field>
+        <field name="sequence">80</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg6 - esg7</field>
+    </record>
+    <record id="kpi_esg9" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg9</field>
+        <field name="description">II. PRODUCTION DE L'EXERCICE (3+4+5)</field>
+        <field name="sequence">90</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg10 + esg11 + esg12</field>
+    </record>
+    <record id="kpi_esg10" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg10</field>
+        <field name="description">3. Ventes de biens et services produits</field>
+        <field name="sequence">100</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[712%]</field>
+    </record>
+    <record id="kpi_esg11" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg11</field>
+        <field name="description">4. Variation de stocks de produits</field>
+        <field name="sequence">110</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[713%]</field>
+    </record>
+    <record id="kpi_esg12" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg12</field>
+        <field name="description">5. Immobilisations produites par l'entreprise pour elle-même</field>
+        <field name="sequence">120</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[714%]</field>
+    </record>
+    <record id="kpi_esg13" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg13</field>
+        <field name="description">III. CONSOMMATION DE L'EXERCICE (6+7)</field>
+        <field name="sequence">130</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg14 + esg15</field>
+    </record>
+    <record id="kpi_esg14" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg14</field>
+        <field name="description">6. Achats consommés de matières et fournitures</field>
+        <field name="sequence">140</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[612%]</field>
+    </record>
+    <record id="kpi_esg15" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg15</field>
+        <field name="description">7. Autres charges externes</field>
+        <field name="sequence">150</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[613%] + balp[614%]</field>
+    </record>
+    <record id="kpi_esg16" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg16</field>
+        <field name="description">IV. VALEUR AJOUTÉE (I+II-III)</field>
+        <field name="sequence">160</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg8 + esg9 - esg13</field>
+    </record>
+    <record id="kpi_esg17" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg17</field>
+        <field name="description">8. Subventions d'exploitation</field>
+        <field name="sequence">170</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[716%]</field>
+    </record>
+    <record id="kpi_esg18" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg18</field>
+        <field name="description">9. Impôts et taxes</field>
+        <field name="sequence">180</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[616%]</field>
+    </record>
+    <record id="kpi_esg19" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg19</field>
+        <field name="description">10. Charges de personnel</field>
+        <field name="sequence">190</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[617%]</field>
+    </record>
+    <record id="kpi_esg20" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg20</field>
+        <field name="description">V. EXCÉDENT BRUT (ou INSUFFISANCE BRUTE) D'EXPLOITATION</field>
+        <field name="sequence">200</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg16 + esg17 - esg18 - esg19</field>
+    </record>
+    <record id="kpi_esg21" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg21</field>
+        <field name="description">11. Autres produits d'exploitation</field>
+        <field name="sequence">210</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[718%]</field>
+    </record>
+    <record id="kpi_esg22" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg22</field>
+        <field name="description">12. Autres charges d'exploitation</field>
+        <field name="sequence">220</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[618%]</field>
+    </record>
+    <record id="kpi_esg23" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg23</field>
+        <field name="description">13. Reprises d'exploitation, transferts de charges</field>
+        <field name="sequence">230</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[719%]</field>
+    </record>
+    <record id="kpi_esg24" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg24</field>
+        <field name="description">14. Dotations d'exploitation</field>
+        <field name="sequence">240</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[619%]</field>
+    </record>
+    <record id="kpi_esg25" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg25</field>
+        <field name="description">VI. RÉSULTAT D'EXPLOITATION (+ ou -)</field>
+        <field name="sequence">250</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg20 + esg21 - esg22 + esg23 - esg24</field>
+    </record>
+    <record id="kpi_esg26" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg26</field>
+        <field name="description">VII. RÉSULTAT FINANCIER</field>
+        <field name="sequence">260</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[73%] - balp[63%]</field>
+    </record>
+    <record id="kpi_esg27" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg27</field>
+        <field name="description">VIII. RÉSULTAT COURANT (+ ou -)</field>
+        <field name="sequence">270</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg25 + esg26</field>
+    </record>
+    <record id="kpi_esg28" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg28</field>
+        <field name="description">IX. RÉSULTAT NON COURANT (+ ou -)</field>
+        <field name="sequence">280</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[75%] - balp[65%]</field>
+    </record>
+    <record id="kpi_esg29" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg29</field>
+        <field name="description">15. Impôts sur les résultats</field>
+        <field name="sequence">290</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[67%]</field>
+    </record>
+    <record id="kpi_esg30" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg30</field>
+        <field name="description">X. RÉSULTAT NET DE L'EXERCICE (+ ou -)</field>
+        <field name="sequence">300</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg27 + esg28 - esg29</field>
+    </record>
+    <record id="kpi_esg32" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg32</field>
+        <field name="description">II. CAPACITÉ D'AUTOFINANCEMENT (C.A.F.) - AUTOFINANCEMENT</field>
+        <field name="sequence">320</field>
+        <field name="style_id" ref="style_cgnc_section"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">AccountingNone</field>
+    </record>
+    <record id="kpi_esg33" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg33</field>
+        <field name="description">1. Résultat net de l'exercice (+ ou -)</field>
+        <field name="sequence">330</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg30</field>
+    </record>
+    <record id="kpi_esg34" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg34</field>
+        <field name="description">Bénéfice (+)</field>
+        <field name="sequence">340</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">max(esg30, 0)</field>
+    </record>
+    <record id="kpi_esg35" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg35</field>
+        <field name="description">Perte (-)</field>
+        <field name="sequence">350</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">max(-esg30, 0)</field>
+    </record>
+    <record id="kpi_esg36" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg36</field>
+        <field name="description">2. Dotations d'exploitation (hors actif et passif circulants)</field>
+        <field name="sequence">360</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[619%] - balp[6196%]</field>
+    </record>
+    <record id="kpi_esg37" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg37</field>
+        <field name="description">3. Dotations financières (hors actif et passif circulants)</field>
+        <field name="sequence">370</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[639%] - balp[6396%]</field>
+    </record>
+    <record id="kpi_esg38" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg38</field>
+        <field name="description">4. Dotations non courantes (hors actif et passif circulants)</field>
+        <field name="sequence">380</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[659%] - balp[65963%]</field>
+    </record>
+    <record id="kpi_esg39" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg39</field>
+        <field name="description">5. Reprises d'exploitation (hors actif et passif circulants)</field>
+        <field name="sequence">390</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[719%] + balp[7196%] + balp[7197%]</field>
+    </record>
+    <record id="kpi_esg40" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg40</field>
+        <field name="description">6. Reprises financières (hors actif et passif circulants)</field>
+        <field name="sequence">400</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[739%] + balp[7396%] + balp[7397%]</field>
+    </record>
+    <record id="kpi_esg41" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg41</field>
+        <field name="description">7. Reprises non courantes (hors actif et passif circulants)</field>
+        <field name="sequence">410</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[757%] + balp[75963%] + balp[7597%]</field>
+    </record>
+    <record id="kpi_esg42" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg42</field>
+        <field name="description">8. Produits des cessions d'immobilisations</field>
+        <field name="sequence">420</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">-balp[751%]</field>
+    </record>
+    <record id="kpi_esg43" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg43</field>
+        <field name="description">9. Valeurs nettes d'amortissements des immobilisations cédées</field>
+        <field name="sequence">430</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[651%]</field>
+    </record>
+    <record id="kpi_esg44" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg44</field>
+        <field name="description">I. CAPACITÉ D'AUTOFINANCEMENT (C.A.F.)</field>
+        <field name="sequence">440</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg34 - esg35 + esg36 + esg37 + esg38 - esg39 - esg40 - esg41 - esg42 + esg43</field>
+    </record>
+    <record id="kpi_esg45" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg45</field>
+        <field name="description">10. Distributions de bénéfices (saisie, 0 par défaut)</field>
+        <field name="sequence">450</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">0</field>
+    </record>
+    <record id="kpi_esg46" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_esg"/>
+        <field name="name">esg46</field>
+        <field name="description">II. AUTOFINANCEMENT</field>
+        <field name="sequence">460</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">esg44 - esg45</field>
+    </record>
+
+    <!-- Tableau des immobilisations autres que financières (CGNC) (feuille 18.0 « T04 », tableau DGI 11) -->
+    <record id="mis_report_t04" model="mis.report">
+        <field name="name">Tableau des immobilisations autres que financières (CGNC)</field>
+        <field name="description">Gabarit CGNC Doosys, généré depuis cgnc_rubriques.py (feuille « T04 » du classeur Bilan/CPC 18.0).</field>
+        <field name="style_id" ref="style_cgnc_report"/>
+    </record>
+    <record id="kpi_t04_5" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_5</field>
+        <field name="description">IMMOBILISATIONS EN NON-VALEURS</field>
+        <field name="sequence">50</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">t04_6 + t04_7 + t04_8</field>
+    </record>
+    <record id="kpi_t04_6" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_6</field>
+        <field name="description">Frais préliminaires</field>
+        <field name="sequence">60</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[211%]</field>
+    </record>
+    <record id="kpi_t04_7" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_7</field>
+        <field name="description">Charges à répartir sur plusieurs exercices</field>
+        <field name="sequence">70</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[212%]</field>
+    </record>
+    <record id="kpi_t04_8" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_8</field>
+        <field name="description">Primes de remboursement des obligations</field>
+        <field name="sequence">80</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[213%]</field>
+    </record>
+    <record id="kpi_t04_12" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_12</field>
+        <field name="description">IMMOBILISATIONS INCORPORELLES</field>
+        <field name="sequence">120</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">t04_13 + t04_14 + t04_15 + t04_16</field>
+    </record>
+    <record id="kpi_t04_13" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_13</field>
+        <field name="description">Immobilisations en recherche et développement</field>
+        <field name="sequence">130</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[221%]</field>
+    </record>
+    <record id="kpi_t04_14" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_14</field>
+        <field name="description">Brevets, marques, droits et valeurs similaires</field>
+        <field name="sequence">140</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[222%]</field>
+    </record>
+    <record id="kpi_t04_15" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_15</field>
+        <field name="description">Fonds commercial</field>
+        <field name="sequence">150</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[223%]</field>
+    </record>
+    <record id="kpi_t04_16" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_16</field>
+        <field name="description">Autres immobilisations incorporelles</field>
+        <field name="sequence">160</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[228%]</field>
+    </record>
+    <record id="kpi_t04_17" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_17</field>
+        <field name="description">IMMOBILISATIONS CORPORELLES</field>
+        <field name="sequence">170</field>
+        <field name="style_id" ref="style_cgnc_total"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">t04_18 + t04_19 + t04_20 + t04_21 + t04_22 + t04_23 + t04_24</field>
+    </record>
+    <record id="kpi_t04_18" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_18</field>
+        <field name="description">Terrains</field>
+        <field name="sequence">180</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[231%]</field>
+    </record>
+    <record id="kpi_t04_19" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_19</field>
+        <field name="description">Constructions</field>
+        <field name="sequence">190</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[232%]</field>
+    </record>
+    <record id="kpi_t04_20" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_20</field>
+        <field name="description">Installations techniques, matériel et outillage</field>
+        <field name="sequence">200</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[233%]</field>
+    </record>
+    <record id="kpi_t04_21" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_21</field>
+        <field name="description">Matériel de transport</field>
+        <field name="sequence">210</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[234%]</field>
+    </record>
+    <record id="kpi_t04_22" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_22</field>
+        <field name="description">Mobilier, matériel de bureau et aménagements divers</field>
+        <field name="sequence">220</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[235%]</field>
+    </record>
+    <record id="kpi_t04_23" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_23</field>
+        <field name="description">Autres immobilisations corporelles</field>
+        <field name="sequence">230</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[238%]</field>
+    </record>
+    <record id="kpi_t04_24" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_24</field>
+        <field name="description">Immobilisations corporelles en cours</field>
+        <field name="sequence">240</field>
+        <field name="style_id" ref="style_cgnc_detail"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">balp[239%]</field>
+    </record>
+    <record id="kpi_t04_25" model="mis.report.kpi">
+        <field name="report_id" ref="mis_report_t04"/>
+        <field name="name">t04_25</field>
+        <field name="description">TOTAL</field>
+        <field name="sequence">250</field>
+        <field name="style_id" ref="style_cgnc_result"/>
+        <field name="type">num</field>
+        <field name="compare_method">diff</field>
+        <field name="multi" eval="False"/>
+        <field name="expression">t04_5 + t04_12 + t04_17</field>
+    </record>
+</odoo>

@@ -23,6 +23,15 @@ class DeclarationIsWizard(models.TransientModel):
                     'date_fin_n': obligation.period_end})
         return res
 
+    @api.onchange('company_id')
+    def _onchange_company_id(self):
+        # L'onchange d'origine repose le dernier exercice clos ; depuis une obligation, l'exercice est celui de l'obligation.
+        super()._onchange_company_id()
+        obligation = self._cabinet_obligation()
+        if obligation and obligation.company_id == self.company_id:
+            self.date_debut_n = obligation.period_start
+            self.date_fin_n = obligation.period_end
+
     def action_generer_declaration(self):
         action = super().action_generer_declaration()
         obligation = self._cabinet_obligation()

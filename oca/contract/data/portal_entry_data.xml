@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Odoo 20 : les cartes de l'accueil portail sont des enregistrements portal.entry
+     (remplace l'héritage de portal.portal_my_home du module 19.0). -->
+<odoo noupdate="1">
+    <record id="portal_entry_customer_contracts" model="portal.entry">
+        <field name="name">Your Contracts</field>
+        <field name="description">Follow the services we invoice you for</field>
+        <field name="url">/my/contracts?filterby=customer</field>
+        <field name="image" type="bytes" file="contract/static/src/img/contract_icon.svg" />
+        <field name="placeholder_count">contract_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="60" />
+    </record>
+    <record id="portal_entry_supplier_contracts" model="portal.entry">
+        <field name="name">Our Contracts</field>
+        <field name="description">Follow the services you invoice us for</field>
+        <field name="url">/my/contracts?filterby=supplier</field>
+        <field name="image" type="bytes" file="contract/static/src/img/contract_icon_supplier.svg" />
+        <field name="placeholder_count">supplier_contract_count</field>
+        <field name="category">vendor_category</field>
+        <field name="sequence" eval="60" />
+    </record>
+</odoo>

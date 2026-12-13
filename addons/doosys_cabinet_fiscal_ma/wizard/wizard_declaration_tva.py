@@ -10,6 +10,13 @@ class WizardDeclarationTva(models.TransientModel):
         obl_id = self.env.context.get('cabinet_obligation_id')
         return self.env['cabinet.obligation'].browse(obl_id) if obl_id else self.env['cabinet.obligation']
 
+    def _moves_from_context(self):
+        """Factures sélectionnées en liste (active_ids ne vaut que pour account.move : depuis une obligation,
+        active_ids désigne l'obligation elle-même)."""
+        if self.env.context.get('active_model') == 'account.move':
+            return self.env.context.get('active_ids') or []
+        return []
+
     @api.model
     def _obligation_moves(self, obligation):
         """Factures fournisseurs comptabilisées de la période, non encore déclarées."""
@@ -39,7 +46,7 @@ class WizardDeclarationTva(models.TransientModel):
         })
         if obligation.dossier_id.tva_regime:
             res['tva_regime'] = obligation.dossier_id.tva_regime
-        if 'move_ids_context' in fields_list and not self.env.context.get('active_ids'):
+        if not self._moves_from_context():
             res['move_ids_context'] = [(6, 0, self._obligation_moves(obligation).ids)]
         return res
 
@@ -59,7 +66,7 @@ class WizardDeclarationTva(models.TransientModel):
     def action_generer_declaration(self):
         # Depuis une obligation, les factures viennent de la période (pas de la sélection de liste).
         obligation = self._cabinet_obligation()
-        if obligation and not self.env.context.get('active_ids'):
+        if obligation and not self._moves_from_context():
             moves = self.move_ids_context or self._obligation_moves(obligation)
             self = self.with_context(active_ids=moves.ids, active_model='account.move')
         return super(WizardDeclarationTva, self).action_generer_declaration()

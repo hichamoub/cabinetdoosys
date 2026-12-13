@@ -25,7 +25,8 @@ class RasDeclarationWizard(models.TransientModel):
         if obligation and not obligation.company_id:
             raise UserError(_("Le dossier %s n'a pas de société Odoo : la déclaration RAS ne peut pas être préparée ici.",
                               obligation.dossier_id.name))
-        if obligation and not self.env.context.get('active_ids'):
+        # active_ids ne désigne des factures que depuis la liste des factures : depuis une obligation, c'est l'obligation.
+        if obligation and self.env.context.get('active_model') != 'account.move':
             self = self.with_context(active_ids=self._obligation_moves(obligation).ids, active_model='account.move')
         res = super(RasDeclarationWizard, self).default_get(fields_list)
         if obligation:

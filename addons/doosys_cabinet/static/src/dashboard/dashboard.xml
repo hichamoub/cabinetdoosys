@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="doosys_cabinet.Dashboard">
+        <div class="o_cabinet_dashboard h-100 overflow-auto p-3">
+            <t t-if="this.state.loading">
+                <div class="text-muted">Chargement…</div>
+            </t>
+            <t t-else="">
+                <t t-set="d" t-value="this.state.data"/>
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-3">
+                        <div class="o_cab_kpi card h-100 cursor-pointer" t-on-click="() => this.openDossiers([['active', '=', true]], 'Dossiers')">
+                            <div class="card-body"><div class="o_cab_kpi_value" t-out="d.kpi.dossiers"/><div class="text-muted">Dossiers actifs</div></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="o_cab_kpi card h-100 cursor-pointer border-danger" t-on-click="() => this.openObligations([['is_overdue', '=', true]], 'Échéances en retard')">
+                            <div class="card-body"><div class="o_cab_kpi_value text-danger" t-out="d.kpi.overdue"/><div class="text-muted">Échéances en retard</div></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="o_cab_kpi card h-100 cursor-pointer border-warning" t-on-click="() => this.openObligations([['state', 'in', ['todo', 'in_progress']], ['date_deadline', '&lt;=', d.week_end], ['date_deadline', '&gt;=', d.today]], 'Échéances sous 7 jours')">
+                            <div class="card-body"><div class="o_cab_kpi_value text-warning" t-out="d.kpi.week"/><div class="text-muted">À déposer sous 7 jours</div></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="o_cab_kpi card h-100 cursor-pointer" t-on-click="() => this.openObligations([['state', 'in', ['done', 'paid']], ['date_done', '&gt;=', d.month_start]], 'Déposées ce mois')">
+                            <div class="card-body"><div class="o_cab_kpi_value text-success" t-out="d.kpi.done_month"/><div class="text-muted">Déposées ce mois</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-7">
+                        <div class="card h-100">
+                            <div class="card-header fw-bold">Prochaines échéances</div>
+                            <table class="table table-sm table-hover mb-0">
+                                <thead><tr><th>Échéance</th><th>Dossier</th><th>Obligation</th><th>Période</th><th>Responsable</th><th>Statut</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.upcoming" t-as="o" t-key="o.id" class="cursor-pointer" t-att-class="o.overdue ? 'table-danger' : ''" t-on-click="() => this.openObligation(o.id)">
+                                        <td t-out="o.deadline"/>
+                                        <td t-out="o.dossier"/>
+                                        <td t-out="o.type"/>
+                                        <td t-out="o.period"/>
+                                        <td t-out="o.user"/>
+                                        <td><span class="badge" t-att-class="o.state == 'in_progress' ? 'text-bg-info' : 'text-bg-warning'" t-out="o.state_label"/></td>
+                                    </tr>
+                                    <tr t-if="!d.upcoming.length"><td colspan="6" class="text-muted">Aucune échéance ouverte.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="card mb-3">
+                            <div class="card-header fw-bold">Dossiers en retard</div>
+                            <ul class="list-group list-group-flush">
+                                <li t-foreach="d.late_dossiers" t-as="x" t-key="x.id" class="list-group-item d-flex justify-content-between cursor-pointer" t-on-click="() => this.openDossier(x.id)">
+                                    <span><span class="text-muted me-1" t-out="x.code"/><t t-out="x.name"/></span>
+                                    <span class="badge text-bg-danger" t-out="x.overdue"/>
+                                </li>
+                                <li t-if="!d.late_dossiers.length" class="list-group-item text-muted">Aucun dossier en retard.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <div class="card-header fw-bold">Charge par collaborateur (échéances ouvertes)</div>
+                            <ul class="list-group list-group-flush">
+                                <li t-foreach="d.by_user" t-as="u" t-key="u.name" class="list-group-item">
+                                    <div class="d-flex justify-content-between"><span t-out="u.name"/><span><t t-out="u.open"/> <span t-if="u.overdue" class="text-danger">(<t t-out="u.overdue"/> en retard)</span></span></div>
+                                    <div class="progress" style="height: 6px;"><div class="progress-bar" t-attf-style="width: {{u.pct}}%"/></div>
+                                </li>
+                                <li t-if="!d.by_user.length" class="list-group-item text-muted">Aucune échéance ouverte.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

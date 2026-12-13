@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Échéancier marocain : les dates sont des règles par défaut, ajustables par le cabinet. -->
+    <record id="obl_tva_m" model="cabinet.obligation.type">
+        <field name="code">TVA_M</field><field name="name">Déclaration et paiement TVA mensuelle (SIMPL-TVA)</field>
+        <field name="sequence">10</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">monthly</field><field name="deadline_day">0</field><field name="deadline_month_offset">1</field>
+        <field name="applies_tva">monthly</field><field name="create_task" eval="True"/><field name="task_days_before">10</field>
+        <field name="description">Télédéclaration et télépaiement de la TVA du mois avant la fin du mois suivant. Relevé de déduction joint.</field>
+    </record>
+    <record id="obl_tva_t" model="cabinet.obligation.type">
+        <field name="code">TVA_T</field><field name="name">Déclaration et paiement TVA trimestrielle (SIMPL-TVA)</field>
+        <field name="sequence">11</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">quarterly</field><field name="annual_basis">calendar</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">1</field>
+        <field name="applies_tva">quarterly</field><field name="create_task" eval="True"/><field name="task_days_before">10</field>
+        <field name="description">Télédéclaration et télépaiement de la TVA du trimestre civil avant la fin du mois suivant.</field>
+    </record>
+    <record id="obl_is_acompte" model="cabinet.obligation.type">
+        <field name="code">IS_ACOMPTE</field><field name="name">Acompte provisionnel IS</field>
+        <field name="sequence">20</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">quarterly</field><field name="annual_basis">fy</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">0</field>
+        <field name="applies_regime">is</field><field name="create_task" eval="False"/>
+        <field name="description">Quatre acomptes égaux au quart de l'IS de l'exercice précédent, versés avant l'expiration de chaque trimestre de l'exercice.</field>
+    </record>
+    <record id="obl_is_liasse" model="cabinet.obligation.type">
+        <field name="code">IS_LIASSE</field><field name="name">Déclaration du résultat fiscal, liasse et solde IS (SIMPL-IS)</field>
+        <field name="sequence">21</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">annual</field><field name="annual_basis">fy</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">3</field>
+        <field name="applies_regime">is</field><field name="create_task" eval="True"/><field name="task_days_before">45</field>
+        <field name="description">Liasse fiscale (bilan, CPC, ESG, tableaux) et paiement du reliquat d'IS dans les trois mois suivant la clôture.</field>
+    </record>
+    <record id="obl_ir_pro" model="cabinet.obligation.type">
+        <field name="code">IR_PRO</field><field name="name">Déclaration annuelle du revenu global (IR professionnel, RNR/RNS)</field>
+        <field name="sequence">22</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">annual</field><field name="annual_basis">calendar</field>
+        <field name="deadline_day">30</field><field name="deadline_month_offset">4</field>
+        <field name="applies_regime">ir</field><field name="create_task" eval="True"/><field name="task_days_before">45</field>
+        <field name="description">Déclaration du revenu global des personnes physiques au résultat net réel ou simplifié avant le 1er mai.</field>
+    </record>
+    <record id="obl_ir_sal" model="cabinet.obligation.type">
+        <field name="code">IR_SAL</field><field name="name">IR sur salaires retenu à la source (SIMPL-IR)</field>
+        <field name="sequence">30</field><field name="category">social</field><field name="authority">DGI</field>
+        <field name="periodicity">monthly</field><field name="deadline_day">0</field><field name="deadline_month_offset">1</field>
+        <field name="requires_employees" eval="True"/><field name="create_task" eval="True"/><field name="task_days_before">7</field>
+        <field name="description">Versement de l'IR retenu sur les salaires du mois avant la fin du mois suivant.</field>
+    </record>
+    <record id="obl_cnss" model="cabinet.obligation.type">
+        <field name="code">CNSS</field><field name="name">Déclaration et paiement CNSS / AMO (DAMANCOM)</field>
+        <field name="sequence">31</field><field name="category">social</field><field name="authority">CNSS</field>
+        <field name="periodicity">monthly</field><field name="deadline_day">10</field><field name="deadline_month_offset">1</field>
+        <field name="requires_employees" eval="True"/><field name="create_task" eval="True"/><field name="task_days_before">5</field>
+        <field name="description">Déclaration des salaires et paiement des cotisations du mois avant le 10 du mois suivant.</field>
+    </record>
+    <record id="obl_9421" model="cabinet.obligation.type">
+        <field name="code">ETAT_9421</field><field name="name">État annuel des salaires (9421)</field>
+        <field name="sequence">32</field><field name="category">social</field><field name="authority">DGI</field>
+        <field name="periodicity">annual</field><field name="annual_basis">calendar</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">2</field>
+        <field name="requires_employees" eval="True"/><field name="create_task" eval="True"/><field name="task_days_before">30</field>
+        <field name="description">Déclaration annuelle des traitements et salaires avant le 1er mars.</field>
+    </record>
+    <record id="obl_ras_tiers" model="cabinet.obligation.type">
+        <field name="code">RAS_TIERS</field><field name="name">Déclaration des rémunérations versées à des tiers</field>
+        <field name="sequence">40</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">annual</field><field name="annual_basis">fy</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">3</field>
+        <field name="create_task" eval="False"/>
+        <field name="description">Déposée avec la déclaration du résultat fiscal (honoraires, commissions, courtages…).</field>
+    </record>
+    <record id="obl_ras_mensuelle" model="cabinet.obligation.type">
+        <field name="code">RAS_M</field><field name="name">Retenues à la source (TVA, IS, honoraires, non-résidents)</field>
+        <field name="sequence">41</field><field name="category">fiscal</field><field name="authority">DGI</field>
+        <field name="periodicity">monthly</field><field name="deadline_day">0</field><field name="deadline_month_offset">1</field>
+        <field name="create_task" eval="False"/>
+        <field name="description">Versement des retenues opérées dans le mois avant la fin du mois suivant (si le dossier en pratique).</field>
+    </record>
+    <record id="obl_tp" model="cabinet.obligation.type">
+        <field name="code">TP</field><field name="name">Taxe professionnelle et taxe de services communaux (rôle)</field>
+        <field name="sequence">50</field><field name="category">fiscal</field><field name="authority">DGI / TGR</field>
+        <field name="periodicity">annual</field><field name="annual_basis">calendar</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">1</field>
+        <field name="create_task" eval="False"/>
+        <field name="description">Rôle émis par l'administration ; échéance indicative, à ajuster à la réception de l'avis.</field>
+    </record>
+    <record id="obl_tenue" model="cabinet.obligation.type">
+        <field name="code">TENUE_M</field><field name="name">Tenue et révision mensuelle du dossier</field>
+        <field name="sequence">60</field><field name="category">compta</field><field name="authority">Cabinet</field>
+        <field name="periodicity">monthly</field><field name="deadline_day">15</field><field name="deadline_month_offset">1</field>
+        <field name="create_task" eval="True"/><field name="task_days_before">15</field>
+        <field name="description">Saisie des pièces du mois, rapprochement bancaire, lettrage, contrôle des comptes d'attente.</field>
+    </record>
+    <record id="obl_ago" model="cabinet.obligation.type">
+        <field name="code">AGO</field><field name="name">Approbation des comptes (AGO) et dépôt au greffe</field>
+        <field name="sequence">70</field><field name="category">juridique</field><field name="authority">Tribunal de commerce</field>
+        <field name="periodicity">annual</field><field name="annual_basis">fy</field>
+        <field name="deadline_day">0</field><field name="deadline_month_offset">6</field>
+        <field name="applies_regime">is</field><field name="create_task" eval="True"/><field name="task_days_before">30</field>
+        <field name="description">Assemblée générale ordinaire dans les six mois de la clôture, puis dépôt des états de synthèse au greffe.</field>
+    </record>
+</odoo>
