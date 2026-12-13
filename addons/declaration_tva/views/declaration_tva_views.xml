@@ -18,7 +18,7 @@
             <list string="Déclarations TVA EDI" decoration-success="state == 'done'">
                 <field name="name"           string="Référence"/>
                 <field name="company_id"     string="Société"/>
-                <field name="annee"          string="Année"/>
+                <field name="annee" string="Année" options="{'enable_formatting': false}"/>
                 <field name="regime"         string="Périodicité"/>
                 <field name="periode"        string="Période"/>
                 <field name="tva_regime"     string="Régime TVA" optional="show"/>
@@ -59,7 +59,7 @@
                     <group>
                         <group string="Informations">
                             <field name="company_id"       readonly="1"/>
-                            <field name="annee"            readonly="1"/>
+                            <field name="annee" readonly="1" options="{'enable_formatting': false}"/>
                             <field name="regime"           readonly="1"/>
                             <field name="periode"          readonly="1"/>
                             <field name="tva_regime"       readonly="1"/>

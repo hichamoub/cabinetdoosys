@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_bilan_cpc_wizard" model="ir.actions.act_window">
+        <field name="name">Bilan / CPC (CGNC)</field>
+        <field name="res_model">bilan.cpc.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_bilan_cpc_wizard_form" model="ir.ui.view">
+        <field name="name">bilan.cpc.wizard.form</field>
+        <field name="model">bilan.cpc.wizard</field>
+        <field name="arch" type="xml">
+            <form string="États de synthèse CGNC">
+                <group>
+                    <group string="Société et exercice">
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="date_from_n1"/>
+                        <field name="date_to_n1"/>
+                    </group>
+                    <group string="États">
+                        <field name="include_ba"/>
+                        <field name="include_bp"/>
+                        <field name="include_cpc"/>
+                        <field name="include_esg"/>
+                        <field name="include_t04"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate_report" string="Ouvrir" type="object" class="btn-primary"/>
+                    <button name="action_print_pdf" string="PDF" type="object" class="btn-secondary"/>
+                    <button name="action_export_xlsx" string="XLSX" type="object" class="btn-secondary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cgnc_instances" model="ir.actions.act_window">
+        <field name="name">États CGNC générés</field>
+        <field name="res_model">mis.report.instance</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("cgnc_key", "!=", False)]</field>
+        <field name="context">{"search_default_group_by_company": 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_cgnc_root"
+        name="États CGNC"
+        parent="account.menu_finance_reports"
+        sequence="96"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+    <menuitem
+        id="menu_bilan_cpc_rapports"
+        name="Bilan / CPC / ESG"
+        parent="menu_cgnc_root"
+        action="action_bilan_cpc_wizard"
+        sequence="1"
+    />
+    <menuitem
+        id="menu_cgnc_instances"
+        name="États générés"
+        parent="menu_cgnc_root"
+        action="action_cgnc_instances"
+        sequence="2"
+    />
+
+</odoo>

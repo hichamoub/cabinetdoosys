@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_declaration_is_wizard_user,declaration.is.wizard user,declaration.is.wizard,account.group_account_user,crud,
+access_declaration_is_history_user,declaration.is.history user,declaration.is.history,account.group_account_user,crud,

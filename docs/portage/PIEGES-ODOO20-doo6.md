@@ -90,3 +90,40 @@
 - `account.payment.state` vaut `reconciled` après rapprochement (plus `paid`).
 - `account.payment.register.payment_difference_handling` ne dépend que de `early_payment_discount_mode` : une valeur écrite par code (`'reconcile'`) n'est pas écrasée au recalcul de `amount`.
 
+
+## Complément (portage balance_doosys → mis_builder + declaration_is, lot 5 ; détails : docs/portage/2026-12-13-lot5-balance-is.md)
+
+- **mis_builder, KPI multi + filtre de sous-KPI par colonne** : dans une colonne filtrée (ex. N-1 →
+  `net` seul), `locals_dict[kpi]` est un `SimpleArray` nommé des seuls sous-KPI de la colonne :
+  `ba8.brut` lève `#ERR` ; chaque expression de sous-KPI doit être autonome (`balp[211%] - balp[2811%]`,
+  pas `ba8.brut + ba8.amort`). Un KPI non multi dans un rapport à sous-KPI doit renvoyer un tuple de la
+  longueur de la colonne (`ba8 + ba9` passe, `AccountingNone` seul lève `SubKPIUnknownTypeError`) :
+  les lignes d'en-tête / de résultat sont des KPI `multi` avec `AccountingNone` par sous-KPI.
+- **mis_builder, colonne de comparaison** : `source = cmpcol` exige `mode = none` et les deux périodes
+  déjà créées (second `write` après le `create`) ; `compare_method = diff` sur les KPI sinon pourcentage.
+- **mis_builder, données XML** : KPI simple → `<field name="expression">` (l'inverse crée
+  `mis.report.kpi.expression`) ; KPI multi → `multi = True` sans `expression`, puis un enregistrement
+  `mis.report.kpi.expression` par sous-KPI (`kpi_id`, `subkpi_id`, `name`).
+- **mis_builder, droits** : `mis.report.instance` n'est créable que par `account.group_account_manager`
+  → création en `sudo` depuis l'assistant, lecture / aperçu possibles pour `group_account_user`.
+- `account.account.code` est calculé et dépendant de la société (`code_store` jsonb) : plus de SQL sur
+  `code_store->>'1'` ; `search([("code", "=like", …), ("company_ids", "in", company.id)])` avec
+  `with_company(company)`. `_read_group(domain, [], ["debit:sum", "credit:sum"])` renvoie `[(debit, credit)]`.
+- `ir.attachment.create` refuse `datas` (`AssertionError: _check_contents should handle that`) : passer
+  `raw` (bytes) ; la relecture d'un `Binary` donne un `BinaryValue` → `bytes(att.raw)`.
+- `ir.actions.report.report_action()` appelé en admin sans `external_report_layout_id` renvoie l'assistant
+  de mise en page (`web.action_base_document_layout_configurator`), pas `ir.actions.report` : contexte
+  `discard_logo_check=True` (ou `config=False`) dans les tests. `report_name` de l'action = nom du gabarit
+  QWeb (`mis_builder.report_mis_report_instance`), pas l'xmlid du rapport.
+- En mode test, `_render_qweb_pdf` renvoie du HTML (sauf `force_report_rendering`) ; les apostrophes
+  y sont `&#39;` → `html.unescape` avant de chercher un libellé.
+- `ir.config_parameter.set_param` / `get_param` ont disparu → `set_str` / `get_str` (`set_int`, `set_bool`…).
+- `name_get` n'existe plus → `_compute_display_name`.
+- Test sur une société créée : `try_loading("ma", company=…)` puis ajouter la société à
+  `env.user.company_ids` et poser `allowed_company_ids` dans le contexte, sinon les comptes du plan
+  (propres à la société) sont invisibles.
+- `--with-demo` + `doosys_cabinet` : les données de démo créent déjà des sociétés au plan marocain
+  (avertissement amont « try_loading without a fully loaded registry », sans effet).
+- `odoo shell` hors processus web : wkhtmltopdf ne trouve pas les bundles CSS (`ContentNotFoundError` /
+  `ConnectionRefusedError` selon `web.base.url`) ; le PDF est produit sans style.
+

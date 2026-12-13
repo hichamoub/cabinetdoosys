@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_declaration_is_history_tree" model="ir.ui.view">
+        <field name="name">declaration.is.history.list</field>
+        <field name="model">declaration.is.history</field>
+        <field name="arch" type="xml">
+            <list string="Historique des déclarations IS">
+                <field name="company_id"/>
+                <field name="annee_exercice"/>
+                <field name="date_debut" optional="hide"/>
+                <field name="date_fin" optional="hide"/>
+                <field name="date_generation"/>
+                <field name="statut" widget="badge" decoration-success="statut == 'generated'"/>
+                <field name="xml_filename"/>
+                <button name="action_download_zip" type="object" string="Télécharger" icon="download"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_declaration_is_history" model="ir.actions.act_window">
+        <field name="name">Historique des déclarations IS</field>
+        <field name="res_model">declaration.is.history</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_declaration_is_history_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune déclaration IS générée pour l'instant.
+            </p>
+        </field>
+    </record>
+
+</odoo>
