@@ -79,6 +79,9 @@ def list_databases(refresh: bool = False) -> list[str]:
             headers={"Content-Type": "application/json", "User-Agent": "doo6-cab-mcp"}, method="POST")
         with urllib.request.urlopen(req, timeout=15) as resp:
             names = sorted(json.loads(resp.read()).get("result") or [])
+        # La base PostgreSQL de Nextcloud partage le serveur : ce n'est pas une base Odoo.
+        exclude = set(_env_list("ODOO_DATABASES_EXCLUDE")) | {os.environ.get("NEXTCLOUD_DB", "nextcloud")}
+        names = [n for n in names if n not in exclude]
     except (urllib.error.URLError, ValueError, AttributeError) as e:
         log.warning("liste des bases Odoo indisponible (%s) : repli sur ODOO_DATABASES/ODOO_DB", e)
         names = sorted(allow | ({DEFAULT_DB} if DEFAULT_DB else set()))

@@ -1,5 +1,5 @@
 import calendar
-from datetime import date
+from datetime import timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
@@ -94,7 +94,7 @@ class CabinetPeriodReview(models.Model):
         """Réouvre la période : recule les dates de blocage à la fin du mois précédent (si elles pointaient sur cette période)."""
         for rec in self:
             company = rec.company_id.sudo()
-            previous_end = rec.period_start - fields.Date.to_date('0001-01-02').__class__.resolution if False else (rec.period_start.replace(day=1) - __import__('datetime').timedelta(days=1))
+            previous_end = rec.period_start.replace(day=1) - timedelta(days=1)
             vals = {f: previous_end for f in ('sale_lock_date', 'purchase_lock_date', 'tax_lock_date') if company[f] and company[f] >= rec.period_end}
             if vals:
                 company.write(vals)
@@ -110,7 +110,7 @@ class CabinetPeriodReview(models.Model):
     def _cron_create_reviews(self):
         """Crée la revue du mois précédent pour chaque dossier en mode gestion ou dépôt avec société."""
         today = fields.Date.context_today(self)
-        prev = (today.replace(day=1) - __import__('datetime').timedelta(days=1)).replace(day=1)
+        prev = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
         for dossier in self.env['cabinet.dossier'].search([('company_id', '!=', False), ('active', '=', True)]):
             if not self.search_count([('dossier_id', '=', dossier.id), ('period_start', '=', prev)]):
                 self.create({'dossier_id': dossier.id, 'period_start': prev})

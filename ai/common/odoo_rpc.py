@@ -25,8 +25,11 @@ class OdooClient:
     def _call(self, service: str, method: str, *args: Any) -> Any:
         payload = {"jsonrpc": "2.0", "method": "call", "id": 1,
                    "params": {"service": service, "method": method, "args": list(args)}}
-        req = urllib.request.Request(f"{self.url}/jsonrpc", data=json.dumps(payload).encode(),
-                                     headers={"Content-Type": "application/json", "User-Agent": "doo6-cab-ai"})
+        # Odoo 20 : avec plusieurs bases, l'en-tête X-Odoo-Database désigne la base (sinon /jsonrpc répond 404).
+        headers = {"Content-Type": "application/json", "User-Agent": "doo6-cab-ai"}
+        if self.db:
+            headers["X-Odoo-Database"] = self.db
+        req = urllib.request.Request(f"{self.url}/jsonrpc", data=json.dumps(payload).encode(), headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 data = json.loads(resp.read())

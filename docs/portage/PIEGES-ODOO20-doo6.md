@@ -62,3 +62,7 @@
 - Les actions de lettrage (`action_bank_statement_line_reconcile*`) exigent `active_id` = journal : les ouvrir depuis le tableau de bord Facturation ou `/odoo/action-<xmlid>?active_id=<journal>` ; sans cela « Name 'active_id' is not defined » (comportement amont, pas un bug de portage).
 - `--test-enable` sans `--test-tags /module,…` rejoue les tests de **toutes** les dépendances (account, mail… > 1 h) ; toujours restreindre.
 - Les tests JS OCA (`test_js.py`, hoot) sont silencieusement ignorés dans l'image (`websocket-client` absent, pas de Chrome) : le portage Owl 3 se vérifie avec `scripts/ui_check_reconcile.py` (Playwright sur l'hôte, base avec démo `--with-demo` + `l10n_generic_coa`).
+
+## Complément (services IA / RPC)
+- Odoo 20 : XML-RPC et JSON-RPC vivent dans le module `rpc` (auto-installé) ; dès qu'un serveur sert **plusieurs bases**, `/jsonrpc` et `/xmlrpc/2/…` répondent **404** tant que la base n'est pas désignée par l'en-tête **`X-Odoo-Database`** (`?db=` ne suffit pas). `ai/common/odoo_rpc.py` l'envoie systématiquement.
+- `/web/database/list` renvoie toutes les bases du serveur PostgreSQL, y compris celle de Nextcloud : exclue dans `odoo_guard.list_databases` (`NEXTCLOUD_DB`, `ODOO_DATABASES_EXCLUDE`).
