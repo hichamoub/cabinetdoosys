@@ -50,3 +50,15 @@
 - Champ personnalisé (`fields.Field` sous-classé) : importer son module dans `__init__`, sinon les champs manuels de ce type sont ignorés.
 - `--test-enable` force le serveur HTTP : `--http-port=<libre> --gevent-port=<libre>` ; relancer avec `-u` pour rejouer les tests d'un module déjà installé.
 - `odoo-test-helper` : aucune version ne supporte Odoo 19/20 → chargeur local `oca/fs_folder/tests/fake_model_loader.py`.
+
+## Complément (portage banque / lettrage : account_reconcile_oca, account_reconcile_model_oca, account_mass_reconcile, account_statement_import_*)
+- `BadgeSelectionField` (badge_selection) → `BadgesSelectionField` (`@web/views/fields/badges_selection/badges_selection_field`), **sélection seulement** : le many2one se réimplémente (options via `web_search_read` + `useSpecialData`, `record.update({champ: {id, display_name}})`). Avec `useProps`, redéclarer tout le schéma du parent sinon les props héritées sont ignorées.
+- `parseDate(valeur, options)` : plus que deux arguments (`isUTC` disparu).
+- `account.move.checked` → `review_state` (`todo` / `anomaly` / `reviewed`) ; garder un champ `checked` calculé/inverse pour l'API du widget.
+- Modèles SQL : `_table_query` est une propriété ; `Query(self)` sans `env, table` ; `pg_varchar` supprimé (`_column_type = ("varchar", "varchar")`).
+- `from odoo import registry` → `odoo.orm.registry.Registry` ; `_where_calc(domain).where_clause` → `_search(domain).where_clause` puis `cr.mogrify(sql)` ; `from odoo import _` → `odoo.tools.translate._` ; `res.partner.bank.acc_number` → `account_number` (`sanitized_account_number`), `sanitize_account_number` dans `res_partner_bank` ; `bank_id` de démo → `bank_name`.
+- Champ `Binary` : la valeur lue est un `BinaryValue` (`.content`), l'écriture d'une pièce jointe passe par `raw` ; un test écrit `b64encode(...).decode()`.
+- Icônes `fa-*` dans `<button icon>` → noms Material (`east`, `autorenew`).
+- Les actions de lettrage (`action_bank_statement_line_reconcile*`) exigent `active_id` = journal : les ouvrir depuis le tableau de bord Facturation ou `/odoo/action-<xmlid>?active_id=<journal>` ; sans cela « Name 'active_id' is not defined » (comportement amont, pas un bug de portage).
+- `--test-enable` sans `--test-tags /module,…` rejoue les tests de **toutes** les dépendances (account, mail… > 1 h) ; toujours restreindre.
+- Les tests JS OCA (`test_js.py`, hoot) sont silencieusement ignorés dans l'image (`websocket-client` absent, pas de Chrome) : le portage Owl 3 se vérifie avec `scripts/ui_check_reconcile.py` (Playwright sur l'hôte, base avec démo `--with-demo` + `l10n_generic_coa`).

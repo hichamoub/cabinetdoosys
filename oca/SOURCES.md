@@ -17,16 +17,16 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 | `account_invoice_start_end_dates` | 20.0.1.0.0 | LGPL-3 | OCA/account-closing 20.0 | copie (2026-12-13) | account |
 | `account_journal_restrict_mode` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
 | `account_lock_date_update` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
-| `account_mass_reconcile` | 20.0.1.0.0 | AGPL-3 | ? | ? () | account |
+| `account_mass_reconcile` | 20.0.1.0.0 | AGPL-3 | OCA/account-reconcile 18.0 (pas de 19.0) | 18.0→20.0 (Registry, _search().where_clause, icônes Material, ir.rule → ir.access.csv) (2026-12-13) | account |
 | `account_move_line_tax_editable` | 20.0.1.0.1 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
 | `account_move_name_sequence` | 20.0.1.0.5 | AGPL-3 | OCA/account-financial-tools 19.0 | 19.0→20.0 (document_sequence_editable, ir.access désactivé) (2026-12-13) | account |
-| `account_reconcile_model_oca` | 20.0.1.3.1 | LGPL-3 | ? | ? () | account |
-| `account_reconcile_oca` | 20.0.1.2.3 | AGPL-3 | ? | ? () | account_statement_base |
+| `account_reconcile_model_oca` | 20.0.1.3.1 | LGPL-3 | OCA/account-reconcile 18.0 (pas de 19.0) | 18.0→20.0 (vocabulaire account.reconcile.model 20, _retrieve_partner multi-enregistrements, execute_query, ir.access.csv) (2026-12-13) | account |
+| `account_reconcile_oca` | 20.0.1.2.3 | AGPL-3 | OCA/account-reconcile 19.0 | 19.0→20.0 (review_state au lieu de checked, Query/SQL/_table_sql, Owl 3 : widget de lettrage, kanban, formulaire, notebook) (2026-12-13) | account_statement_base |
 | `account_statement_base` | 20.0.1.0.0 | LGPL-3 | OCA/account-reconcile 20.0 | copie (2026-12-13) | account |
 | `account_statement_import_base` | 20.0.1.0.0 | LGPL-3 | OCA/bank-statement-import 20.0 | copie (2026-12-13) | account_statement_base |
-| `account_statement_import_file` | 20.0.1.0.1 | LGPL-3 | ? | ? () | account_statement_import_base |
-| `account_statement_import_ofx` | 20.0.1.0.0 | AGPL-3 | ? | ? () | account_statement_import_file |
-| `account_statement_import_sheet_file` | 20.0.2.0.4 | AGPL-3 | ? | ? () | account_statement_import_file |
+| `account_statement_import_file` | 20.0.1.0.1 | LGPL-3 | OCA/bank-statement-import 19.0 | 19.0→20.0 (res.partner.bank account_number/bank_name, Binary .content/raw, _get_bank_statements_available_sources) (2026-12-13) | account_statement_import_base |
+| `account_statement_import_ofx` | 20.0.1.0.0 | AGPL-3 | OCA/bank-statement-import 19.0 | 19.0→20.0 (account_number, b64 str) (2026-12-13) | account_statement_import_file |
+| `account_statement_import_sheet_file` | 20.0.2.0.4 | AGPL-3 | OCA/bank-statement-import 19.0 | 19.0→20.0 (account_number, b64 str) (2026-12-13) | account_statement_import_file |
 | `account_tax_balance` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-reporting 20.0 | copie (2026-12-13) | account, date_range |
 | `account_usability` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
 | `agreement` | 20.0.2.2.2 | AGPL-3 | OCA/agreement porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | mail |

@@ -90,6 +90,13 @@
   "portage": "copie",
   "version": "20.0.1.0.0"
  },
+ "account_mass_reconcile": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-reconcile 18.0 (pas de 19.0)",
+  "portage": "18.0→20.0 (Registry, _search().where_clause, icônes Material, ir.rule → ir.access.csv)",
+  "version": "20.0.1.0.0"
+ },
  "account_move_line_tax_editable": {
   "date": "2026-12-13",
   "licence": "AGPL-3",
@@ -104,6 +111,20 @@
   "portage": "19.0→20.0 (document_sequence_editable, ir.access désactivé)",
   "version": "20.0.1.0.5"
  },
+ "account_reconcile_model_oca": {
+  "date": "2026-12-13",
+  "licence": "LGPL-3",
+  "origine": "OCA/account-reconcile 18.0 (pas de 19.0)",
+  "portage": "18.0→20.0 (vocabulaire account.reconcile.model 20, _retrieve_partner multi-enregistrements, execute_query, ir.access.csv)",
+  "version": "20.0.1.3.1"
+ },
+ "account_reconcile_oca": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-reconcile 19.0",
+  "portage": "19.0→20.0 (review_state au lieu de checked, Query/SQL/_table_sql, Owl 3 : widget de lettrage, kanban, formulaire, notebook)",
+  "version": "20.0.1.2.3"
+ },
  "account_statement_base": {
   "date": "2026-12-13",
   "licence": "LGPL-3",
@@ -117,6 +138,27 @@
   "origine": "OCA/bank-statement-import 20.0",
   "portage": "copie",
   "version": "20.0.1.0.0"
+ },
+ "account_statement_import_file": {
+  "date": "2026-12-13",
+  "licence": "LGPL-3",
+  "origine": "OCA/bank-statement-import 19.0",
+  "portage": "19.0→20.0 (res.partner.bank account_number/bank_name, Binary .content/raw, _get_bank_statements_available_sources)",
+  "version": "20.0.1.0.1"
+ },
+ "account_statement_import_ofx": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/bank-statement-import 19.0",
+  "portage": "19.0→20.0 (account_number, b64 str)",
+  "version": "20.0.1.0.0"
+ },
+ "account_statement_import_sheet_file": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/bank-statement-import 19.0",
+  "portage": "19.0→20.0 (account_number, b64 str)",
+  "version": "20.0.2.0.4"
  },
  "account_tax_balance": {
   "date": "2026-12-13",

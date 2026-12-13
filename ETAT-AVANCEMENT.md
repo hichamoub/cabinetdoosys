@@ -1,6 +1,6 @@
 # État d'avancement — plateforme experts-comptables doo6.ma
 
-Dernière mise à jour : 2026-12-13 nuit (session Claude Code), lot 0 terminé. Lire d'abord `docs/CONCEPTION.md`, puis ce fichier.
+Dernière mise à jour : 2026-12-13 après-midi (session Claude Code), lot 1 terminé. Sections datées en bas de fichier, la plus récente en dernier. Lire d'abord `docs/CONCEPTION.md`, puis ce fichier.
 
 ## Fait
 - 13/12 : vérification de l'existant (aucun projet cabinet comptable ; packs fiscaux Doosys trouvés sur GitLab : `doosys1/balance_doosys`, `doosys1/ras`, `doosys_commun/teledeclaration`).
@@ -17,7 +17,7 @@ Dernière mise à jour : 2026-12-13 nuit (session Claude Code), lot 0 terminé. 
   Mémoire de la pile complète : ~0,5 Go.
 
 ## En cours
-- Lot 1 — Communautaire : rien de commencé (copie OCA 20.0, portages 19→20, `oca/SOURCES.md`).
+- Lot 5 (fiscal MA) : modules copiés en 18.0 non portés ; lot 6 : `doosys_cabinet_gestion` écrit, non testé. Voir la dernière section.
 
 ## Pièges rencontrés (Odoo 20 / images)
 - `--without-demo` est booléen depuis 19.0 (`--without-demo=all` → avertissement).
@@ -70,3 +70,28 @@ curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
 - Lot 6 : `addons/doosys_cabinet_gestion` écrit (revue de période, verrouillage, utilisateurs client, 3 tests) mais **pas encore installé ni testé** ; connecteur non commencé.
 - Pile demo : conteneur odoo recréé sur l'image avec queue_job ; bases `demo`, `cab_demo` (démo complète + portail, utilisateur karim@…), `cab_test` (tests), `port_c/e/f/g` (agents).
 - Reprise : lire ce fichier, vérifier les rapports des agents (ou relancer les portages module par module), installer/tester `doosys_cabinet_gestion` sur `cab_test`, puis connecteur (lot 6), IA (lot 7), maître Tower + paie (lot 8).
+
+## 2026-12-13 après-midi — lot 1 terminé (groupe C banque / lettrage)
+
+- **Lot 1 terminé** : les 6 modules du groupe C (`account_statement_import_file`, `_sheet_file`, `_ofx`, `account_reconcile_model_oca`,
+  `account_reconcile_oca`, `account_mass_reconcile`) sont portés, **136 tests au vert** (`--test-tags` restreint aux 6 modules), inscrits
+  dans `oca/ORIGINS.json` / `SOURCES.md` (55 modules tiers). Origines : account-reconcile 19.0 (reconcile_oca) et 18.0 (model_oca,
+  mass_reconcile : pas de 19.0), bank-statement-import 19.0.
+- **Widget de lettrage Owl 3 vérifié dans un vrai navigateur** (Playwright sur l'hôte, `scripts/ui_check_reconcile.py`, base `port_c`
+  avec démo + `l10n_generic_coa`) : kanban des lignes, formulaire de lettrage, badges de modèles (ligne « Bank Fees » ajoutée par onchange),
+  lettrage avec une facture choisie dans la liste, remise à zéro, onglet Manual operation, vues mass reconcile / historique, assistant
+  d'import, modèles de lettrage : 0 erreur JS, 0 erreur serveur, 2 lignes lettrées (9 → 7). Les tests JS hoot d'OCA ne tournent pas dans
+  l'image (pas de Chrome) : ce script les remplace.
+- **Cohabitation** : les 55 modules d'`oca/` installés ensemble sur `port_c` (131 modules au total) sans erreur ; vues de lettrage
+  rechargées ensuite sans erreur.
+- Pièges ajoutés dans `docs/portage/PIEGES-ODOO20-doo6.md` (badges_selection many2one, parseDate, review_state, Registry, account_number,
+  BinaryValue, `active_id` des actions de lettrage, `--test-tags`, tests JS ignorés).
+- Accès de test (tailnet uniquement, Tailscale Serve) : `https://vps-c96a8b1b.tail6dd455.ts.net:10169/web/login?db=cab_demo`
+  (désactiver : `sudo tailscale serve --https=10169 off`). Le VPS ne peut pas exposer 80/443 (Nextcloud AIO).
+- Bases : `port_c` supprimée après vérification ; restent `demo`, `cab_demo`, `cab_test`.
+
+### Reprise (ordre)
+1. Lot 5 Fiscal MA : porter `addons/declaration_tva`, `ras_configuration_fiches`, `ras_declaration`, `ras_payment` (copies 18.0 non
+   committées, `installable=False` tant que la version reste 18.0), écrire `doosys_fiscal_ma_etats`, bascule `balance_doosys` → mis_builder.
+2. Lot 6 : installer/tester `doosys_cabinet_gestion` sur `cab_test`, puis `doosys_cabinet_connector` + `extension.yml`.
+3. Lot 7 IA (le conteneur `mcp` de la pile demo est marqué unhealthy : à regarder en ouvrant le lot), lot 8 Tower + paie.
