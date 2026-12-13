@@ -1,0 +1,44 @@
+# Sources des modules tiers (oca/)
+
+Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module garde sa licence d'origine.
+
+| Module | Version | Licence | Origine | Portage | Dépendances |
+|---|---|---|---|---|---|
+| `account_credit_control` | 20.0.1.0.0 | AGPL-3 | OCA/credit-control 20.0 | copie (2026-12-13) | base, account, mail |
+| `account_financial_risk` | 20.0.1.0.0 | AGPL-3 | OCA/credit-control 20.0 | copie (2026-12-13) | contacts, account |
+| `account_invoice_refund_link` | 20.0.1.0.0 | AGPL-3 | OCA/account-invoicing 20.0 | copie (2026-12-13) | account |
+| `account_invoice_start_end_dates` | 20.0.1.0.0 | LGPL-3 | OCA/account-closing 20.0 | copie (2026-12-13) | account |
+| `account_journal_restrict_mode` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
+| `account_lock_date_update` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
+| `account_move_line_tax_editable` | 20.0.1.0.1 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
+| `account_statement_base` | 20.0.1.0.0 | LGPL-3 | OCA/account-reconcile 20.0 | copie (2026-12-13) | account |
+| `account_statement_import_base` | 20.0.1.0.0 | LGPL-3 | OCA/bank-statement-import 20.0 | copie (2026-12-13) | account_statement_base |
+| `account_tax_balance` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-reporting 20.0 | copie (2026-12-13) | account, date_range |
+| `account_usability` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
+| `agreement` | 20.0.2.2.2 | AGPL-3 | OCA/agreement porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | mail |
+| `agreement_project` | 20.0.1.1.1 | AGPL-3 | OCA/agreement porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | agreement, project |
+| `agreement_sale` | 20.0.1.1.1 | AGPL-3 | OCA/agreement porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | sale_management, agreement |
+| `base_technical_features` | 20.0.1.0.0 | AGPL-3 | OCA/server-ux 20.0 | copie (2026-12-13) | base |
+| `contract` | 20.0.1.7.2 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | base, account, product, portal |
+| `contract_line_successor` | 20.0.1.0.2 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | contract |
+| `contract_sale` | 20.0.1.0.0 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | sale, contract |
+| `contract_termination` | 20.0.1.0.2 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | contract_line_successor |
+| `date_range` | 20.0.1.0.1 | LGPL-3 | OCA/server-ux 20.0 | copie (2026-12-13) | web |
+| `dms` | 20.0.1.0.6 | LGPL-3 | OCA/dms 20.0 | copie (2026-12-13) | mail, http_routing, onboarding, portal, base, web |
+| `dms_auto_classification` | 20.0.1.0.0 | AGPL-3 | OCA/dms 20.0 | copie (2026-12-13) | dms |
+| `dms_field` | 20.0.1.0.0 | LGPL-3 | OCA/dms 20.0 | copie (2026-12-13) | dms |
+| `fs_attachment` | 20.0.1.0.0 | AGPL-3 | OCA/storage PR 679 porté dans odoodoosys | copie odoodoosys 05/12 (2026-12-13) | fs_storage |
+| `fs_storage` | 20.0.1.0.0 | LGPL-3 | OCA/storage 20.0 | copie (2026-12-13) | base, base_sparse_field |
+| `helpdesk_mgmt` | 20.0.1.4.0 | AGPL-3 | OCA/helpdesk porté 19→20 dans odoodoosys | copie odoodoosys (2026-12-13) | mail, portal |
+| `helpdesk_mgmt_project` | 20.0.1.0.0 | AGPL-3 | OCA/helpdesk porté 19→20 dans odoodoosys | copie odoodoosys (2026-12-13) | helpdesk_mgmt, project |
+| `helpdesk_type` | 20.0.1.1.0 | AGPL-3 | OCA/helpdesk porté 19→20 dans odoodoosys | copie odoodoosys (2026-12-13) | helpdesk_mgmt |
+| `product_contract` | 20.0.2.0.1 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | product, contract_termination, sale |
+| `project_task_default_stage` | 20.0.1.0.0 | AGPL-3 | OCA/project 20.0 | copie (2026-12-13) | project |
+| `queue_job` | 20.0.1.0.0 | LGPL-3 | OCA/queue 20.0 | copie (2026-12-13) | mail, base_sparse_field, web |
+| `report_xlsx` | 20.0.1.0.1 | AGPL-3 | OCA/reporting-engine 20.0 | copie (2026-12-13) | base, web |
+| `report_xlsx_helper` | 20.0.1.0.0 | AGPL-3 | OCA/reporting-engine 20.0 | copie (2026-12-13) | report_xlsx |
+| `server_action_mass_edit` | 20.0.1.0.0 | AGPL-3 | OCA/server-ux 20.0 | copie (2026-12-13) | base |
+| `web_environment_ribbon` | 20.0.1.0.0 | AGPL-3 | OCA/web 20.0 | copie (2026-12-13) | web |
+| `web_responsive` | 20.0.1.0.1 | LGPL-3 | OCA/web 20.0 | copie (2026-12-13) | web, web_tour, mail |
+
+36 modules.

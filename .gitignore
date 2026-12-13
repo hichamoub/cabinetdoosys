@@ -15,3 +15,5 @@ data/
 *.tar.gz
 *.zip
 .DS_Store
+# sources tierces téléchargées (tarballs OCA), hors git
+src/

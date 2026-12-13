@@ -1,0 +1,254 @@
+{
+ "account_credit_control": {
+  "origine": "OCA/credit-control 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_financial_risk": {
+  "origine": "OCA/credit-control 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_invoice_refund_link": {
+  "origine": "OCA/account-invoicing 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_invoice_start_end_dates": {
+  "origine": "OCA/account-closing 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_journal_restrict_mode": {
+  "origine": "OCA/account-financial-tools 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_lock_date_update": {
+  "origine": "OCA/account-financial-tools 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_move_line_tax_editable": {
+  "origine": "OCA/account-financial-tools 20.0",
+  "version": "20.0.1.0.1",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_statement_base": {
+  "origine": "OCA/account-reconcile 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_statement_import_base": {
+  "origine": "OCA/bank-statement-import 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_tax_balance": {
+  "origine": "OCA/account-financial-reporting 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "account_usability": {
+  "origine": "OCA/account-financial-tools 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "agreement": {
+  "origine": "OCA/agreement porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.2.2.2",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "agreement_project": {
+  "origine": "OCA/agreement porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.1.1.1",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "agreement_sale": {
+  "origine": "OCA/agreement porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.1.1.1",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "base_technical_features": {
+  "origine": "OCA/server-ux 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "contract": {
+  "origine": "OCA/contract porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.1.7.2",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "contract_line_successor": {
+  "origine": "OCA/contract porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.1.0.2",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "contract_sale": {
+  "origine": "OCA/contract porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "contract_termination": {
+  "origine": "OCA/contract porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.1.0.2",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "date_range": {
+  "origine": "OCA/server-ux 20.0",
+  "version": "20.0.1.0.1",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "dms": {
+  "origine": "OCA/dms 20.0",
+  "version": "20.0.1.0.6",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "dms_auto_classification": {
+  "origine": "OCA/dms 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "dms_field": {
+  "origine": "OCA/dms 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "fs_attachment": {
+  "origine": "OCA/storage PR 679 porté dans odoodoosys",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys 05/12",
+  "date": "2026-12-13"
+ },
+ "fs_storage": {
+  "origine": "OCA/storage 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "helpdesk_mgmt": {
+  "origine": "OCA/helpdesk porté 19→20 dans odoodoosys",
+  "version": "20.0.1.4.0",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "helpdesk_mgmt_project": {
+  "origine": "OCA/helpdesk porté 19→20 dans odoodoosys",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "helpdesk_type": {
+  "origine": "OCA/helpdesk porté 19→20 dans odoodoosys",
+  "version": "20.0.1.1.0",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "product_contract": {
+  "origine": "OCA/contract porté 19→20 dans odoodoosys (13/12)",
+  "version": "20.0.2.0.1",
+  "licence": "AGPL-3",
+  "portage": "copie odoodoosys",
+  "date": "2026-12-13"
+ },
+ "project_task_default_stage": {
+  "origine": "OCA/project 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "queue_job": {
+  "origine": "OCA/queue 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "report_xlsx": {
+  "origine": "OCA/reporting-engine 20.0",
+  "version": "20.0.1.0.1",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "report_xlsx_helper": {
+  "origine": "OCA/reporting-engine 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "server_action_mass_edit": {
+  "origine": "OCA/server-ux 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "web_environment_ribbon": {
+  "origine": "OCA/web 20.0",
+  "version": "20.0.1.0.0",
+  "licence": "AGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ },
+ "web_responsive": {
+  "origine": "OCA/web 20.0",
+  "version": "20.0.1.0.1",
+  "licence": "LGPL-3",
+  "portage": "copie",
+  "date": "2026-12-13"
+ }
+}

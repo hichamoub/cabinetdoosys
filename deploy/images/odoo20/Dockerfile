@@ -13,6 +13,7 @@ RUN TE=$(python3 -c "import importlib.metadata as m; print(m.version('typing_ext
         "python-slugify>=8" \
         "openpyxl>=3.1" \
         "xlrd>=2.0" \
+        "openupgradelib" \
     && rm -rf /root/.cache
 COPY deploy/images/odoo20/odoo.conf.tpl /etc/odoo/odoo.conf.tpl
 COPY deploy/images/odoo20/doo6-entrypoint.sh /doo6-entrypoint.sh
