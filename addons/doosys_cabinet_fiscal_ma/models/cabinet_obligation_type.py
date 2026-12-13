@@ -4,6 +4,7 @@ DECLARATION_ACTIONS = {
     'TVA_M': 'declaration_tva.action_wizard_declaration_tva',
     'TVA_T': 'declaration_tva.action_wizard_declaration_tva',
     'RAS_M': 'ras_declaration.action_ras_declaration_wizard',
+    'IS_LIASSE': 'declaration_is.action_declaration_is_wizard',
 }
 
 

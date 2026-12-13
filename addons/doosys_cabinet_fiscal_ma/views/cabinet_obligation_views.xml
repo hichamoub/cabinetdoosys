@@ -14,6 +14,10 @@
                         invisible="not ras_declaration_count">
                     <field name="ras_declaration_count" widget="statinfo" string="Déclarations RAS"/>
                 </button>
+                <button name="action_view_is_history" type="object" class="oe_stat_button" icon="receipt_long"
+                        invisible="not is_history_id">
+                    <div class="o_stat_info"><span class="o_stat_text">Liasse IS</span></div>
+                </button>
             </div>
         </field>
     </record>
