@@ -66,3 +66,11 @@
 ## Complément (services IA / RPC)
 - Odoo 20 : XML-RPC et JSON-RPC vivent dans le module `rpc` (auto-installé) ; dès qu'un serveur sert **plusieurs bases**, `/jsonrpc` et `/xmlrpc/2/…` répondent **404** tant que la base n'est pas désignée par l'en-tête **`X-Odoo-Database`** (`?db=` ne suffit pas). `ai/common/odoo_rpc.py` l'envoie systématiquement.
 - `/web/database/list` renvoie toutes les bases du serveur PostgreSQL, y compris celle de Nextcloud : exclue dans `odoo_guard.list_databases` (`NEXTCLOUD_DB`, `ODOO_DATABASES_EXCLUDE`).
+
+## Complément (portage declaration_tva, lot 5)
+- Champ `Binary` : écrire des `bytes` lève `TypeError … use BinaryValue instead of bytes` → écrire la chaîne base64 (`b64encode(x).decode()`) ; lire `rec.champ.content`.
+- `ma_ice` est validé par `stdnum.ma.ice` (clé mod 97) : valeurs de test valides `001561191000066`, `001234567000062`, `002345678000031`.
+- `view_move_form` : plus de `field[@name='checked']` → ancrer sur `//group[@id='other_tab_group']` ; plus aucun `fa-*` dans les vues account (icônes Material dans `oe_stat_button`).
+- Tests de localisation : `@AccountTestInvoicingCommon.setup_country('ma')` + `setup_chart_template('ma')` sur `setUpClass` ; taxes par `env['account.chart.template'].with_company(c).ref('vat_in_20_146')` ; les taxes d'achat `l10n_ma` sont toutes `on_payment`, aucune à 0 %.
+- Paiement en test : `account.payment.register` avec `active_model/active_ids` puis `_create_payments()` ; retrouvé par `move._get_reconciled_payments()`.
+- Le conteneur ne peut pas écrire dans `/mnt/addons` (bind mount) : un script `odoo shell` écrit dans `/tmp` puis `docker cp`. Détails : `docs/portage/2026-12-13-lot5-declaration_tva.md`.

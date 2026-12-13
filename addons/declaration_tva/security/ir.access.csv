@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_declaration_tva_edi_user,declaration.tva.edi.user,declaration.tva.edi,account.group_account_user,cru,
+access_declaration_tva_edi_manager,declaration.tva.edi.manager,declaration.tva.edi,account.group_account_manager,crud,
+access_wizard_declaration_tva,wizard.declaration.tva,wizard.declaration.tva,account.group_account_user,crud,
+access_wizard_declaration_tva_line,wizard.declaration.tva.line,wizard.declaration.tva.line,account.group_account_user,crud,
