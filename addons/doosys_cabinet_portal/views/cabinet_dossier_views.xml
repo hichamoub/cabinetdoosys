@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_dossier_form_portal" model="ir.ui.view">
+        <field name="name">cabinet.dossier.form.portal</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="inherit_id" ref="doosys_cabinet.view_cabinet_dossier_form"/>
+        <field name="arch" type="xml">
+            <page name="notes" position="before">
+                <page string="Portail client" name="portal">
+                    <group>
+                        <group>
+                            <field name="portal_simple_entry"/>
+                            <field name="portal_show_results"/>
+                        </group>
+                        <group>
+                            <field name="portal_user_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">Pour donner l'accès : fiche du contact client → « Accorder l'accès au portail ». Le contact doit appartenir à la société du dossier.</p>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

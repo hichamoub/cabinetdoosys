@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- fil d'Ariane -->
+    <template id="portal_my_home_menu_cabinet" name="Portal layout : cabinet menu" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'cabinet'" class="breadcrumb-item">
+                <a t-if="dossier" href="/my/cabinet">Mon cabinet</a>
+                <t t-else="">Mon cabinet</t>
+            </li>
+            <li t-if="page_name == 'cabinet' and dossier" class="breadcrumb-item active" t-out="dossier.name"/>
+        </xpath>
+    </template>
+
+    <!-- barre d'onglets du dossier -->
+    <template id="portal_cabinet_nav" name="Cabinet : navigation du dossier">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <h3 class="mb-0"><t t-out="dossier.name"/> <small class="text-muted" t-out="dossier.code"/></h3>
+            <form t-if="len(dossiers) > 1" method="get" class="ms-auto">
+                <select class="form-select form-select-sm" onchange="window.location = '/my/cabinet/' + this.value">
+                    <option t-foreach="dossiers" t-as="d" t-att-value="d.id" t-att-selected="d.id == dossier.id" t-out="d.name"/>
+                </select>
+            </form>
+        </div>
+        <ul class="nav nav-tabs o_cab_nav mb-3">
+            <li class="nav-item"><a t-attf-class="nav-link #{cabinet_page == 'situation' and 'active' or ''}" t-attf-href="/my/cabinet/#{dossier.id}">Situation</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{cabinet_page == 'pieces' and 'active' or ''}" t-attf-href="/my/cabinet/#{dossier.id}/pieces">Pièces</a></li>
+            <li class="nav-item" t-if="dossier_sudo.portal_simple_entry"><a t-attf-class="nav-link #{cabinet_page == 'saisie' and 'active' or ''}" t-attf-href="/my/cabinet/#{dossier.id}/saisie">Déclarer une opération</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{cabinet_page == 'echeances' and 'active' or ''}" t-attf-href="/my/cabinet/#{dossier.id}/echeances">Échéances</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{cabinet_page == 'documents' and 'active' or ''}" t-attf-href="/my/cabinet/#{dossier.id}/documents">Documents</a></li>
+            <li class="nav-item"><a class="nav-link" href="/new/ticket">Demande au cabinet</a></li>
+        </ul>
+        <div t-if="message" class="alert alert-info py-2" role="alert">
+            <t t-if="message == 'no_file'">Aucun fichier reçu.</t>
+            <t t-elif="message == 'entry_ok'">Opération transmise au cabinet.</t>
+            <t t-elif="message.startswith('uploaded_')"><t t-out="message.split('_')[1]"/> fichier(s) déposé(s). Ils seront lus puis vérifiés par votre comptable.</t>
+            <t t-else="" t-out="message"/>
+        </div>
+    </template>
+
+    <!-- accueil multi-dossiers -->
+    <template id="portal_cabinet_home" name="Mon cabinet">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <h3>Mes dossiers</h3>
+            <t t-if="not dossiers"><div class="alert alert-warning">Aucun dossier n'est rattaché à votre compte. Contactez votre cabinet.</div></t>
+            <div class="row g-3">
+                <div t-foreach="dossiers" t-as="d" class="col-md-6 col-lg-4">
+                    <a t-attf-href="/my/cabinet/#{d.id}" class="card h-100 text-decoration-none">
+                        <div class="card-body">
+                            <h5 class="card-title"><t t-out="d.name"/></h5>
+                            <p class="card-text text-muted"><t t-out="d.partner_id.name"/><br/>Prochaine échéance : <span t-field="d.obligation_next_date"/></p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- situation -->
+    <template id="portal_cabinet_situation" name="Cabinet : situation">
+        <t t-call="portal.portal_layout">
+            <t t-call="doosys_cabinet_portal.portal_cabinet_nav"/>
+            <t t-set="cur" t-value="situation['currency']"/>
+            <t t-if="situation['has_company']">
+                <p class="text-muted">Exercice du <span t-out="situation['fy_start']" t-options="{'widget': 'date'}"/> au <span t-out="situation['fy_end']" t-options="{'widget': 'date'}"/>. Chiffres hors taxes, selon les pièces comptabilisées à ce jour.</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3"><div class="card o_cab_kpi h-100"><div class="card-body"><div class="o_cab_kpi_value" t-out="situation['sales']" t-options="{'widget': 'monetary', 'display_currency': cur}"/><div class="text-muted">Chiffre d'affaires</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="card o_cab_kpi h-100"><div class="card-body"><div class="o_cab_kpi_value" t-out="situation['purchases']" t-options="{'widget': 'monetary', 'display_currency': cur}"/><div class="text-muted">Achats et charges</div></div></div></div>
+                    <div class="col-6 col-md-3" t-if="dossier_sudo.portal_show_results"><div class="card o_cab_kpi h-100"><div class="card-body"><div t-attf-class="o_cab_kpi_value #{situation['result'] &lt; 0 and 'text-danger' or 'text-success'}" t-out="situation['result']" t-options="{'widget': 'monetary', 'display_currency': cur}"/><div class="text-muted">Résultat provisoire</div></div></div></div>
+                    <div class="col-6 col-md-3"><div class="card o_cab_kpi h-100"><div class="card-body"><div class="o_cab_kpi_value" t-out="situation['vat_due']" t-options="{'widget': 'monetary', 'display_currency': cur}"/><div class="text-muted">TVA estimée depuis le <span t-out="situation['period_start']" t-options="{'widget': 'date'}"/></div></div></div></div>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6"><div class="alert alert-light border mb-0"><b t-out="situation['overdue_customer']"/> facture(s) client en retard de paiement · <b t-out="situation['overdue_supplier']"/> facture(s) fournisseur échue(s)</div></div>
+                    <div class="col-md-6"><div t-attf-class="alert mb-0 #{missing and 'alert-warning' or 'alert-success'}">
+                        <t t-if="missing"><b t-out="len(missing)"/> pièce(s) attendue(s) : <t t-foreach="missing" t-as="m"><span class="badge text-bg-warning me-1"><t t-out="m['type'].name"/> <t t-out="m['month'].strftime('%m/%Y')"/></span></t></t>
+                        <t t-else="">Toutes les pièces attendues ont été reçues.</t>
+                    </div></div>
+                </div>
+            </t>
+            <t t-else=""><div class="alert alert-info">Votre comptabilité est tenue en dehors de cet espace ; vos pièces et échéances restent consultables ici.</div></t>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card h-100"><div class="card-header fw-bold">Prochaines échéances</div>
+                        <ul class="list-group list-group-flush">
+                            <li t-foreach="obligations" t-as="o" class="list-group-item d-flex justify-content-between"><span><t t-out="o.type_id.name"/> <small class="text-muted" t-out="o.period_label"/></span><span t-field="o.date_deadline"/></li>
+                            <li t-if="not obligations" class="list-group-item text-muted">Aucune échéance à venir.</li>
+                        </ul>
+                        <div class="card-footer"><a t-attf-href="/my/cabinet/#{dossier.id}/echeances">Toutes les échéances</a></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card h-100"><div class="card-header fw-bold">Dernières pièces <span class="badge text-bg-secondary" t-if="pieces_pending"><t t-out="pieces_pending"/> en cours</span></div>
+                        <ul class="list-group list-group-flush">
+                            <li t-foreach="pieces_recent" t-as="p" class="list-group-item d-flex justify-content-between"><span><t t-out="p.file_name or p.name"/> <small class="text-muted" t-out="p.type_id.name"/></span><span class="badge text-bg-light" t-out="piece_labels.get(p.state, p.state)"/></li>
+                            <li t-if="not pieces_recent" class="list-group-item text-muted">Aucune pièce.</li>
+                        </ul>
+                        <div class="card-footer"><a t-attf-href="/my/cabinet/#{dossier.id}/pieces">Déposer des pièces</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mt-3" t-if="fees">
+                <div class="card-header fw-bold">Honoraires du cabinet</div>
+                <table class="table table-sm mb-0"><tbody>
+                    <tr t-foreach="fees" t-as="f"><td><span t-field="f.invoice_date"/></td><td><a t-att-href="f.get_portal_url()" t-out="f.name"/></td><td class="text-end" t-out="f.amount_total" t-options="{'widget': 'monetary', 'display_currency': f.currency_id}"/><td><span t-attf-class="badge #{f.payment_state in ('paid', 'in_payment') and 'text-bg-success' or 'text-bg-warning'}" t-field="f.payment_state"/></td></tr>
+                </tbody></table>
+            </div>
+        </t>
+    </template>
+
+    <!-- pièces -->
+    <template id="portal_cabinet_pieces" name="Cabinet : pièces">
+        <t t-call="portal.portal_layout">
+            <t t-call="doosys_cabinet_portal.portal_cabinet_nav"/>
+            <form method="post" enctype="multipart/form-data" t-attf-action="/my/cabinet/#{dossier.id}/pieces/upload" class="mb-4">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row g-2 mb-2">
+                    <div class="col-md-5">
+                        <select name="type_id" class="form-select">
+                            <option value="">Type de pièce (détecté automatiquement)</option>
+                            <option t-foreach="piece_types" t-as="pt" t-att-value="pt.id" t-out="pt.name"/>
+                        </select>
+                    </div>
+                    <div class="col-md-3"><input type="month" name="period_date" class="form-control" title="Mois concerné"/></div>
+                    <div class="col-md-4"><input type="text" name="note" class="form-control" placeholder="Commentaire (facultatif)"/></div>
+                </div>
+                <div class="o_cab_dropzone">
+                    <input type="file" name="files" multiple="multiple" accept="application/pdf,image/*" capture="environment"/>
+                    <div class="fs-5">Glissez vos factures ici ou <a href="#" class="o_cab_dropzone_browse">choisissez des fichiers</a></div>
+                    <div class="text-muted small">PDF ou photos · 25 Mo max par fichier · depuis un mobile, prenez la photo directement</div>
+                    <div class="o_cab_dropzone_status small mt-2"/>
+                </div>
+                <noscript><button type="submit" class="btn btn-primary mt-2">Envoyer</button></noscript>
+            </form>
+            <div class="d-flex gap-2 mb-2">
+                <a t-foreach="searchbar_filters" t-as="key" t-attf-href="/my/cabinet/#{dossier.id}/pieces?filterby=#{key}" t-attf-class="btn btn-sm #{key == filterby and 'btn-primary' or 'btn-outline-secondary'}" t-out="searchbar_filters[key]['label']"/>
+            </div>
+            <t t-if="pieces" t-call="portal.portal_table">
+                <thead><tr><th>Date</th><th>Fichier</th><th>Type</th><th class="d-none d-md-table-cell">Tiers</th><th class="text-end d-none d-md-table-cell">Montant TTC</th><th>Statut</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="pieces" t-as="p">
+                        <td><span t-field="p.create_date" t-options="{'widget': 'date'}"/></td>
+                        <td><a t-if="p.attachment_id" t-attf-href="/my/cabinet/#{dossier.id}/pieces/#{p.id}/download" t-out="p.file_name"/><t t-else="" t-out="p.name"/></td>
+                        <td t-out="p.type_id.name"/>
+                        <td class="d-none d-md-table-cell" t-out="p.partner_id.name or p.ext_partner_name or ''"/>
+                        <td class="text-end d-none d-md-table-cell"><t t-if="p.ext_amount_total" t-out="p.ext_amount_total" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                        <td><span t-attf-class="badge rounded-pill #{p.state == 'posted' and 'text-bg-success' or (p.state in ('rejected', 'duplicate') and 'text-bg-secondary' or 'text-bg-info')}" t-out="piece_labels.get(p.state, p.state)"/></td>
+                    </tr>
+                </tbody>
+            </t>
+            <div t-else="" class="alert alert-light border">Aucune pièce pour ce filtre.</div>
+            <div t-if="pager" class="o_portal_pager d-flex justify-content-center"><t t-call="portal.pager"/></div>
+        </t>
+    </template>
+
+    <!-- saisie simple -->
+    <template id="portal_cabinet_simple_entry" name="Cabinet : déclarer une opération">
+        <t t-call="portal.portal_layout">
+            <t t-call="doosys_cabinet_portal.portal_cabinet_nav"/>
+            <p class="text-muted">Vous n'avez pas de facture à joindre ? Décrivez l'opération, votre comptable fera l'écriture.</p>
+            <form method="post" enctype="multipart/form-data" t-attf-action="/my/cabinet/#{dossier.id}/saisie" class="row g-3">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="col-12">
+                    <label class="form-label">Il s'agit de… <span class="text-danger">*</span></label>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div t-foreach="kinds" t-as="k" class="form-check">
+                            <input class="form-check-input" type="radio" name="kind" t-att-id="'kind_' + k[0]" t-att-value="k[0]" t-att-checked="values.get('kind') == k[0]" required="required"/>
+                            <label class="form-check-label" t-att-for="'kind_' + k[0]" t-out="k[1]"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6"><label class="form-label">Client ou fournisseur <span class="text-danger">*</span></label><input type="text" name="partner_name" t-attf-class="form-control #{error.get('partner_name') and 'is-invalid' or ''}" t-att-value="values.get('partner_name')" required="required"/></div>
+                <div class="col-md-3"><label class="form-label">Date</label><input type="date" name="date" class="form-control" t-att-value="values.get('date')"/></div>
+                <div class="col-md-3"><label class="form-label">N° de facture / référence</label><input type="text" name="reference" class="form-control" t-att-value="values.get('reference')"/></div>
+                <div class="col-md-4"><label class="form-label">Montant TTC (MAD) <span class="text-danger">*</span></label><input type="text" inputmode="decimal" name="amount_total" t-attf-class="form-control #{error.get('amount_total') and 'is-invalid' or ''}" t-att-value="values.get('amount_total')" required="required"/></div>
+                <div class="col-md-4"><label class="form-label">Taux de TVA</label>
+                    <select name="tax_rate" class="form-select"><option t-foreach="rates" t-as="r" t-att-value="r" t-att-selected="str(r) == (values.get('tax_rate') or '20')"><t t-out="r"/> %</option></select>
+                </div>
+                <div class="col-md-4"><label class="form-label">Justificatif (facultatif)</label><input type="file" name="file" class="form-control" accept="application/pdf,image/*" capture="environment"/></div>
+                <div class="col-12"><label class="form-label">Précisions</label><textarea name="note" rows="2" class="form-control" t-out="values.get('note') or ''"/></div>
+                <div class="col-12"><button type="submit" class="btn btn-primary">Transmettre au cabinet</button></div>
+            </form>
+        </t>
+    </template>
+
+    <!-- échéances -->
+    <template id="portal_cabinet_obligations" name="Cabinet : échéances">
+        <t t-call="portal.portal_layout">
+            <t t-call="doosys_cabinet_portal.portal_cabinet_nav"/>
+            <h5>À venir</h5>
+            <t t-if="upcoming" t-call="portal.portal_table">
+                <thead><tr><th>Échéance</th><th>Obligation</th><th>Période</th><th>Organisme</th><th>Statut</th></tr></thead>
+                <tbody><tr t-foreach="upcoming" t-as="o" t-att-class="o.date_deadline &lt; today and 'table-danger' or ''">
+                    <td><span t-field="o.date_deadline"/></td><td t-out="o.type_id.name"/><td t-out="o.period_label"/><td t-out="o.type_id.authority"/>
+                    <td><span class="badge text-bg-info" t-out="o.state == 'in_progress' and 'En préparation' or 'À venir'"/></td></tr></tbody>
+            </t>
+            <div t-else="" class="alert alert-light border">Aucune échéance à venir.</div>
+            <h5 class="mt-4">Déposées</h5>
+            <t t-if="done" t-call="portal.portal_table">
+                <thead><tr><th>Échéance</th><th>Obligation</th><th>Période</th><th>Déposée le</th><th>Référence</th><th class="text-end">Montant</th></tr></thead>
+                <tbody><tr t-foreach="done" t-as="o">
+                    <td><span t-field="o.date_deadline"/></td><td t-out="o.type_id.name"/><td t-out="o.period_label"/><td><span t-field="o.date_done"/></td><td t-out="o.reference or ''"/>
+                    <td class="text-end"><t t-if="o.amount" t-out="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr></tbody>
+            </t>
+            <div t-else="" class="alert alert-light border">Aucune déclaration déposée pour l'instant.</div>
+        </t>
+    </template>
+
+    <!-- documents -->
+    <template id="portal_cabinet_documents" name="Cabinet : documents">
+        <t t-call="portal.portal_layout">
+            <t t-call="doosys_cabinet_portal.portal_cabinet_nav"/>
+            <t t-if="documents" t-call="portal.portal_table">
+                <thead><tr><th>Obligation</th><th>Période</th><th>Document</th><th>Déposé le</th></tr></thead>
+                <tbody><tr t-foreach="documents" t-as="doc">
+                    <td t-out="doc[0].type_id.name"/><td t-out="doc[0].period_label"/>
+                    <td><a t-attf-href="/my/cabinet/#{dossier.id}/documents/#{doc[1].id}" t-out="doc[1].name"/></td>
+                    <td><span t-field="doc[0].date_done"/></td></tr></tbody>
+            </t>
+            <div t-else="" class="alert alert-light border">Les déclarations et quittances déposées par le cabinet apparaîtront ici.</div>
+        </t>
+    </template>
+</odoo>

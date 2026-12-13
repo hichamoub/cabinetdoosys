@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_dossier_portal,cabinet.dossier portail,cabinet.dossier,base.group_portal,r,"[('partner_id', 'child_of', user.partner_id.commercial_partner_id.id)]"
+access_obligation_portal,cabinet.obligation portail,cabinet.obligation,base.group_portal,r,"[('dossier_id.partner_id', 'child_of', user.partner_id.commercial_partner_id.id)]"
+access_obligation_type_portal,cabinet.obligation.type portail,cabinet.obligation.type,base.group_portal,r,
+access_piece_type_portal,cabinet.piece.type portail,cabinet.piece.type,base.group_portal,r,
