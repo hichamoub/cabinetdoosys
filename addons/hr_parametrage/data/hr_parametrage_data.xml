@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Barème IR mensuel (loi de finances 2025 : tranches annuelles 40 000 / 60 000 / 80 000 / 100 000 / 180 000 divisées par 12). À VALIDER par le cabinet. -->
+    <record id="ir_tranche_1" model="hr.ir">
+        <field name="debut_tranche">0</field>
+        <field name="fin_tranche">3333.33</field>
+        <field name="taux">0</field>
+        <field name="somme_a_deduire">0</field>
+    </record>
+    <record id="ir_tranche_2" model="hr.ir">
+        <field name="debut_tranche">3333.34</field>
+        <field name="fin_tranche">5000.00</field>
+        <field name="taux">10</field>
+        <field name="somme_a_deduire">333.33</field>
+    </record>
+    <record id="ir_tranche_3" model="hr.ir">
+        <field name="debut_tranche">5000.01</field>
+        <field name="fin_tranche">6666.67</field>
+        <field name="taux">20</field>
+        <field name="somme_a_deduire">833.33</field>
+    </record>
+    <record id="ir_tranche_4" model="hr.ir">
+        <field name="debut_tranche">6666.68</field>
+        <field name="fin_tranche">8333.33</field>
+        <field name="taux">30</field>
+        <field name="somme_a_deduire">1500.00</field>
+    </record>
+    <record id="ir_tranche_5" model="hr.ir">
+        <field name="debut_tranche">8333.34</field>
+        <field name="fin_tranche">15000.00</field>
+        <field name="taux">34</field>
+        <field name="somme_a_deduire">1833.33</field>
+    </record>
+    <record id="ir_tranche_6" model="hr.ir">
+        <field name="debut_tranche">15000.01</field>
+        <field name="fin_tranche">999999999</field>
+        <field name="taux">37</field>
+        <field name="somme_a_deduire">2283.33</field>
+    </record>
+
+    <!-- Charges de famille (LF 2025 : 500 MAD/an par personne, plafond 3 000 MAD/an, 6 enfants) et frais professionnels (LF 2023). -->
+    <record id="ir_deduction_defaut" model="hr.ir.deduction">
+        <field name="deduction_epouse">41.67</field>
+        <field name="deduction_enfant">41.67</field>
+        <field name="plafond">250.00</field>
+        <field name="max_enfants">6</field>
+        <field name="taux_frais_pro">35</field>
+        <field name="taux_frais_pro_reduit">25</field>
+        <field name="seuil_frais_pro">6500</field>
+        <field name="plafond_frais_pro">2916.67</field>
+    </record>
+
+    <!-- Cotisations salariales communes. La CIMR (facultative, taux propre à chaque employeur) se crée par société. -->
+    <record id="cotisation_cnss" model="hr.cotisation">
+        <field name="code">CNSS</field>
+        <field name="designation">CNSS part salariale (prestations sociales)</field>
+        <field name="taux_salarial">4.48</field>
+        <field name="cotisation_plafonnee" eval="True"/>
+        <field name="plafond">6000</field>
+    </record>
+    <record id="cotisation_amo" model="hr.cotisation">
+        <field name="code">AMO</field>
+        <field name="designation">AMO part salariale</field>
+        <field name="taux_salarial">2.26</field>
+        <field name="cotisation_plafonnee" eval="False"/>
+    </record>
+
+    <!-- Prime d'ancienneté (code du travail, art. 350). -->
+    <record id="anciennete_1" model="hr.anciennete"><field name="debut_tranche">0</field><field name="fin_tranche">2</field><field name="taux">0</field></record>
+    <record id="anciennete_2" model="hr.anciennete"><field name="debut_tranche">2</field><field name="fin_tranche">5</field><field name="taux">5</field></record>
+    <record id="anciennete_3" model="hr.anciennete"><field name="debut_tranche">5</field><field name="fin_tranche">12</field><field name="taux">10</field></record>
+    <record id="anciennete_4" model="hr.anciennete"><field name="debut_tranche">12</field><field name="fin_tranche">20</field><field name="taux">15</field></record>
+    <record id="anciennete_5" model="hr.anciennete"><field name="debut_tranche">20</field><field name="fin_tranche">25</field><field name="taux">20</field></record>
+    <record id="anciennete_6" model="hr.anciennete"><field name="debut_tranche">25</field><field name="fin_tranche">99</field><field name="taux">25</field></record>
+</odoo>

@@ -144,3 +144,16 @@
   client web (`strptime`) → `json.loads(json.dumps(data, default=str))` avant `_render_qweb_*`.
 - Un module de démonstration qui choisit « la société au plan MA » doit exclure celles qui ont de vraies écritures
   comptabilisées (balance_doosys_demo 20.0.3.1.0), sinon il pollue une comptabilité réelle.
+
+## Complément (portage paie OCA payroll 19.0 → 20 + hr_parametrage / rapport_9421, lot 8 ; détails : docs/portage/2026-12-13-lot8-paie.md)
+
+- **OCA/payroll et OCA/l10n-morocco n'ont rien en 20.0** (branches vides au 13/12) : partir de la 19.0, qui gère déjà `hr.version` (fusion de `hr_contract` dans `hr` depuis Odoo 19 : `contract_id` = `hr.version`, `employee.version_id.write({'contract_date_start', 'wage', 'struct_id'})`).
+- `ir.config_parameter.get_param` n'existe plus : un paramètre booléen posé par `res.config.settings` (`config_parameter=`) se lit par `get_bool`, s'écrit par `set_bool` (idem `get_int/str`).
+- `odoo.tools.test_reports` → `odoo.tests.reports` (`try_report_action` inchangé).
+- **Congés** : `hr.leave.type` a disparu (fusionné dans `hr.work.entry.type` : `code` obligatoire, `count_as='absence'`, `requires_allocation`, `leave_validation_type`) ; `hr.leave.holiday_status_id` → `work_entry_type_id`, création par `request_date_from/to` ; `resource.mixin.list_leaves` supprimé → `calendar._leave_intervals_batch(start, end, resource._get_resources_per_tz())` ∩ `_attendance_intervals_batch` ; **`Intervals.__and__` garde la charge utile de l'opérande de gauche** (mettre les congés à gauche pour retrouver `resource.calendar.leaves.holiday_id`).
+- `resource.calendar.tz` supprimé (fuseau sur `resource.resource.tz` / l'employé) ; `resource.calendar.attendance.name` supprimé ; un calendrier créé sans `attendance_ids` reçoit des présences **par durée** (5 × 8 h) qu'on ne peut pas mélanger avec des présences horaires le même jour → `attendance_ids: [(5, 0, 0)] + [(0, 0, {...})]` dans le `create`.
+- `res.bank` n'existe plus (`res.partner.bank.account_number`, `bank_name`).
+- `ir.access` : une ligne **sans groupe** est une *restriction* (`kind = restriction`, intersection, comme les anciennes `ir.rule` globales) ; une ligne **avec groupe** est une *permission* (union). Le cœur (`hr`) écrit ses règles multi-société en lignes sans groupe : le script `oca_19_to_20_convert.py` fait pareil, c'est correct.
+- Règles salariales : `env` n'est pas dans le contexte d'évaluation, utiliser `payslip.env[...]` ; `result_rules.CODE.total` pour relire une ligne déjà calculée.
+- `hr.payslip.action_payslip_done()` d'OCA est mono-enregistrement (lit `self.prevent_compute_on_confirm`) : boucler.
+- Rapport `ir.actions.report` maison : `_render_qweb_pdf(report_ref, res_ids)` suffit (plus de `_run_wkhtmltopdf([html])`) ; format paysage par `report.paperformat` (`orientation = Landscape`, `dpi` requis). Le PDF sort malgré `wkhtmltopdf: … ConnectionRefusedError` (bundles CSS introuvables hors serveur web).

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_9421_template">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-set="data" t-value="donnees[doc.id]"/>
+            <div class="article etat-9421" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-data-oe-lang="doc.env.lang">
+                <style>
+                    .etat-9421 { font-family: Arial, sans-serif; font-size: 9px; color: #1a1a1a; }
+                    .etat-9421 .report-title { text-align: center; margin-bottom: 12px; }
+                    .etat-9421 .report-title h2 { display: inline-block; border: 2px solid #1F4E79; padding: 6px 20px; font-size: 13px; font-weight: bold; color: #1F4E79; }
+                    .etat-9421 .company-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10px; }
+                    .etat-9421 .company-table td { padding: 4px 8px; border: 1px solid #b0c4d8; }
+                    .etat-9421 .company-table .label { background-color: #D6E4F0; font-weight: bold; color: #1F4E79; width: 22%; }
+                    .etat-9421 .main-table { width: 100%; border-collapse: collapse; font-size: 8px; table-layout: fixed; }
+                    .etat-9421 .main-table th, .etat-9421 .main-table td { border: 1px solid #8EACC7; padding: 3px 4px; vertical-align: middle; }
+                    .etat-9421 .main-table thead tr.h1 { background-color: #1F4E79; color: #fff; text-align: center; }
+                    .etat-9421 .main-table thead tr.h2 { background-color: #2E75B6; color: #fff; text-align: center; font-style: italic; font-size: 7px; }
+                    .etat-9421 .main-table tbody tr.alt { background-color: #F5F9FD; }
+                    .etat-9421 .main-table tbody tr.totaux { background-color: #BDD7EE; font-weight: bold; font-size: 8.5px; }
+                    .etat-9421 .c { text-align: center; } .etat-9421 .l { text-align: left; } .etat-9421 .r { text-align: right; }
+                    .etat-9421 .bold { font-weight: bold; } .etat-9421 .muted { color: #555; font-size: 7px; }
+                    .etat-9421 .footer { margin-top: 24px; font-size: 10px; border-top: 1.5px solid #1F4E79; padding-top: 10px; color: #333; }
+                </style>
+                <div class="report-title">
+                    <h2>ÉTAT DES TRAITEMENTS ET SALAIRES (9421) – ANNÉE <t t-out="data['annee']"/></h2>
+                </div>
+                <table class="company-table">
+                    <tr>
+                        <td class="label">Raison sociale :</td>
+                        <td><t t-out="data['company_name']"/></td>
+                        <td class="label">N° identification fiscale :</td>
+                        <td><t t-out="data['company_if']"/></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Adresse :</td>
+                        <td colspan="3"><t t-out="data['company_street']"/> <t t-out="data['company_city']"/></td>
+                    </tr>
+                </table>
+                <table class="main-table">
+                    <colgroup>
+                        <col style="width:4%"/><col style="width:14%"/><col style="width:8%"/><col style="width:6%"/><col style="width:4%"/>
+                        <col style="width:4%"/><col style="width:8%"/><col style="width:7%"/><col style="width:5%"/><col style="width:8%"/>
+                        <col style="width:7%"/><col style="width:7%"/><col style="width:8%"/><col style="width:5%"/><col style="width:7%"/>
+                    </colgroup>
+                    <thead>
+                        <tr class="h1">
+                            <th rowspan="2">N°<br/>Matr.</th>
+                            <th rowspan="2" class="l">Nom et prénom(s)<br/><span class="muted" style="color:#fff">Adresse personnelle</span></th>
+                            <th rowspan="2">N° CNI / carte séjour<br/><span class="muted" style="color:#fff">N° CNSS</span></th>
+                            <th rowspan="2">N° IF</th>
+                            <th rowspan="2">Sit.<br/>fam.</th>
+                            <th rowspan="2">Ch.<br/>fam.</th>
+                            <th>(1) S. brut<br/>traitements</th>
+                            <th>(3) Transport<br/>/ indem. FP</th>
+                            <th rowspan="2">Taux<br/>F.P.</th>
+                            <th rowspan="2">(5) S.B.I.</th>
+                            <th>(7) Cotis.<br/>retraite</th>
+                            <th rowspan="2">(8) Autres<br/>retenues</th>
+                            <th rowspan="2">(10) S.N.I.</th>
+                            <th rowspan="2">Période<br/>en jours</th>
+                            <th rowspan="2">I.R.<br/>prélevé</th>
+                        </tr>
+                        <tr class="h2">
+                            <th>(2) Avantages<br/>en nature</th>
+                            <th>(4) Élém.<br/>exonérés</th>
+                            <th>(6) Frais pro<br/>calculés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="tot" t-value="{'sbrut': 0.0, 'transport': 0.0, 'sbi': 0.0, 'cimr': 0.0, 'cnss_amo': 0.0, 'sni': 0.0, 'ir': 0.0, 'frais_pro': 0.0}"/>
+                        <t t-foreach="data['employees']" t-as="emp">
+                            <t t-set="cnss_amo" t-value="emp['cnss'] + emp['amo']"/>
+                            <t t-set="charges" t-value="(1 if emp['emp_marital'] == 'married' else 0) + emp['emp_children']"/>
+                            <t t-set="alt_cls" t-value="'alt' if emp_index % 2 == 1 else ''"/>
+                            <tr t-attf-class="row-main {{ alt_cls }}">
+                                <td class="c bold" rowspan="2"><t t-out="emp['emp_matricule']"/></td>
+                                <td class="l bold"><t t-out="emp['emp_name']"/></td>
+                                <td class="c"><t t-out="emp['emp_cin']"/></td>
+                                <td class="c"><t t-out="emp['emp_fiscal']"/></td>
+                                <td class="c bold">
+                                    <t t-if="emp['emp_marital'] == 'married'">M</t>
+                                    <t t-elif="emp['emp_marital'] == 'single'">C</t>
+                                    <t t-elif="emp['emp_marital'] == 'widower'">V</t>
+                                    <t t-elif="emp['emp_marital'] == 'divorced'">D</t>
+                                    <t t-else=""><t t-out="emp['emp_marital'] or ''"/></t>
+                                </td>
+                                <td class="c"><t t-out="charges"/></td>
+                                <td class="r"><t t-out="'%.2f' % emp['sbrut']"/></td>
+                                <td class="r"><t t-out="'%.2f' % emp['transport']"/></td>
+                                <td class="c"><t t-out="'%.0f' % emp['taux_fp']"/>%</td>
+                                <td class="r bold"><t t-out="'%.2f' % emp['sbi']"/></td>
+                                <td class="r"><t t-out="'%.2f' % emp['cimr']"/></td>
+                                <td class="r"><t t-out="'%.2f' % cnss_amo"/></td>
+                                <td class="r bold"><t t-out="'%.2f' % emp['sni']"/></td>
+                                <td class="c"><t t-out="'%.0f' % emp['jours']"/></td>
+                                <td class="r bold"><t t-out="'%.2f' % emp['irs_net']"/></td>
+                            </tr>
+                            <tr t-attf-class="row-sub {{ alt_cls }}">
+                                <td class="l muted"><t t-out="emp['emp_address']"/></td>
+                                <td class="c muted"><t t-out="emp['emp_cnss']"/></td>
+                                <td></td><td></td><td></td>
+                                <td class="r muted"><t t-out="'%.2f' % emp['avantage']"/></td>
+                                <td class="r muted"><t t-out="'%.2f' % emp['exonere']"/></td>
+                                <td></td><td></td>
+                                <td class="r muted"><t t-out="'%.2f' % emp['frais_pro']"/></td>
+                                <td></td><td></td><td></td>
+                            </tr>
+                            <t t-set="_" t-value="tot.update({'sbrut': tot['sbrut'] + emp['sbrut'], 'transport': tot['transport'] + emp['transport'], 'sbi': tot['sbi'] + emp['sbi'], 'cimr': tot['cimr'] + emp['cimr'], 'cnss_amo': tot['cnss_amo'] + cnss_amo, 'sni': tot['sni'] + emp['sni'], 'ir': tot['ir'] + emp['irs_net'], 'frais_pro': tot['frais_pro'] + emp['frais_pro']})"/>
+                        </t>
+                        <tr class="totaux">
+                            <td colspan="2" class="c">TOTAL GÉNÉRAL (<t t-out="len(data['employees'])"/> salariés)</td>
+                            <td></td><td></td><td></td><td></td>
+                            <td class="r"><t t-out="'%.2f' % tot['sbrut']"/></td>
+                            <td class="r"><t t-out="'%.2f' % tot['transport']"/></td>
+                            <td></td>
+                            <td class="r"><t t-out="'%.2f' % tot['sbi']"/></td>
+                            <td class="r"><t t-out="'%.2f' % tot['cimr']"/></td>
+                            <td class="r"><t t-out="'%.2f' % tot['cnss_amo']"/></td>
+                            <td class="r"><t t-out="'%.2f' % tot['sni']"/></td>
+                            <td></td>
+                            <td class="r"><t t-out="'%.2f' % tot['ir']"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="footer">
+                    <p>Signature et cachet de l'employeur :</p>
+                </div>
+            </div>
+        </t>
+    </t>
+</template>
+</odoo>

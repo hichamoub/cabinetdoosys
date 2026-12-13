@@ -135,3 +135,20 @@ curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
 ### Reprise (ordre)
 1. Lot 6 : `doosys_cabinet_connector` + `extension.yml` (synchro 2 bases, 20 factures importées depuis l'Odoo `demo` d'odoodoosys).
 2. Lot 7 Plateforme IA (service `mcp` réparé ; outils cabinet à écrire), lot 8 Tower (+ paie en cours côté autre session).
+
+## 2026-12-13 soir — lot 8 (partie paie) : modules portés et testés
+
+- **OCA/payroll 20.0 et OCA/l10n-morocco 20.0 sont vides** → `oca/payroll` + `oca/payroll_account` portés depuis la 19.0 (déjà sur
+  `hr.version`). Le `payroll` Doosys 18 est un instantané OCA 18.0.1.4.0 **sans modification** : pas de module `payroll_doosys`.
+- Portés dans `addons/` : `infos_employe` 20.0.1.0.0 (CIN / IF / CNSS employé), `hr_parametrage` 20.0.1.0.0 (barèmes IR LF 2025,
+  charges de famille, frais pro, ancienneté, CNSS/AMO ; **structure salariale `PAIE_MA` ajoutée** — l'originale n'existait que dans la
+  base de test Doosys), `rapport_9421` 20.0.2.0.0 (état 9421 en `ir.actions.report` A4 paysage, IF via `partner.ma_if` sans dépendance
+  dure sur le module d'identifiants).
+- **54 tests au vert** sur `port_paie` (27 payroll, 16 payroll_account, 4 hr_parametrage, 1 infos_employe, 3 rapport_9421), PDF
+  bulletin / détail / registre / 9421 rendus et relus. Base `port_paie` supprimée.
+- Pièges Odoo 20 ajoutés (congés : `hr.leave.type` → `hr.work.entry.type`, `list_leaves` disparu, `Intervals & ` garde la charge utile
+  de gauche, `calendar.tz`/`attendance.name` supprimés, `get_param` → `get_bool`, `res.bank` supprimé, sémantique `ir.access` sans groupe
+  = restriction). Détails : `docs/portage/2026-12-13-lot8-paie.md`.
+- **Reste (paie)** : règles MA à valider par le cabinet (IR, frais pro, CNSS/AMO, ancienneté ; part patronale, heures sup, absences non
+  couvertes), structure `PAIE_MA` par société (aujourd'hui `base.main_company`), comptes comptables des règles, déclarations CNSS /
+  SIMPL-IR, vérification à l'écran. Partie « maître Tower » du lot 8 non commencée.

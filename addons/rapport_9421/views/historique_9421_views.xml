@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rapport_9421_historique_tree" model="ir.ui.view">
+        <field name="name">rapport.9421.historique.list</field>
+        <field name="model">rapport.9421.historique</field>
+        <field name="arch" type="xml">
+            <list string="Historique des générations" decoration-danger="state == 'error'">
+                <field name="name"/>
+                <field name="annee"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_generation"/>
+                <field name="user_id"/>
+                <field name="nb_employes"/>
+                <field name="state" decoration-success="state == 'ok'" decoration-danger="state == 'error'" widget="badge"/>
+                <field name="attachment_id" column_invisible="1"/>
+                <button name="action_telecharger" string="Télécharger" type="object" icon="download" invisible="not attachment_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="rapport_9421_historique_form" model="ir.ui.view">
+        <field name="name">rapport.9421.historique.form</field>
+        <field name="model">rapport.9421.historique</field>
+        <field name="arch" type="xml">
+            <form string="Détail de la génération" create="false" edit="false">
+                <header>
+                    <button name="action_telecharger" string="Télécharger le fichier" type="object" class="btn-primary" invisible="not attachment_id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Identification">
+                            <field name="annee"/>
+                            <field name="company_id"/>
+                            <field name="nb_employes"/>
+                        </group>
+                        <group string="Traçabilité">
+                            <field name="date_generation"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <group string="Erreur" invisible="state != 'error'">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                    <group string="Fichier">
+                        <field name="attachment_id" invisible="not attachment_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_rapport_9421_historique" model="ir.actions.act_window">
+        <field name="name">Historique des états 9421</field>
+        <field name="res_model">rapport.9421.historique</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_rapport_9421_root" name="État 9421" parent="payroll.payroll_menu_root" sequence="99" groups="payroll.group_payroll_user"/>
+    <menuitem id="menu_rapport_9421_generer" name="Générer l'état 9421" parent="menu_rapport_9421_root" action="action_wizard_rapport_9421" sequence="10"/>
+    <menuitem id="menu_rapport_9421_historique" name="Historique" parent="menu_rapport_9421_root" action="action_rapport_9421_historique" sequence="20"/>
+</odoo>

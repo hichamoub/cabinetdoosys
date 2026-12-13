@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="wizard_rapport_9421_form_view" model="ir.ui.view">
+        <field name="name">wizard.rapport.9421.form</field>
+        <field name="model">wizard.rapport.9421</field>
+        <field name="arch" type="xml">
+            <form string="Générer l'état 9421">
+                <group>
+                    <field name="annee"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <footer>
+                    <button name="action_generer_rapport" string="Générer l'état 9421" type="object" class="btn-primary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_wizard_rapport_9421" model="ir.actions.act_window">
+        <field name="name">État 9421</field>
+        <field name="res_model">wizard.rapport.9421</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

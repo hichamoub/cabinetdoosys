@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_wizard_rapport_9421_user,wizard.rapport.9421 user,wizard.rapport.9421,payroll.group_payroll_user,crud,
+access_rapport_9421_config_user,rapport.9421.config user,rapport.9421.config,payroll.group_payroll_user,r,
+access_rapport_9421_config_manager,rapport.9421.config manager,rapport.9421.config,payroll.group_payroll_manager,crud,
+access_rapport_9421_historique_user,rapport.9421.historique user,rapport.9421.historique,payroll.group_payroll_user,cr,
+access_rapport_9421_historique_manager,rapport.9421.historique manager,rapport.9421.historique,payroll.group_payroll_manager,crud,
+rapport_9421_config_company,rapport.9421.config multi-société,rapport.9421.config,,crud,"[('company_id', 'in', company_ids)]"
+rapport_9421_historique_company,rapport.9421.historique multi-société,rapport.9421.historique,,crud,"[('company_id', 'in', company_ids)]"

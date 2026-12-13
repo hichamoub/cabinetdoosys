@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Structure salariale standard Maroc « PAIE_MA ». Les codes des règles sont ceux lus par l'état 9421
+         (rapport_9421 : SBrut, TRANSPORT, EXONERE, AVANTAGE, SBI, CNSS, AMO, CIMR, FRAIS_PROF, SNI, IRS_NET, SN). -->
+    <record id="categ_basic" model="hr.salary.rule.category">
+        <field name="name">Salaire de base</field>
+        <field name="code">BASIC</field>
+    </record>
+    <record id="categ_alw" model="hr.salary.rule.category">
+        <field name="name">Primes et avantages imposables</field>
+        <field name="code">ALW</field>
+    </record>
+    <record id="categ_exo" model="hr.salary.rule.category">
+        <field name="name">Éléments exonérés</field>
+        <field name="code">EXO</field>
+    </record>
+    <record id="categ_brut" model="hr.salary.rule.category">
+        <field name="name">Salaire brut</field>
+        <field name="code">BRUT</field>
+    </record>
+    <record id="categ_sbi" model="hr.salary.rule.category">
+        <field name="name">Salaire brut imposable</field>
+        <field name="code">SBI</field>
+    </record>
+    <record id="categ_cot" model="hr.salary.rule.category">
+        <field name="name">Cotisations salariales</field>
+        <field name="code">COT</field>
+    </record>
+    <record id="categ_fp" model="hr.salary.rule.category">
+        <field name="name">Frais professionnels</field>
+        <field name="code">FP</field>
+    </record>
+    <record id="categ_sni" model="hr.salary.rule.category">
+        <field name="name">Salaire net imposable</field>
+        <field name="code">SNI</field>
+    </record>
+    <record id="categ_ir" model="hr.salary.rule.category">
+        <field name="name">Impôt sur le revenu</field>
+        <field name="code">IR</field>
+    </record>
+    <record id="categ_net" model="hr.salary.rule.category">
+        <field name="name">Net à payer</field>
+        <field name="code">NET</field>
+    </record>
+
+    <record id="register_cnss" model="hr.contribution.register">
+        <field name="name">CNSS / AMO</field>
+    </record>
+    <record id="register_dgi" model="hr.contribution.register">
+        <field name="name">DGI (IR sur salaires)</field>
+    </record>
+
+    <record id="rule_sbase" model="hr.salary.rule">
+        <field name="name">Salaire de base</field>
+        <field name="code">SBASE</field>
+        <field name="sequence">1</field>
+        <field name="category_id" ref="categ_basic"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = contract.wage</field>
+    </record>
+    <record id="rule_ancien" model="hr.salary.rule">
+        <field name="name">Prime d'ancienneté</field>
+        <field name="code">ANCIEN</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="categ_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">Anc = payslip.env['hr.anciennete']
+annees = Anc.get_anciennete_annees(contract, payslip.date_to)
+result = contract.wage * Anc.get_taux_for_anciennete(annees)</field>
+    </record>
+    <record id="rule_prime" model="hr.salary.rule">
+        <field name="name">Primes imposables</field>
+        <field name="code">PRIME</field>
+        <field name="sequence">15</field>
+        <field name="category_id" ref="categ_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.PRIME and inputs.PRIME.amount or 0.0</field>
+    </record>
+    <record id="rule_prime_input" model="hr.rule.input">
+        <field name="name">Primes imposables du mois</field>
+        <field name="code">PRIME</field>
+        <field name="input_id" ref="rule_prime"/>
+    </record>
+    <record id="rule_avantage" model="hr.salary.rule">
+        <field name="name">Avantages en nature</field>
+        <field name="code">AVANTAGE</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="categ_alw"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.AVANTAGE and inputs.AVANTAGE.amount or 0.0</field>
+    </record>
+    <record id="rule_avantage_input" model="hr.rule.input">
+        <field name="name">Avantages en nature (valeur)</field>
+        <field name="code">AVANTAGE</field>
+        <field name="input_id" ref="rule_avantage"/>
+    </record>
+    <record id="rule_transport" model="hr.salary.rule">
+        <field name="name">Indemnité de transport (exonérée)</field>
+        <field name="code">TRANSPORT</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="categ_exo"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.TRANSPORT and inputs.TRANSPORT.amount or 0.0</field>
+    </record>
+    <record id="rule_transport_input" model="hr.rule.input">
+        <field name="name">Indemnité de transport</field>
+        <field name="code">TRANSPORT</field>
+        <field name="input_id" ref="rule_transport"/>
+    </record>
+    <record id="rule_exonere" model="hr.salary.rule">
+        <field name="name">Autres éléments exonérés</field>
+        <field name="code">EXONERE</field>
+        <field name="sequence">35</field>
+        <field name="category_id" ref="categ_exo"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = inputs.EXONERE and inputs.EXONERE.amount or 0.0</field>
+    </record>
+    <record id="rule_exonere_input" model="hr.rule.input">
+        <field name="name">Autres éléments exonérés</field>
+        <field name="code">EXONERE</field>
+        <field name="input_id" ref="rule_exonere"/>
+    </record>
+    <record id="rule_sbrut" model="hr.salary.rule">
+        <field name="name">Salaire brut</field>
+        <field name="code">SBrut</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="categ_brut"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW + categories.EXO</field>
+    </record>
+    <record id="rule_sbi" model="hr.salary.rule">
+        <field name="name">Salaire brut imposable</field>
+        <field name="code">SBI</field>
+        <field name="sequence">110</field>
+        <field name="category_id" ref="categ_sbi"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>
+    </record>
+    <record id="rule_cnss" model="hr.salary.rule">
+        <field name="name">CNSS</field>
+        <field name="code">CNSS</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="categ_cot"/>
+        <field name="register_id" ref="register_cnss"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payslip.env['hr.cotisation'].get_cotisation('CNSS', categories.SBI, payslip.company_id)</field>
+    </record>
+    <record id="rule_amo" model="hr.salary.rule">
+        <field name="name">AMO</field>
+        <field name="code">AMO</field>
+        <field name="sequence">121</field>
+        <field name="category_id" ref="categ_cot"/>
+        <field name="register_id" ref="register_cnss"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payslip.env['hr.cotisation'].get_cotisation('AMO', categories.SBI, payslip.company_id)</field>
+    </record>
+    <record id="rule_cimr" model="hr.salary.rule">
+        <field name="name">CIMR</field>
+        <field name="code">CIMR</field>
+        <field name="sequence">122</field>
+        <field name="category_id" ref="categ_cot"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = payslip.env['hr.cotisation'].has_cotisation('CIMR', payslip.company_id)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payslip.env['hr.cotisation'].get_cotisation('CIMR', categories.SBI, payslip.company_id)</field>
+    </record>
+    <record id="rule_frais_prof" model="hr.salary.rule">
+        <field name="name">Frais professionnels</field>
+        <field name="code">FRAIS_PROF</field>
+        <field name="sequence">130</field>
+        <field name="category_id" ref="categ_fp"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">avantage = result_rules.AVANTAGE and result_rules.AVANTAGE.total or 0.0
+result = -payslip.env['hr.ir.deduction'].get_frais_pro(categories.SBI - avantage)</field>
+    </record>
+    <record id="rule_sni" model="hr.salary.rule">
+        <field name="name">Salaire net imposable</field>
+        <field name="code">SNI</field>
+        <field name="sequence">140</field>
+        <field name="category_id" ref="categ_sni"/>
+        <field name="appears_on_payslip" eval="False"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = max(categories.SBI + categories.COT + categories.FP, 0.0)</field>
+    </record>
+    <record id="rule_irs_net" model="hr.salary.rule">
+        <field name="name">IR</field>
+        <field name="code">IRS_NET</field>
+        <field name="sequence">150</field>
+        <field name="category_id" ref="categ_ir"/>
+        <field name="register_id" ref="register_dgi"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">ir_brut = payslip.env['hr.ir'].get_ir(categories.SNI)
+deduction = payslip.env['hr.ir.deduction'].get_deduction_charges(employee)
+result = -max(ir_brut - deduction, 0.0)</field>
+    </record>
+    <record id="rule_sn" model="hr.salary.rule">
+        <field name="name">Net à payer</field>
+        <field name="code">SN</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="categ_net"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories.BRUT + categories.COT + categories.IR</field>
+    </record>
+
+    <record id="structure_paie_ma" model="hr.payroll.structure">
+        <field name="name">Paie Maroc (standard)</field>
+        <field name="code">PAIE_MA</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" eval="False"/>
+        <field name="rule_ids" eval="[(6, 0, [ref('rule_sbase'), ref('rule_ancien'), ref('rule_prime'), ref('rule_avantage'), ref('rule_transport'), ref('rule_exonere'), ref('rule_sbrut'), ref('rule_sbi'), ref('rule_cnss'), ref('rule_amo'), ref('rule_cimr'), ref('rule_frais_prof'), ref('rule_sni'), ref('rule_irs_net'), ref('rule_sn')])]"/>
+    </record>
+</odoo>

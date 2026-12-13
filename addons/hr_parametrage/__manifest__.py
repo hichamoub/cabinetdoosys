@@ -1,0 +1,22 @@
+{
+    "name": "Paramétrage paie Maroc",
+    "version": "20.0.1.0.0",
+    "summary": "Barèmes de paie marocains (IR, charges de famille, frais professionnels, ancienneté, CNSS/AMO/CIMR) et structure salariale standard",
+    "description": "Module central des paramètres de paie Maroc, utilisé par les règles salariales de la structure « Paie Maroc » et par l'état 9421.",
+    "author": "Doosys, Nikouri Khadija",
+    "category": "Payroll",
+    "license": "LGPL-3",
+    "depends": ["payroll"],
+    "data": [
+        "security/ir.access.csv",
+        "data/hr_parametrage_data.xml",
+        "data/hr_payroll_structure_ma.xml",
+        "views/hr_anciennete_views.xml",
+        "views/hr_ir_views.xml",
+        "views/hr_cotisation_views.xml",
+        "views/hr_ir_deduction_views.xml",
+        "views/menu.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

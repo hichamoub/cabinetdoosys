@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_anciennete_user,hr.anciennete user,hr.anciennete,hr.group_hr_user,r,
+access_hr_anciennete_manager,hr.anciennete manager,hr.anciennete,payroll.group_payroll_manager,crud,
+access_hr_ir_user,hr.ir user,hr.ir,hr.group_hr_user,r,
+access_hr_ir_manager,hr.ir manager,hr.ir,payroll.group_payroll_manager,crud,
+access_hr_cotisation_user,hr.cotisation user,hr.cotisation,hr.group_hr_user,r,
+access_hr_cotisation_manager,hr.cotisation manager,hr.cotisation,payroll.group_payroll_manager,crud,
+access_hr_ir_deduction_user,hr.ir.deduction user,hr.ir.deduction,hr.group_hr_user,r,
+access_hr_ir_deduction_manager,hr.ir.deduction manager,hr.ir.deduction,payroll.group_payroll_manager,crud,

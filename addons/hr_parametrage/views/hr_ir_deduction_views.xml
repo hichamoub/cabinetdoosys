@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_ir_deduction_list" model="ir.ui.view">
+        <field name="name">hr.ir.deduction.list</field>
+        <field name="model">hr.ir.deduction</field>
+        <field name="arch" type="xml">
+            <list string="Paramètres IR">
+                <field name="deduction_epouse"/>
+                <field name="deduction_enfant"/>
+                <field name="plafond"/>
+                <field name="taux_frais_pro"/>
+                <field name="taux_frais_pro_reduit"/>
+                <field name="plafond_frais_pro"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hr_ir_deduction_form" model="ir.ui.view">
+        <field name="name">hr.ir.deduction.form</field>
+        <field name="model">hr.ir.deduction</field>
+        <field name="arch" type="xml">
+            <form string="Paramètres IR">
+                <sheet>
+                    <group>
+                        <group string="Charges de famille">
+                            <field name="deduction_epouse"/>
+                            <field name="deduction_enfant"/>
+                            <field name="max_enfants"/>
+                            <field name="plafond"/>
+                        </group>
+                        <group string="Frais professionnels">
+                            <field name="taux_frais_pro"/>
+                            <field name="seuil_frais_pro"/>
+                            <field name="taux_frais_pro_reduit"/>
+                            <field name="plafond_frais_pro"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_ir_deduction" model="ir.actions.act_window">
+        <field name="name">Déductions IR et frais professionnels</field>
+        <field name="res_model">hr.ir.deduction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer la configuration des déductions IR</p>
+            <p>Montants mensuels de déduction pour charges de famille et paramètres des frais professionnels.</p>
+        </field>
+    </record>
+</odoo>
