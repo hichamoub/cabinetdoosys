@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cabinet_pieces" name="Pièces" parent="doosys_cabinet.menu_cabinet_root" action="action_cabinet_piece" sequence="15"/>
+    <menuitem id="menu_cabinet_piece_upload" name="Déposer des pièces" parent="doosys_cabinet.menu_cabinet_root" action="action_cabinet_piece_upload" sequence="16"/>
+    <menuitem id="menu_cabinet_piece_types" name="Types de pièces" parent="doosys_cabinet.menu_cabinet_config" action="action_cabinet_piece_type" sequence="20"/>
+    <menuitem id="menu_cabinet_piece_memory" name="Mémoire d'imputation" parent="doosys_cabinet.menu_cabinet_config" action="action_cabinet_piece_memory" sequence="30"/>
+</odoo>

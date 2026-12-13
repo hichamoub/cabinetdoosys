@@ -25,9 +25,16 @@ class ResPartner(models.Model):
             partner._set_additional_identifier('MA_ICE', partner.ma_ice or False)
 
     def _search_ma_ice(self, operator, value):
-        if operator in ('=', 'ilike', 'like', '=ilike') and value:
-            return [('additional_identifiers', operator if operator != '=' else 'ilike', value)]
-        return [('additional_identifiers', operator, value)]
+        if not value or operator not in ('=', '!=', 'ilike', 'like', '=ilike', 'in'):
+            return [('id', 'in', [])] if operator in ('=', 'ilike', 'like', '=ilike', 'in') else []
+        values = [value] if isinstance(value, str) else [v for v in value if v]  # Odoo 20 réécrit '=' en 'in' avec un set
+        self.flush_model()  # déclenche aussi l'inverse de ma_ice en attente
+        if operator in ('=', '!=', 'in'):
+            self.env.cr.execute("SELECT id FROM res_partner WHERE additional_identifiers->>'MA_ICE' = ANY(%s)", (list(map(str, values)),))
+        else:
+            self.env.cr.execute("SELECT id FROM res_partner WHERE additional_identifiers->>'MA_ICE' ILIKE %s", (f"%{values[0]}%",))
+        ids = [r[0] for r in self.env.cr.fetchall()]
+        return [('id', 'not in' if operator == '!=' else 'in', ids)]
 
     @api.depends('cabinet_dossier_ids')
     def _compute_cabinet_dossier_count(self):

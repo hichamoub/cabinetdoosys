@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_pieces" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.pieces</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Pièces cabinet" string="Pièces cabinet" name="doosys_cabinet_pieces" groups="doosys_cabinet.group_cabinet_chef">
+                    <block title="Extraction (OCR / LLM)" name="doo6_extraction">
+                        <setting string="Service d'extraction" help="URL interne du service cabinet-ocr de la pile.">
+                            <field name="doo6_ocr_url"/>
+                        </setting>
+                        <setting string="Moteur imposé" help="Vide : le moteur est celui du type de pièce (Tesseract seul, LLM, ou les deux).">
+                            <field name="doo6_pieces_engine"/>
+                        </setting>
+                        <setting string="Extraire dès la réception" help="Sinon, extraction manuelle depuis la pièce.">
+                            <field name="doo6_pieces_extract_on_receive"/>
+                        </setting>
+                    </block>
+                    <block title="Archivage Nextcloud" name="doo6_nextcloud">
+                        <setting string="Stockage WebDAV" help="Code du fs.storage WebDAV vers le Nextcloud du cabinet ; les pièces sont rangées dans &lt;dossier&gt;/&lt;année&gt;/&lt;mois&gt;/&lt;type&gt;/.">
+                            <field name="doo6_pieces_storage_code"/>
+                        </setting>
+                        <setting string="Archiver dès la réception">
+                            <field name="doo6_pieces_archive_on_receive"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

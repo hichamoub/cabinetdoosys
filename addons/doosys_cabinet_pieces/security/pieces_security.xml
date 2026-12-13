@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_cabinet_client_depot" model="res.groups">
+        <field name="name">Client — dépôt de pièces</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="doosys_cabinet.privilege_cabinet"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="comment">Contact client autorisé à déposer des pièces et à suivre sa situation sur le portail.</field>
+    </record>
+</odoo>

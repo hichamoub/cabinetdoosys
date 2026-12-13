@@ -29,7 +29,6 @@
 
     <record id="dossier_demo_a" model="cabinet.dossier">
         <field name="name">Atlas Négoce</field>
-        <field name="code">D0001</field>
         <field name="partner_id" ref="partner_demo_a"/>
         <field name="mode">depot</field>
         <field name="legal_form">sarl</field>
@@ -42,7 +41,6 @@
     </record>
     <record id="dossier_demo_b" model="cabinet.dossier">
         <field name="name">Boulangerie Rif</field>
-        <field name="code">D0002</field>
         <field name="partner_id" ref="partner_demo_b"/>
         <field name="mode">gestion</field>
         <field name="legal_form">sarlau</field>
@@ -55,7 +53,6 @@
     </record>
     <record id="dossier_demo_c" model="cabinet.dossier">
         <field name="name">Dr Idrissi</field>
-        <field name="code">D0003</field>
         <field name="partner_id" ref="partner_demo_c"/>
         <field name="mode">base_dediee</field>
         <field name="client_subdomain">idrissi.doo6.ma</field>

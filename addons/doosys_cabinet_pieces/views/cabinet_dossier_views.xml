@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_dossier_form_pieces" model="ir.ui.view">
+        <field name="name">cabinet.dossier.form.pieces</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="inherit_id" ref="doosys_cabinet.view_cabinet_dossier_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_pieces" type="object" class="oe_stat_button" icon="fa-files-o">
+                    <div class="o_stat_info"><field name="piece_to_validate_count" class="o_stat_value"/><span class="o_stat_text">à valider / <field name="piece_count"/></span></div>
+                </button>
+                <button name="action_missing_pieces" type="object" class="oe_stat_button" icon="fa-exclamation-circle">
+                    <field name="piece_missing_count" widget="statinfo" string="Manquantes"/>
+                </button>
+            </div>
+            <header position="inside">
+                <button name="%(action_cabinet_piece_upload)d" type="action" string="Déposer des pièces" context="{'default_dossier_id': id}"/>
+            </header>
+            <field name="nextcloud_folder" position="after">
+                <field name="alias_name" string="Alias mail des pièces"/>
+                <field name="alias_id" invisible="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

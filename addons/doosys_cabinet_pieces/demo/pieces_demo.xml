@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- une pièce de démonstration sans extraction automatique (service OCR absent en test) -->
+    <record id="piece_demo_1" model="cabinet.piece" context="{'cabinet_no_auto': True}">
+        <field name="dossier_id" ref="doosys_cabinet.dossier_demo_a"/>
+        <field name="type_id" ref="ptype_achat"/>
+        <field name="source">portal</field>
+        <field name="period_date" eval="(DateTime.today().replace(day=1)).strftime('%Y-%m-%d')"/>
+        <field name="note">Facture fournisseur déposée au portail (démo).</field>
+    </record>
+</odoo>

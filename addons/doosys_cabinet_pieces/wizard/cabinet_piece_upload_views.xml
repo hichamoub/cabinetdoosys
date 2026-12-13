@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_piece_upload_form" model="ir.ui.view">
+        <field name="name">cabinet.piece.upload.form</field>
+        <field name="model">cabinet.piece.upload</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="dossier_id"/>
+                    <field name="type_id"/>
+                    <field name="period_date"/>
+                    <field name="source"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </group>
+                <footer>
+                    <button name="action_upload" type="object" string="Déposer" class="btn-primary"/>
+                    <button string="Annuler" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_cabinet_piece_upload" model="ir.actions.act_window">
+        <field name="name">Déposer des pièces</field>
+        <field name="res_model">cabinet.piece.upload</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

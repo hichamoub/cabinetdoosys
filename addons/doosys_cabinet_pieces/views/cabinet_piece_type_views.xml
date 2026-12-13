@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_piece_type_list" model="ir.ui.view">
+        <field name="name">cabinet.piece.type.list</field>
+        <field name="model">cabinet.piece.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" default_order="sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="engine"/>
+                <field name="move_type"/>
+                <field name="auto_propose"/>
+                <field name="expected_monthly"/>
+                <field name="nextcloud_subfolder" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_cabinet_piece_type" model="ir.actions.act_window">
+        <field name="name">Types de pièces</field>
+        <field name="res_model">cabinet.piece.type</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
