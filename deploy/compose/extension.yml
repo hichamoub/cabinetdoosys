@@ -1,0 +1,75 @@
+# Pile « extension » doo6 : un Odoo 20 + PostgreSQL pour un ou plusieurs clients lourds d'un cabinet (une base par
+# client). Synchronisée avec la pile cabinet par doosys_cabinet_connector (lot 6). Même image que la pile cabinet.
+name: ${STACK_NAME}
+
+services:
+  db:
+    image: postgres:17
+    container_name: ${STACK_NAME}-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    mem_limit: ${DB_MEM:-512m}
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odoo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    image: ${ODOO_IMAGE:-doo6/odoo20:dev}
+    container_name: ${STACK_NAME}-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: ${DB_USER:-odoo}
+      PASSWORD: ${DB_PASSWORD}
+      ODOO_ADMIN_PASSWD: ${ODOO_ADMIN_PASSWD}
+      ODOO_DBFILTER: ${ODOO_DBFILTER:-.*}
+      ODOO_LIST_DB: ${ODOO_LIST_DB:-False}
+      ODOO_WORKERS: ${ODOO_WORKERS:-2}
+      ODOO_CRON_THREADS: ${ODOO_CRON_THREADS:-1}
+      ODOO_LOG_LEVEL: ${ODOO_LOG_LEVEL:-info}
+      # pile cabinet à laquelle cette extension est rattachée (connecteur)
+      CABINET_STACK: ${CABINET_STACK}
+      CABINET_URL: ${CABINET_URL:-http://${CABINET_STACK}-odoo:8069}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${ODOO_PORT:-8269}:8069"
+      - "${BIND_IP:-127.0.0.1}:${ODOO_LONGPOLL_PORT:-8272}:8072"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ${ADDONS_SRC:-../../addons}:/mnt/addons${ADDONS_RO:-}
+      - ${OCA_SRC:-../../oca}:/mnt/oca${ADDONS_RO:-}
+    mem_limit: ${ODOO_MEM:-1600m}
+    networks: [internal, doo6-net]
+    labels:
+      traefik.enable: "${TRAEFIK_ENABLE:-false}"
+      traefik.docker.network: doo6-net
+      traefik.http.routers.${STACK_NAME}.rule: "${TRAEFIK_RULE:-Host(`localhost`)}"
+      traefik.http.routers.${STACK_NAME}.entrypoints: websecure
+      traefik.http.routers.${STACK_NAME}.tls.certresolver: letsencrypt
+      traefik.http.routers.${STACK_NAME}.service: ${STACK_NAME}
+      traefik.http.services.${STACK_NAME}.loadbalancer.server.port: "8069"
+      traefik.http.routers.${STACK_NAME}-ws.rule: "(${TRAEFIK_RULE:-Host(`localhost`)}) && PathPrefix(`/websocket`)"
+      traefik.http.routers.${STACK_NAME}-ws.entrypoints: websecure
+      traefik.http.routers.${STACK_NAME}-ws.tls.certresolver: letsencrypt
+      traefik.http.routers.${STACK_NAME}-ws.service: ${STACK_NAME}-ws
+      traefik.http.services.${STACK_NAME}-ws.loadbalancer.server.port: "8072"
+
+volumes:
+  db-data:
+  odoo-data:
+
+networks:
+  internal:
+  doo6-net:
+    external: true

@@ -1,0 +1,67 @@
+# Nextcloud dédié à un client d'un cabinet (option) : Nextcloud + PostgreSQL + Redis. Relié à la société du client
+# dans Odoo par fs_storage (WebDAV, utilisateur technique « odoo »).
+name: ${STACK_NAME}
+
+services:
+  db:
+    image: postgres:17
+    container_name: ${STACK_NAME}-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    mem_limit: 256m
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    container_name: ${STACK_NAME}-redis
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 96m
+    networks: [internal]
+
+  nextcloud:
+    image: ${NEXTCLOUD_IMAGE:-nextcloud:35-apache}
+    container_name: ${STACK_NAME}-nextcloud
+    restart: unless-stopped
+    depends_on: [db, redis]
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER:-admin}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: "${NEXTCLOUD_TRUSTED_DOMAINS:-localhost}"
+      OVERWRITEPROTOCOL: ${NEXTCLOUD_PROTOCOL:-http}
+      OVERWRITECLIURL: ${NEXTCLOUD_PUBLIC_URL:-}
+      TRUSTED_PROXIES: 172.16.0.0/12
+      PHP_MEMORY_LIMIT: 512M
+      PHP_UPLOAD_LIMIT: 512M
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${NEXTCLOUD_PORT:-8181}:80"
+    volumes:
+      - nc-data:/var/www/html
+    mem_limit: ${NEXTCLOUD_MEM:-768m}
+    networks: [internal, doo6-net]
+    labels:
+      traefik.enable: "${TRAEFIK_ENABLE:-false}"
+      traefik.docker.network: doo6-net
+      traefik.http.routers.${STACK_NAME}.rule: "Host(`${NEXTCLOUD_DOMAIN:-localhost}`)"
+      traefik.http.routers.${STACK_NAME}.entrypoints: websecure
+      traefik.http.routers.${STACK_NAME}.tls.certresolver: letsencrypt
+      traefik.http.services.${STACK_NAME}.loadbalancer.server.port: "80"
+
+volumes:
+  db-data:
+  nc-data:
+
+networks:
+  internal:
+  doo6-net:
+    external: true

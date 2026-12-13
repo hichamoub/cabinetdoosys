@@ -1,0 +1,236 @@
+# Pile « cabinet » doo6 : Odoo 20 + PostgreSQL (+ Nextcloud/Redis, profil « nextcloud ») (+ IA : ocr, mcp, agent,
+# gateway, profil « ai »). Un fichier .env par pile dans deploy/stacks/<nom>/ (créé par deploy/scripts/new-stack.sh).
+# Lancer : deploy/scripts/stack.sh <nom> up -d   (profils actifs = COMPOSE_PROFILES du .env)
+name: ${STACK_NAME}
+
+x-ai-env: &ai-env
+  ODOO_URL: http://odoo:8069
+  ODOO_DB: ${CABINET_DB}
+  ODOO_DATABASES: ${ODOO_DATABASES:-}
+  ODOO_PROD_DB: ${ODOO_PROD_DB:-}
+  ODOO_PROD_PATTERN: ${ODOO_PROD_PATTERN:-^$$}
+  ODOO_LOGIN: ${AI_ODOO_LOGIN:-cab-ai}
+  ODOO_API_KEY: ${AI_ODOO_API_KEY:-}
+  MCP_URL: http://mcp:8021/mcp
+  OCR_URL: http://ocr:8020
+  LLM_PROVIDER: ${LLM_PROVIDER:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  LLM_ANTHROPIC_KEY: ${LLM_ANTHROPIC_KEY:-}
+  LLM_OPENAI_KEY: ${LLM_OPENAI_KEY:-}
+  LLM_GOOGLE_KEY: ${LLM_GOOGLE_KEY:-}
+  LLM_MISTRAL_KEY: ${LLM_MISTRAL_KEY:-}
+  OLLAMA_URL: ${OLLAMA_URL:-}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: postgres:17
+    container_name: ${STACK_NAME}-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    mem_limit: ${DB_MEM:-512m}
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odoo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    image: ${ODOO_IMAGE:-doo6/odoo20:dev}
+    build:
+      context: ../..
+      dockerfile: deploy/images/odoo20/Dockerfile
+    container_name: ${STACK_NAME}-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: ${DB_USER:-odoo}
+      PASSWORD: ${DB_PASSWORD}
+      ODOO_ADMIN_PASSWD: ${ODOO_ADMIN_PASSWD}
+      ODOO_DBFILTER: ${ODOO_DBFILTER:-.*}
+      ODOO_LIST_DB: ${ODOO_LIST_DB:-True}
+      ODOO_WORKERS: ${ODOO_WORKERS:-2}
+      ODOO_CRON_THREADS: ${ODOO_CRON_THREADS:-1}
+      ODOO_LIMIT_MEMORY_SOFT: ${ODOO_LIMIT_MEMORY_SOFT:-671088640}
+      ODOO_LIMIT_MEMORY_HARD: ${ODOO_LIMIT_MEMORY_HARD:-805306368}
+      ODOO_LOG_LEVEL: ${ODOO_LOG_LEVEL:-info}
+      # Stockage des pièces jointes sur le Nextcloud de la pile (fs_storage lit ces variables ; secret jamais en base)
+      NEXTCLOUD_URL: ${NEXTCLOUD_URL:-http://nextcloud}
+      NEXTCLOUD_ODOO_USER: ${NEXTCLOUD_ODOO_USER:-odoo}
+      NEXTCLOUD_ODOO_PASSWORD: ${NEXTCLOUD_ODOO_PASSWORD:-}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${ODOO_PORT:-8169}:8069"
+      - "${BIND_IP:-127.0.0.1}:${ODOO_LONGPOLL_PORT:-8172}:8072"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ${ADDONS_SRC:-../../addons}:/mnt/addons${ADDONS_RO:-}
+      - ${OCA_SRC:-../../oca}:/mnt/oca${ADDONS_RO:-}
+    mem_limit: ${ODOO_MEM:-1600m}
+    networks: [internal, doo6-net]
+    labels:
+      traefik.enable: "${TRAEFIK_ENABLE:-false}"
+      traefik.docker.network: doo6-net
+      traefik.http.routers.${STACK_NAME}.rule: "${TRAEFIK_RULE:-Host(`${CABINET_DOMAIN:-localhost}`)}"
+      traefik.http.routers.${STACK_NAME}.entrypoints: websecure
+      traefik.http.routers.${STACK_NAME}.tls.certresolver: letsencrypt
+      traefik.http.routers.${STACK_NAME}.service: ${STACK_NAME}
+      traefik.http.services.${STACK_NAME}.loadbalancer.server.port: "8069"
+      traefik.http.routers.${STACK_NAME}-ws.rule: "(${TRAEFIK_RULE:-Host(`${CABINET_DOMAIN:-localhost}`)}) && PathPrefix(`/websocket`)"
+      traefik.http.routers.${STACK_NAME}-ws.entrypoints: websecure
+      traefik.http.routers.${STACK_NAME}-ws.tls.certresolver: letsencrypt
+      traefik.http.routers.${STACK_NAME}-ws.service: ${STACK_NAME}-ws
+      traefik.http.services.${STACK_NAME}-ws.loadbalancer.server.port: "8072"
+
+  redis:
+    profiles: [nextcloud]
+    image: redis:7-alpine
+    container_name: ${STACK_NAME}-redis
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 96m
+    networks: [internal]
+
+  nc-dbinit:
+    profiles: [nextcloud]
+    image: postgres:17
+    container_name: ${STACK_NAME}-nc-dbinit
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+    # crée la base Nextcloud si elle n'existe pas (l'installateur Nextcloud ne la crée pas)
+    command: >
+      sh -c "psql -h db -U ${DB_USER:-odoo} -d postgres -tAc \"select 1 from pg_database where datname='${NEXTCLOUD_DB:-nextcloud}'\" | grep -q 1
+      || psql -h db -U ${DB_USER:-odoo} -d postgres -c \"create database \\\"${NEXTCLOUD_DB:-nextcloud}\\\" encoding 'UTF8'\""
+    networks: [internal]
+
+  nextcloud:
+    profiles: [nextcloud]
+    image: ${NEXTCLOUD_IMAGE:-nextcloud:35-apache}
+    container_name: ${STACK_NAME}-nextcloud
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      nc-dbinit:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${NEXTCLOUD_DB:-nextcloud}
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      NEXTCLOUD_ADMIN_USER: ${NEXTCLOUD_ADMIN_USER:-admin}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: "${NEXTCLOUD_TRUSTED_DOMAINS:-localhost nextcloud}"
+      OVERWRITEPROTOCOL: ${NEXTCLOUD_PROTOCOL:-http}
+      OVERWRITECLIURL: ${NEXTCLOUD_PUBLIC_URL:-}
+      TRUSTED_PROXIES: 172.16.0.0/12
+      PHP_MEMORY_LIMIT: 512M
+      PHP_UPLOAD_LIMIT: 512M
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${NEXTCLOUD_PORT:-8180}:80"
+    volumes:
+      - nc-data:/var/www/html
+    mem_limit: ${NEXTCLOUD_MEM:-768m}
+    networks: [internal, doo6-net]
+    labels:
+      traefik.enable: "${TRAEFIK_ENABLE:-false}"
+      traefik.docker.network: doo6-net
+      traefik.http.routers.${STACK_NAME}-nc.rule: "Host(`${NEXTCLOUD_DOMAIN:-nc.localhost}`)"
+      traefik.http.routers.${STACK_NAME}-nc.entrypoints: websecure
+      traefik.http.routers.${STACK_NAME}-nc.tls.certresolver: letsencrypt
+      traefik.http.services.${STACK_NAME}-nc.loadbalancer.server.port: "80"
+
+  ocr:
+    profiles: [ai]
+    image: ${OCR_IMAGE:-doo6/ocr:dev}
+    build:
+      context: ../..
+      dockerfile: deploy/images/ocr/Dockerfile
+    container_name: ${STACK_NAME}-ocr
+    restart: unless-stopped
+    environment:
+      <<: *ai-env
+      OCR_LANG: ${OCR_LANG:-fra+ara+eng}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${OCR_PORT:-8020}:8020"
+    mem_limit: ${OCR_MEM:-512m}
+    networks: [internal]
+
+  mcp:
+    profiles: [ai]
+    image: ${AI_IMAGE:-doo6/ai:dev}
+    build:
+      context: ../..
+      dockerfile: deploy/images/ai/Dockerfile
+    container_name: ${STACK_NAME}-mcp
+    restart: unless-stopped
+    command: ["python", "-m", "cab_mcp.server"]
+    environment:
+      <<: *ai-env
+      MCP_PORT: "8021"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${MCP_PORT:-8021}:8021"
+    mem_limit: 256m
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:8021/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  agent:
+    profiles: [ai]
+    image: ${AI_IMAGE:-doo6/ai:dev}
+    container_name: ${STACK_NAME}-agent
+    restart: unless-stopped
+    command: ["python", "-m", "cab_agent.runner"]
+    environment:
+      <<: *ai-env
+      AGENT_INTERVAL: ${AGENT_INTERVAL:-300}
+      AGENT_PORT: "8022"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${AGENT_PORT:-8022}:8022"
+    mem_limit: 384m
+    networks: [internal]
+    depends_on: [mcp]
+
+  gateway:
+    profiles: [ai]
+    image: ${AI_IMAGE:-doo6/ai:dev}
+    container_name: ${STACK_NAME}-gateway
+    restart: unless-stopped
+    command: ["python", "-m", "cab_gateway.bot"]
+    environment:
+      <<: *ai-env
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      GATEWAY_PORT: "8023"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${GATEWAY_PORT:-8023}:8023"
+    mem_limit: 256m
+    networks: [internal]
+    depends_on: [mcp]
+
+volumes:
+  db-data:
+  odoo-data:
+  nc-data:
+
+networks:
+  internal:
+  doo6-net:
+    external: true

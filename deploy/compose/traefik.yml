@@ -1,0 +1,44 @@
+# Traefik v3, une instance par serveur : termine TLS pour *.doo6.ma et route vers les piles (labels traefik.*)
+# via le réseau doo6-net. Certificats Let's Encrypt : défi HTTP par défaut ; défi DNS (wildcard) si DNS_PROVIDER
+# est renseigné (voir https://doc.traefik.io/traefik/https/acme/#providers).
+# Ne pas utiliser sur le VPS de développement actuel (ports 80/443 occupés par Nextcloud AIO).
+name: doo6-traefik
+
+services:
+  traefik:
+    image: traefik:v3.3
+    container_name: doo6-traefik
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=doo6-net
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.${ACME_CHALLENGE:-httpchallenge}=true
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+      - --certificatesresolvers.letsencrypt.acme.dnschallenge.provider=${DNS_PROVIDER:-}
+      - --log.level=${TRAEFIK_LOG_LEVEL:-INFO}
+      - --accesslog=true
+    environment:
+      # variables du fournisseur DNS pour le défi DNS (ex. OVH_ENDPOINT, OVH_APPLICATION_KEY…), depuis le .env
+      DNS_PROVIDER_ENV_FILE: /dev/null
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - letsencrypt:/letsencrypt
+    mem_limit: 256m
+    networks: [doo6-net]
+
+volumes:
+  letsencrypt:
+
+networks:
+  doo6-net:
+    external: true
