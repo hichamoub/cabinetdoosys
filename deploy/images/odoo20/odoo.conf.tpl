@@ -21,3 +21,15 @@ limit_time_cpu = ${ODOO_LIMIT_TIME_CPU:-600}
 limit_time_real = ${ODOO_LIMIT_TIME_REAL:-1200}
 log_level = ${ODOO_LOG_LEVEL:-info}
 unaccent = True
+server_wide_modules = ${ODOO_SERVER_WIDE_MODULES:-base,web,queue_job}
+
+[queue_job]
+; exécuteur de tâches asynchrones (extraction des pièces, archivage, connecteur)
+channels = ${ODOO_QUEUE_CHANNELS:-root:2,root.cabinet:1}
+scheme = http
+host = 127.0.0.1
+port = 8069
+jobrunner_db_host = ${HOST:-db}
+jobrunner_db_port = ${PORT:-5432}
+jobrunner_db_user = ${USER:-odoo}
+jobrunner_db_password = ${PASSWORD}

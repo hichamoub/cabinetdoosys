@@ -370,12 +370,12 @@ class CabinetPiece(models.Model):
         first = None
         for att in attachments:
             data = att.content if isinstance(att.content, bytes) else (att.content or '').encode()
-            piece = super().message_new(msg_dict, custom_values={**base_vals, 'name': False})
+            piece = super().message_new(msg_dict, custom_values={**base_vals, 'name': _("Nouvelle pièce")})
             piece._attach_file(data, att.fname or 'piece')
             piece._after_receive()
             first = first or piece
         if first is None:
-            first = super().message_new(msg_dict, custom_values=base_vals)
+            first = super().message_new(msg_dict, custom_values={**base_vals, 'name': _("Nouvelle pièce")})
             first.message_post(body=_("E-mail reçu sans pièce jointe."))
         return first
 
