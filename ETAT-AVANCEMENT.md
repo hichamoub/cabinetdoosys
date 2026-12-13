@@ -61,3 +61,12 @@ curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
   - Image `doo6/odoo20:dev` reconstruite avec `server_wide_modules = base,web,queue_job` + section `[queue_job]` (canaux `root:2,root.cabinet:1`) : **recréer le conteneur odoo** (`deploy/scripts/stack.sh demo up -d odoo`) une fois le groupe C fini, puis vérifier que les jobs « Extraction / Archivage » passent à `done`.
   - Mise en service par cabinet : créer le `fs.storage` WebDAV (code `nextcloud`), un `mail.alias.domain`, régler Configuration → Pièces cabinet (URL OCR, moteur, archivage). À scripter dans `deploy/scripts/` (lot 4/7).
 - Bases : `cab_demo` (démo, à jour), `cab_test` (tests, supprimable), `port_c` (agent C) ; `cab_core` supprimée.
+
+## 2026-12-13 ~04:30 UTC — point avant pause éventuelle
+
+- Lots 0 → 4 terminés, committés et poussés (dernier : 68ee72b, portail client).
+- Lot 1 : reste le groupe C (banque/lettrage, 6 modules) — agent en cours, dossiers `oca/account_*reconcile*`, `oca/account_statement_import_*` **non committés, partiels**.
+- Lot 5 : 3 agents en cours → `addons/declaration_tva`, `addons/ras_*`, `addons/doosys_fiscal_ma_etats` (non committés tant que le rapport n'est pas rendu).
+- Lot 6 : `addons/doosys_cabinet_gestion` écrit (revue de période, verrouillage, utilisateurs client, 3 tests) mais **pas encore installé ni testé** ; connecteur non commencé.
+- Pile demo : conteneur odoo recréé sur l'image avec queue_job ; bases `demo`, `cab_demo` (démo complète + portail, utilisateur karim@…), `cab_test` (tests), `port_c/e/f/g` (agents).
+- Reprise : lire ce fichier, vérifier les rapports des agents (ou relancer les portages module par module), installer/tester `doosys_cabinet_gestion` sur `cab_test`, puis connecteur (lot 6), IA (lot 7), maître Tower + paie (lot 8).

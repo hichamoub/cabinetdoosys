@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cabinet_reviews" name="Revues de période" parent="doosys_cabinet.menu_cabinet_root" action="action_cabinet_period_review" sequence="25"/>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_dossier_form_gestion" model="ir.ui.view">
+        <field name="name">cabinet.dossier.form.gestion</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="inherit_id" ref="doosys_cabinet.view_cabinet_dossier_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_enable_gestion" type="object" string="Activer la gestion" invisible="gestion_enabled or mode not in ('depot', 'gestion')"
+                        confirm="Le client pourra saisir ventes, achats, stock et factures dans sa société. Continuer ?"/>
+                <button name="action_open_gestion_user_wizard" type="object" string="Créer l'utilisateur client" invisible="not gestion_enabled"/>
+            </header>
+            <div name="button_box" position="inside">
+                <button name="action_view_reviews" type="object" class="oe_stat_button" icon="fa-lock" invisible="not company_id">
+                    <field name="review_open_count" widget="statinfo" string="Périodes à revoir"/>
+                </button>
+            </div>
+            <page name="notes" position="before">
+                <page string="Gestion client" name="gestion" invisible="not gestion_enabled">
+                    <group>
+                        <group>
+                            <field name="gestion_enabled"/>
+                            <field name="last_locked_period"/>
+                        </group>
+                        <group>
+                            <field name="gestion_user_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

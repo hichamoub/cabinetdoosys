@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_list_cabinet_reviewed" model="ir.ui.view">
+        <field name="name">account.move.list.cabinet.reviewed</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="cabinet_reviewed" optional="show" string="Revue" groups="doosys_cabinet.group_cabinet_collaborateur"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_move_form_cabinet_reviewed" model="ir.ui.view">
+        <field name="name">account.move.form.cabinet.reviewed</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_cabinet_mark_reviewed" type="object" string="Revue cabinet" invisible="cabinet_reviewed or state != 'posted'" groups="doosys_cabinet.group_cabinet_collaborateur"/>
+                <button name="action_cabinet_unmark_reviewed" type="object" string="Annuler la revue" invisible="not cabinet_reviewed" groups="doosys_cabinet.group_cabinet_collaborateur"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <div class="alert alert-success mb-0 mt-2" role="alert" invisible="not cabinet_reviewed">
+                    Revue par le cabinet le <field name="cabinet_reviewed_on" readonly="1" class="oe_inline"/> (<field name="cabinet_reviewed_by_id" readonly="1" class="oe_inline"/>)
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_server_cabinet_mark_reviewed" model="ir.actions.server">
+        <field name="name">Marquer revues par le cabinet</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.action_cabinet_mark_reviewed()</field>
+        <field name="group_ids" eval="[(4, ref('doosys_cabinet.group_cabinet_collaborateur'))]"/>
+    </record>
+</odoo>
