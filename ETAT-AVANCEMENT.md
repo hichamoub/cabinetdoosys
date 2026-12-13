@@ -45,3 +45,10 @@ deploy/scripts/ai-user.sh demo <base>                                # utilisate
 docker build -f deploy/images/odoo20/Dockerfile -t doo6/odoo20:dev . # reconstruire une image (ocr, ai idem)
 curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
 ```
+
+## 2026-12-13 nuit — lot 1 (suite) et lot 2 (cœur) : point d'arrêt (limite d'usage atteinte)
+
+- **Lot 1** : 36 modules communautaires installés sur `demo` et committés (497d60c). Les 19 portages 19.0/18.0 → 20 (mis_builder ×3, account_financial_report, banque/lettrage ×6, clôture/immos/fs_folder ×9) ont été **commencés par 4 agents parallèles et interrompus** par la limite d'usage : les dossiers `oca/<module>` existent mais sont **partiels et non committés** (ne pas les installer tels quels). À reprendre module par module : `scripts/oca_19_to_20_convert.py oca <modules>` puis `odoo20_owl3_port.py`, test sur base dédiée (`port_a`…`port_d`, à supprimer ensuite), puis ORIGINS.json + `scripts/oca_sources.py`.
+- **Lot 2** : `addons/doosys_cabinet` (dossiers, types d'obligations MA ×13, échéancier généré, tâches projet, groupes Collaborateur/Chef/Associé, identifiants ICE natif + IF/RC/CNSS/TP, tableau de bord Owl 3, cron) et `addons/doosys_cabinet_tenant` (`/doo6/health`, `/doo6/inventory` avec jeton) : installés sur `cab_core` et `cab_demo`, **6 tests au vert**. Reste : vérifier le chargement des données de démo (`demo/cabinet_demo.xml` : 3 dossiers dépôt/gestion/base dédiée ; sur `cab_demo` aucun dossier n'apparaît → à diagnostiquer), tester le dashboard dans le navigateur et `/doo6/health`, puis commit.
+- Pièges Odoo 20 relevés : `res.groups.users` → `user_ids` ; `<group string=…>` interdit dans une vue search (utiliser `<group>` nu) ; un `fields.Selection` de mois est une chaîne (`int()` avant arithmétique) ; champs calculés stockés et non stockés doivent avoir des méthodes compute distinctes ; un second processus `odoo` dans le conteneur doit recevoir `--no-http` (port 8069 pris).
+- Bases de test à nettoyer : `cab_core`, `cab_demo`, `port_a`, `port_b`, `port_c`, `port_d`.

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="res.groups.privilege" id="privilege_cabinet">
+        <field name="name">Cabinet comptable</field>
+        <field name="sequence">15</field>
+    </record>
+
+    <record id="group_cabinet_collaborateur" model="res.groups">
+        <field name="name">Collaborateur</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_cabinet"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('account.group_account_invoice')), (4, ref('project.group_project_user'))]"/>
+        <field name="comment">Tient les dossiers : pièces, écritures, échéances, tâches.</field>
+    </record>
+
+    <record id="group_cabinet_chef" model="res.groups">
+        <field name="name">Chef de mission</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_cabinet"/>
+        <field name="implied_ids" eval="[(4, ref('group_cabinet_collaborateur')), (4, ref('account.group_account_user')), (4, ref('project.group_project_manager'))]"/>
+        <field name="comment">Supervise les dossiers, valide les déclarations, paramètre les obligations.</field>
+    </record>
+
+    <record id="group_cabinet_associe" model="res.groups">
+        <field name="name">Associé</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="privilege_cabinet"/>
+        <field name="implied_ids" eval="[(4, ref('group_cabinet_chef')), (4, ref('account.group_account_manager')), (4, ref('base.group_partner_manager'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Direction du cabinet : honoraires, équipe, tous les dossiers.</field>
+    </record>
+</odoo>

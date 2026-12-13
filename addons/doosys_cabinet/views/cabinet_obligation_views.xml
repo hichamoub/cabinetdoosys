@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_obligation_list" model="ir.ui.view">
+        <field name="name">cabinet.obligation.list</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_overdue" decoration-muted="state in ('done', 'paid', 'na')" multi_edit="1">
+                <field name="date_deadline" widget="remaining_days"/>
+                <field name="dossier_id"/>
+                <field name="type_id"/>
+                <field name="period_label"/>
+                <field name="category" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="amount" sum="Total" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="reference" optional="hide"/>
+                <field name="date_done" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state in ('done', 'paid')" decoration-info="state == 'in_progress'" decoration-warning="state == 'todo'"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <button name="action_mark_done" type="object" string="Déposée" icon="fa-check" invisible="state not in ('todo', 'in_progress')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cabinet_obligation_form" model="ir.ui.view">
+        <field name="name">cabinet.obligation.form</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Commencer" class="btn-primary" invisible="state != 'todo'"/>
+                    <button name="action_open_declaration" type="object" string="Préparer la déclaration" invisible="state not in ('todo', 'in_progress')"/>
+                    <button name="action_mark_done" type="object" string="Marquer déposée" class="btn-primary" invisible="state not in ('todo', 'in_progress')"/>
+                    <button name="action_mark_paid" type="object" string="Marquer payée" invisible="state != 'done'"/>
+                    <button name="action_not_applicable" type="object" string="Sans objet" invisible="state not in ('todo', 'in_progress')"/>
+                    <button name="action_reopen" type="object" string="Rouvrir" invisible="state in ('todo', 'in_progress')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="todo,in_progress,done,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(project.action_view_all_task)d" type="action" class="oe_stat_button" icon="fa-tasks"
+                                context="{'search_default_id': task_id}" invisible="not task_id">
+                            <span class="o_stat_text">Tâche</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="dossier_id"/>
+                            <field name="partner_id"/>
+                            <field name="type_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <label for="period_start" string="Période"/>
+                            <div class="o_row">
+                                <field name="period_start"/> <span>→</span> <field name="period_end"/>
+                            </div>
+                            <field name="period_label"/>
+                            <field name="date_deadline"/>
+                            <field name="days_left" invisible="state not in ('todo', 'in_progress')"/>
+                        </group>
+                        <group string="Dépôt">
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_done"/>
+                            <field name="done_by_id"/>
+                            <field name="reference"/>
+                        </group>
+                        <group string="Pièces">
+                            <field name="attachment_ids" widget="many2many_binary" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes internes…"/>
+                    <field name="task_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cabinet_obligation_calendar" model="ir.ui.view">
+        <field name="name">cabinet.obligation.calendar</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_deadline" color="dossier_id" mode="month" quick_create="0" event_open_popup="1">
+                <field name="dossier_id"/>
+                <field name="type_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_cabinet_obligation_kanban" model="ir.ui.view">
+        <field name="name">cabinet.obligation.kanban</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false">
+                <field name="is_overdue"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="dossier_id"/></div>
+                        <div><field name="type_id"/> <span class="text-muted"><field name="period_label"/></span></div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <field name="date_deadline" widget="remaining_days"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_cabinet_obligation_pivot" model="ir.ui.view">
+        <field name="name">cabinet.obligation.pivot</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="dossier_id" type="row"/>
+                <field name="date_deadline" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_cabinet_obligation_search" model="ir.ui.view">
+        <field name="name">cabinet.obligation.search</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="dossier_id"/>
+                <field name="type_id"/>
+                <field name="partner_id"/>
+                <field name="reference"/>
+                <filter name="open" string="À traiter" domain="[('state', 'in', ('todo', 'in_progress'))]"/>
+                <filter name="overdue" string="En retard" domain="[('is_overdue', '=', True)]"/>
+                <filter name="week" string="Échéance sous 7 jours" domain="[('state', 'in', ('todo', 'in_progress')), ('date_deadline', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="my" string="Mes obligations" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="fiscal" string="Fiscal" domain="[('category', '=', 'fiscal')]"/>
+                <filter name="social" string="Social" domain="[('category', '=', 'social')]"/>
+                <filter name="compta" string="Comptable" domain="[('category', '=', 'compta')]"/>
+                <filter name="juridique" string="Juridique" domain="[('category', '=', 'juridique')]"/>
+                <separator/>
+                <filter name="deadline" string="Échéance" date="date_deadline"/>
+                <group>
+                    <filter name="group_dossier" string="Dossier" context="{'group_by': 'dossier_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'type_id'}"/>
+                    <filter name="group_state" string="Statut" context="{'group_by': 'state'}"/>
+                    <filter name="group_deadline" string="Mois d'échéance" context="{'group_by': 'date_deadline:month'}"/>
+                    <filter name="group_user" string="Responsable" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cabinet_obligation" model="ir.actions.act_window">
+        <field name="name">Échéancier</field>
+        <field name="res_model">cabinet.obligation</field>
+        <field name="view_mode">list,kanban,calendar,pivot,form</field>
+        <field name="context">{'search_default_open': 1, 'search_default_group_deadline': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucune échéance</p>
+            <p>Les échéances sont générées automatiquement à partir des dossiers et de leurs types d'obligations (bouton « Générer l'échéancier » sur le dossier, ou cron quotidien).</p>
+        </field>
+    </record>
+</odoo>

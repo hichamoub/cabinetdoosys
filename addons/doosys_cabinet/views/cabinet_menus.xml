@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cabinet_root" name="Cabinet" sequence="5" web_icon="doosys_cabinet,static/description/icon.png"
+              groups="doosys_cabinet.group_cabinet_collaborateur"/>
+    <record id="action_cabinet_dashboard" model="ir.actions.client">
+        <field name="name">Tableau de bord</field>
+        <field name="tag">cabinet_dashboard</field>
+    </record>
+    <menuitem id="menu_cabinet_dashboard" name="Tableau de bord" parent="menu_cabinet_root" action="action_cabinet_dashboard" sequence="5"/>
+    <menuitem id="menu_cabinet_dossiers" name="Dossiers" parent="menu_cabinet_root" action="action_cabinet_dossier" sequence="10"/>
+    <menuitem id="menu_cabinet_obligations" name="Échéancier" parent="menu_cabinet_root" action="action_cabinet_obligation" sequence="20"/>
+    <menuitem id="menu_cabinet_missions" name="Missions" parent="menu_cabinet_root" action="project.open_view_project_all" sequence="30"/>
+    <menuitem id="menu_cabinet_config" name="Configuration" parent="menu_cabinet_root" sequence="90" groups="doosys_cabinet.group_cabinet_chef"/>
+    <menuitem id="menu_cabinet_obligation_types" name="Types d'obligations" parent="menu_cabinet_config" action="action_cabinet_obligation_type" sequence="10"/>
+</odoo>

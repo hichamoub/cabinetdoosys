@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_demo_a" model="res.partner">
+        <field name="name">Atlas Négoce SARL</field>
+        <field name="is_company" eval="True"/>
+        <field name="country_id" ref="base.ma"/>
+        <field name="city">Casablanca</field>
+        <field name="ma_if">12345678</field>
+        <field name="ma_rc">456789</field>
+        <field name="ma_rc_city">Casablanca</field>
+        <field name="ma_cnss">1234567</field>
+    </record>
+    <record id="partner_demo_b" model="res.partner">
+        <field name="name">Boulangerie Rif SARL AU</field>
+        <field name="is_company" eval="True"/>
+        <field name="country_id" ref="base.ma"/>
+        <field name="city">Tanger</field>
+        <field name="ma_if">87654321</field>
+        <field name="ma_rc">98765</field>
+        <field name="ma_rc_city">Tanger</field>
+    </record>
+    <record id="partner_demo_c" model="res.partner">
+        <field name="name">Cabinet Médical Dr Idrissi</field>
+        <field name="is_company" eval="True"/>
+        <field name="country_id" ref="base.ma"/>
+        <field name="city">Rabat</field>
+        <field name="ma_if">11223344</field>
+    </record>
+
+    <record id="dossier_demo_a" model="cabinet.dossier">
+        <field name="name">Atlas Négoce</field>
+        <field name="code">D0001</field>
+        <field name="partner_id" ref="partner_demo_a"/>
+        <field name="mode">depot</field>
+        <field name="legal_form">sarl</field>
+        <field name="regime">is</field>
+        <field name="tva_periodicity">monthly</field>
+        <field name="tva_regime">encaissement</field>
+        <field name="has_employees" eval="True"/>
+        <field name="fy_last_month">12</field>
+        <field name="date_start" eval="(DateTime.today().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="dossier_demo_b" model="cabinet.dossier">
+        <field name="name">Boulangerie Rif</field>
+        <field name="code">D0002</field>
+        <field name="partner_id" ref="partner_demo_b"/>
+        <field name="mode">gestion</field>
+        <field name="legal_form">sarlau</field>
+        <field name="regime">is</field>
+        <field name="tva_periodicity">quarterly</field>
+        <field name="tva_regime">encaissement</field>
+        <field name="has_employees" eval="True"/>
+        <field name="fy_last_month">12</field>
+        <field name="date_start" eval="(DateTime.today().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="dossier_demo_c" model="cabinet.dossier">
+        <field name="name">Dr Idrissi</field>
+        <field name="code">D0003</field>
+        <field name="partner_id" ref="partner_demo_c"/>
+        <field name="mode">base_dediee</field>
+        <field name="client_subdomain">idrissi.doo6.ma</field>
+        <field name="legal_form">pp</field>
+        <field name="regime">ir</field>
+        <field name="tva_periodicity">none</field>
+        <field name="has_employees" eval="False"/>
+        <field name="fy_last_month">12</field>
+        <field name="date_start" eval="(DateTime.today().replace(month=1, day=1)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- échéancier 12 mois + sociétés Odoo des dossiers dépôt / gestion -->
+    <function model="cabinet.dossier" name="action_generate_obligations" eval="[[ref('dossier_demo_a'), ref('dossier_demo_b'), ref('dossier_demo_c')], 12]"/>
+    <function model="cabinet.dossier" name="action_create_company" eval="[[ref('dossier_demo_a'), ref('dossier_demo_b')]]"/>
+</odoo>

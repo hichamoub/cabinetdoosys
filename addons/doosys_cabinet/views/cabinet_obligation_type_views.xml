@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_obligation_type_list" model="ir.ui.view">
+        <field name="name">cabinet.obligation.type.list</field>
+        <field name="model">cabinet.obligation.type</field>
+        <field name="arch" type="xml">
+            <list default_order="sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="authority"/>
+                <field name="periodicity"/>
+                <field name="deadline_day"/>
+                <field name="deadline_month_offset"/>
+                <field name="applies_regime"/>
+                <field name="applies_tva"/>
+                <field name="requires_employees"/>
+                <field name="create_task"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cabinet_obligation_type_form" model="ir.ui.view">
+        <field name="name">cabinet.obligation.type.form</field>
+        <field name="model">cabinet.obligation.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom de l'obligation"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identification">
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="authority"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Échéance">
+                            <field name="periodicity"/>
+                            <field name="annual_basis" invisible="periodicity == 'monthly'"/>
+                            <field name="deadline_month_offset"/>
+                            <field name="deadline_day"/>
+                        </group>
+                        <group string="Conditions d'application">
+                            <field name="applies_regime"/>
+                            <field name="applies_tva"/>
+                            <field name="requires_employees"/>
+                        </group>
+                        <group string="Mission">
+                            <field name="create_task"/>
+                            <field name="task_days_before" invisible="not create_task"/>
+                            <field name="declaration_action_xmlid" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Ce qu'il faut produire, où, et avec quelles pièces…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cabinet_obligation_type" model="ir.actions.act_window">
+        <field name="name">Types d'obligations</field>
+        <field name="res_model">cabinet.obligation.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

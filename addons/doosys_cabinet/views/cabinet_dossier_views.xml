@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_dossier_list" model="ir.ui.view">
+        <field name="name">cabinet.dossier.list</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="health == 'late'" decoration-warning="health == 'warning'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="mode"/>
+                <field name="regime"/>
+                <field name="tva_periodicity"/>
+                <field name="responsable_id" widget="many2one_avatar_user"/>
+                <field name="chef_mission_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="obligation_next_date"/>
+                <field name="obligation_overdue_count"/>
+                <field name="health" widget="badge" decoration-success="health == 'ok'" decoration-warning="health == 'warning'" decoration-danger="health == 'late'"/>
+                <field name="company_id" optional="hide"/>
+                <field name="cabinet_company_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cabinet_dossier_form" model="ir.ui.view">
+        <field name="name">cabinet.dossier.form</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_obligations" type="object" string="Générer l'échéancier" class="btn-primary"/>
+                    <button name="action_create_company" type="object" string="Créer la société Odoo" invisible="company_id or mode not in ('depot', 'gestion')"
+                            confirm="Créer une société Odoo pour ce client dans la base du cabinet et charger le plan comptable marocain ?"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivé" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_obligations" type="object" class="oe_stat_button" icon="fa-calendar-check-o">
+                            <field name="obligation_open_count" widget="statinfo" string="Échéances"/>
+                        </button>
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" widget="statinfo" string="Tâches"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="code"/>
+                        <h3><field name="code" readonly="1"/></h3>
+                        <h1><field name="name" placeholder="Nom du dossier"/></h1>
+                    </div>
+                    <group>
+                        <group string="Client">
+                            <field name="partner_id"/>
+                            <field name="legal_form"/>
+                            <field name="mode"/>
+                            <field name="company_id" invisible="mode not in ('depot', 'gestion')" readonly="1"/>
+                            <field name="client_subdomain" invisible="mode not in ('base_dediee', 'pile')"/>
+                            <field name="nextcloud_folder"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Équipe et mission">
+                            <field name="cabinet_company_id" groups="base.group_multi_company"/>
+                            <field name="responsable_id" widget="many2one_avatar_user"/>
+                            <field name="chef_mission_id" widget="many2one_avatar_user"/>
+                            <field name="contract_id"/>
+                            <field name="project_id" readonly="1"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group string="Régime fiscal">
+                            <field name="regime"/>
+                            <field name="tva_periodicity"/>
+                            <field name="tva_regime" invisible="tva_periodicity == 'none'"/>
+                            <field name="has_employees"/>
+                        </group>
+                        <group string="Exercice">
+                            <field name="fy_last_month"/>
+                            <field name="fy_last_day"/>
+                            <field name="health" widget="badge" decoration-success="health == 'ok'" decoration-warning="health == 'warning'" decoration-danger="health == 'late'"/>
+                            <field name="obligation_next_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Échéancier" name="obligations">
+                            <field name="obligation_ids" context="{'default_dossier_id': id}" readonly="1">
+                                <list decoration-danger="is_overdue" decoration-muted="state in ('done', 'paid', 'na')" default_order="date_deadline">
+                                    <field name="date_deadline" widget="remaining_days"/>
+                                    <field name="type_id"/>
+                                    <field name="period_label"/>
+                                    <field name="amount" optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="state" widget="badge" decoration-success="state in ('done', 'paid')" decoration-info="state == 'in_progress'" decoration-warning="state == 'todo'"/>
+                                    <field name="is_overdue" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cabinet_dossier_kanban" model="ir.ui.view">
+        <field name="name">cabinet.dossier.kanban</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="health" quick_create="false" sample="1">
+                <field name="health"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-bold"><field name="code"/> <field name="name"/></span>
+                            <field name="responsable_id" widget="many2one_avatar_user"/>
+                        </div>
+                        <div class="text-muted"><field name="partner_id"/> · <field name="mode"/></div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span><field name="regime"/> · TVA <field name="tva_periodicity"/></span>
+                            <span t-if="record.obligation_overdue_count.raw_value" class="badge text-bg-danger"><field name="obligation_overdue_count"/> en retard</span>
+                            <span t-elif="record.obligation_next_date.raw_value">prochaine : <field name="obligation_next_date"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_cabinet_dossier_search" model="ir.ui.view">
+        <field name="name">cabinet.dossier.search</field>
+        <field name="model">cabinet.dossier</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('code', 'ilike', self), ('partner_id', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="responsable_id"/>
+                <filter name="my" string="Mes dossiers" domain="['|', ('responsable_id', '=', uid), ('chef_mission_id', '=', uid)]"/>
+                <filter name="late" string="En retard" domain="[('health', '=', 'late')]"/>
+                <filter name="warning" string="Échéance proche" domain="[('health', '=', 'warning')]"/>
+                <separator/>
+                <filter name="is" string="IS" domain="[('regime', '=', 'is')]"/>
+                <filter name="ir" string="IR" domain="[('regime', '=', 'ir')]"/>
+                <filter name="archived" string="Archivés" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_mode" string="Mode" context="{'group_by': 'mode'}"/>
+                    <filter name="group_responsable" string="Responsable" context="{'group_by': 'responsable_id'}"/>
+                    <filter name="group_health" string="Santé" context="{'group_by': 'health'}"/>
+                    <filter name="group_regime" string="Régime" context="{'group_by': 'regime'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cabinet_dossier" model="ir.actions.act_window">
+        <field name="name">Dossiers</field>
+        <field name="res_model">cabinet.dossier</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créez le premier dossier client</p>
+            <p>Un dossier = un client du cabinet : régime, périodicité TVA, exercice, mode d'implantation, échéancier et missions.</p>
+        </field>
+    </record>
+</odoo>

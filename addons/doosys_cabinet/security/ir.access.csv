@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_cabinet_dossier_collab,cabinet.dossier collaborateur,cabinet.dossier,group_cabinet_collaborateur,r,
+access_cabinet_dossier_chef,cabinet.dossier chef,cabinet.dossier,group_cabinet_chef,crud,
+rule_cabinet_dossier_company,cabinet.dossier multi-société,cabinet.dossier,base.group_user,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_cabinet_obligation_type_collab,cabinet.obligation.type collaborateur,cabinet.obligation.type,group_cabinet_collaborateur,r,
+access_cabinet_obligation_type_chef,cabinet.obligation.type chef,cabinet.obligation.type,group_cabinet_chef,crud,
+access_cabinet_obligation_collab,cabinet.obligation collaborateur,cabinet.obligation,group_cabinet_collaborateur,cru,
+access_cabinet_obligation_chef,cabinet.obligation chef,cabinet.obligation,group_cabinet_chef,crud,
+rule_cabinet_obligation_company,cabinet.obligation multi-société,cabinet.obligation,base.group_user,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
