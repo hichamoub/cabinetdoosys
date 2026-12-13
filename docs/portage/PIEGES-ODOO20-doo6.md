@@ -39,3 +39,14 @@
 - Processus odoo secondaire : `--no-http` ne suffit pas toujours → `--http-port=8569 --gevent-port=8572` ; le résumé des tests est en INFO (`--log-level=info` pour le voir).
 - `ir.attachment.raw` d'un bundle = `LocalBinaryFile` → `bytes(raw)`.
 - `pg_terminate_backend` avant `drop database` (connexions poolées du serveur principal).
+
+## Complément (portage clôture / immobilisations / fs_folder)
+- `account.account.deprecated` → `active` ; `_get_chart_template_mapping()` sans clé `installed` → croiser avec `ir.module.module.state`.
+- `Registry.clear_cache()` → `env.transaction.invalidate_ormcache()` ; `tools.ormcache` → `api.ormcache`.
+- `ir.access` : retirer un droit standard = `<record id="module.xmlid" model="ir.access"><field name="active" eval="False"/>`.
+- `res.users.groups_id` → `group_ids` ; `DummyRLock` dans `odoo.tests.common` ; `_onchange_journal_id` lit `document_sequence_editable`.
+- `odoo.http` est un paquet : `Stream`, `STATIC_CACHE_LONG`, `content_disposition` dans `odoo.http.stream` ; `Stream.type` ∈ data|path|url.
+- `from odoo import registry` → `odoo.modules.registry.Registry(dbname)` ; `pg_varchar`, `Field.traverse_related` disparus.
+- Champ personnalisé (`fields.Field` sous-classé) : importer son module dans `__init__`, sinon les champs manuels de ce type sont ignorés.
+- `--test-enable` force le serveur HTTP : `--http-port=<libre> --gevent-port=<libre>` ; relancer avec `-u` pour rejouer les tests d'un module déjà installé.
+- `odoo-test-helper` : aucune version ne supporte Odoo 19/20 → chargeur local `oca/fs_folder/tests/fake_model_loader.py`.

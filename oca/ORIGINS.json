@@ -1,10 +1,38 @@
 {
+ "account_asset_management": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-financial-tools 19.0",
+  "portage": "19.0→20.0",
+  "version": "20.0.1.0.5"
+ },
+ "account_chart_update": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-financial-tools 19.0",
+  "portage": "19.0→20.0 (groupes de comptes retirés : account.group supprimé)",
+  "version": "20.0.1.2.2"
+ },
  "account_credit_control": {
   "date": "2026-12-13",
   "licence": "AGPL-3",
   "origine": "OCA/credit-control 20.0",
   "portage": "copie",
   "version": "20.0.1.0.0"
+ },
+ "account_cutoff_base": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-closing 18.0",
+  "portage": "18.0→20.0 (deprecated→active, Constraint)",
+  "version": "20.0.1.0.1"
+ },
+ "account_cutoff_start_end_dates": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-closing 18.0",
+  "portage": "18.0→20.0",
+  "version": "20.0.1.1.0"
  },
  "account_financial_report": {
   "date": "2026-12-13",
@@ -19,6 +47,20 @@
   "origine": "OCA/credit-control 20.0",
   "portage": "copie",
   "version": "20.0.1.0.0"
+ },
+ "account_fiscal_year": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-financial-tools 19.0",
+  "portage": "19.0→20.0",
+  "version": "20.0.1.0.1"
+ },
+ "account_fiscal_year_closing": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-closing 18.0",
+  "portage": "18.0→20.0 (_read_group)",
+  "version": "20.0.1.0.1"
  },
  "account_invoice_refund_link": {
   "date": "2026-12-13",
@@ -54,6 +96,13 @@
   "origine": "OCA/account-financial-tools 20.0",
   "portage": "copie",
   "version": "20.0.1.0.1"
+ },
+ "account_move_name_sequence": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-financial-tools 19.0",
+  "portage": "19.0→20.0 (document_sequence_editable, ir.access désactivé)",
+  "version": "20.0.1.0.5"
  },
  "account_statement_base": {
   "date": "2026-12-13",
@@ -172,6 +221,20 @@
   "licence": "AGPL-3",
   "origine": "OCA/storage PR 679 porté dans odoodoosys",
   "portage": "copie odoodoosys 05/12",
+  "version": "20.0.1.0.0"
+ },
+ "fs_folder": {
+  "date": "2026-12-13",
+  "licence": "LGPL-3",
+  "origine": "OCA/storage 20.0 (copie 18.0 non installable)",
+  "portage": "18.0→20.0 (Owl 3, http.stream, chargeur de test local)",
+  "version": "20.0.2.0.0"
+ },
+ "fs_folder_webdav": {
+  "date": "2026-12-13",
+  "licence": "LGPL-3",
+  "origine": "OCA/storage 20.0 (copie 18.0 non installable)",
+  "portage": "18.0→20.0, testé contre Nextcloud",
   "version": "20.0.1.0.0"
  },
  "fs_storage": {

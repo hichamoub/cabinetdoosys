@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Odoo 20 : plus de ir.model.access.csv ; on désactive l'accès standard
+     au wizard de renumérotation (account.resequence.wizard), incompatible
+     avec une numérotation par ir.sequence. -->
+<odoo>
+    <record id="account.access_account_resequence" model="ir.access">
+        <field name="active" eval="False" />
+    </record>
+</odoo>
