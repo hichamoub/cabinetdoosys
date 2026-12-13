@@ -53,11 +53,15 @@ class TestGestion(TransactionCase):
         self.assertEqual(review.state, 'locked')
         self.assertEqual(self.company.sale_lock_date, date(2026, 3, 31))
         self.assertEqual(self.company.tax_lock_date, date(2026, 3, 31))
-        # le client ne peut plus créer de facture dans la période verrouillée
-        with self.assertRaises(UserError):
-            self.env['account.move'].with_user(self.user).with_company(self.company).create({
-                'move_type': 'out_invoice', 'partner_id': self.partner.id, 'invoice_date': date(2026, 3, 20),
-                'invoice_line_ids': [(0, 0, {'name': "Tard", 'quantity': 1, 'price_unit': 10.0})]}).action_post()
+        # Odoo 20 : une facture datée dans la période verrouillée n'est pas refusée, sa date comptable est décalée
+        # après la date de blocage (la période reste intacte).
+        late = self.env['account.move'].with_user(self.user).with_company(self.company).create({
+            'move_type': 'out_invoice', 'partner_id': self.partner.id, 'invoice_date': date(2026, 3, 20),
+            'invoice_line_ids': [(0, 0, {'name': "Tard", 'quantity': 1, 'price_unit': 10.0})]})
+        late.action_post()
+        self.assertEqual(late.invoice_date, date(2026, 3, 20))
+        self.assertGreater(late.date, date(2026, 3, 31))
+        self.assertNotIn(late, review._moves())
         review.action_reopen()
         self.assertEqual(review.state, 'open')
         self.assertEqual(self.company.sale_lock_date, date(2026, 2, 28))

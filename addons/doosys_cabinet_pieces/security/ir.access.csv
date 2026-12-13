@@ -1,8 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
 access_piece_type_collab,cabinet.piece.type collaborateur,cabinet.piece.type,doosys_cabinet.group_cabinet_collaborateur,r,
 access_piece_type_chef,cabinet.piece.type chef,cabinet.piece.type,doosys_cabinet.group_cabinet_chef,crud,
-access_piece_collab,cabinet.piece collaborateur,cabinet.piece,doosys_cabinet.group_cabinet_collaborateur,crud,
-rule_piece_company,cabinet.piece multi-société,cabinet.piece,base.group_user,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_piece_collab,cabinet.piece collaborateur,cabinet.piece,doosys_cabinet.group_cabinet_collaborateur,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_piece_portal,cabinet.piece portail,cabinet.piece,base.group_portal,r,"[('dossier_id.partner_id', 'child_of', user.partner_id.commercial_partner_id.id)]"
 access_piece_memory_collab,cabinet.piece.memory collaborateur,cabinet.piece.memory,doosys_cabinet.group_cabinet_collaborateur,crud,
 access_piece_upload_collab,cabinet.piece.upload collaborateur,cabinet.piece.upload,doosys_cabinet.group_cabinet_collaborateur,crud,

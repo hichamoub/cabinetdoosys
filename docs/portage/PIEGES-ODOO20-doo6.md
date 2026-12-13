@@ -6,7 +6,7 @@
 - `Domain` refuse `<>` → `!=`.
 - `odoo.tools.safe_eval` est un paquet : `from odoo.tools.safe_eval.evaluation import compile_codeobj`.
 - `odoo.tools.test_reports` → `odoo.tests.reports`.
-- `ir.rule` n'existe plus : une règle = ligne de `ir.access.csv` sans groupe (opération `crud` + domaine).
+- `ir.rule` n'existe plus : `ir.access` porte le domaine. **Les droits sont l'union des lignes applicables** (groupe de l'utilisateur, ou ligne sans groupe = tout le monde) : une ligne `base.group_user` + domaine société n'est pas une restriction, c'est une **ouverture à tous les internes** (défaut corrigé le 13/12 dans doosys_cabinet, pieces, gestion). Restreindre par société = mettre le domaine sur la ligne de **chaque** groupe autorisé.
 - `env.clear()` déprécié → `env.invalidate_all()`.
 - `res.groups.users` → `user_ids` ; `category_id` → `privilege_id`.
 - Un `fields.Selection` de mois est une chaîne : `int()` avant arithmétique.
