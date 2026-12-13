@@ -4,15 +4,29 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 
 | Module | Version | Licence | Origine | Portage | Dépendances |
 |---|---|---|---|---|---|
+| `account_asset_management` | 20.0.1.0.5 | AGPL-3 | ? | ? () | account, report_xlsx_helper |
+| `account_chart_update` | 20.0.1.2.2 | AGPL-3 | ? | ? () | account |
 | `account_credit_control` | 20.0.1.0.0 | AGPL-3 | OCA/credit-control 20.0 | copie (2026-12-13) | base, account, mail |
+| `account_cutoff_base` | 20.0.1.0.1 | AGPL-3 | ? | ? () | account |
+| `account_cutoff_start_end_dates` | 20.0.1.1.0 | AGPL-3 | ? | ? () | account_cutoff_base, account_invoice_start_end_dates |
+| `account_financial_report` | 20.0.0.0.27 | AGPL-3 | ? | ? () | account, date_range, report_xlsx |
 | `account_financial_risk` | 20.0.1.0.0 | AGPL-3 | OCA/credit-control 20.0 | copie (2026-12-13) | contacts, account |
+| `account_fiscal_year` | 20.0.1.0.1 | AGPL-3 | ? | ? () | account |
+| `account_fiscal_year_closing` | 20.0.1.0.1 | AGPL-3 | ? | ? () | account |
 | `account_invoice_refund_link` | 20.0.1.0.0 | AGPL-3 | OCA/account-invoicing 20.0 | copie (2026-12-13) | account |
 | `account_invoice_start_end_dates` | 20.0.1.0.0 | LGPL-3 | OCA/account-closing 20.0 | copie (2026-12-13) | account |
 | `account_journal_restrict_mode` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
 | `account_lock_date_update` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
+| `account_mass_reconcile` | 20.0.1.0.0 | AGPL-3 | ? | ? () | account |
 | `account_move_line_tax_editable` | 20.0.1.0.1 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
+| `account_move_name_sequence` | 20.0.1.0.5 | AGPL-3 | ? | ? () | account |
+| `account_reconcile_model_oca` | 20.0.1.3.1 | LGPL-3 | ? | ? () | account |
+| `account_reconcile_oca` | 20.0.1.2.3 | AGPL-3 | ? | ? () | account_statement_base |
 | `account_statement_base` | 20.0.1.0.0 | LGPL-3 | OCA/account-reconcile 20.0 | copie (2026-12-13) | account |
 | `account_statement_import_base` | 20.0.1.0.0 | LGPL-3 | OCA/bank-statement-import 20.0 | copie (2026-12-13) | account_statement_base |
+| `account_statement_import_file` | 20.0.1.0.1 | LGPL-3 | ? | ? () | account_statement_import_base |
+| `account_statement_import_ofx` | 20.0.1.0.0 | AGPL-3 | ? | ? () | account_statement_import_file |
+| `account_statement_import_sheet_file` | 20.0.2.0.4 | AGPL-3 | ? | ? () | account_statement_import_file |
 | `account_tax_balance` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-reporting 20.0 | copie (2026-12-13) | account, date_range |
 | `account_usability` | 20.0.1.0.0 | AGPL-3 | OCA/account-financial-tools 20.0 | copie (2026-12-13) | account |
 | `agreement` | 20.0.2.2.2 | AGPL-3 | OCA/agreement porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | mail |
@@ -28,10 +42,15 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 | `dms_auto_classification` | 20.0.1.0.0 | AGPL-3 | OCA/dms 20.0 | copie (2026-12-13) | dms |
 | `dms_field` | 20.0.1.0.0 | LGPL-3 | OCA/dms 20.0 | copie (2026-12-13) | dms |
 | `fs_attachment` | 20.0.1.0.0 | AGPL-3 | OCA/storage PR 679 porté dans odoodoosys | copie odoodoosys 05/12 (2026-12-13) | fs_storage |
+| `fs_folder` | 20.0.2.0.0 | LGPL-3 | ? | ? () | fs_storage |
+| `fs_folder_webdav` | 20.0.1.0.0 | AGPL-3 | ? | ? () | fs_folder |
 | `fs_storage` | 20.0.1.0.0 | LGPL-3 | OCA/storage 20.0 | copie (2026-12-13) | base, base_sparse_field |
 | `helpdesk_mgmt` | 20.0.1.4.0 | AGPL-3 | OCA/helpdesk porté 19→20 dans odoodoosys | copie odoodoosys (2026-12-13) | mail, portal |
 | `helpdesk_mgmt_project` | 20.0.1.0.0 | AGPL-3 | OCA/helpdesk porté 19→20 dans odoodoosys | copie odoodoosys (2026-12-13) | helpdesk_mgmt, project |
 | `helpdesk_type` | 20.0.1.1.0 | AGPL-3 | OCA/helpdesk porté 19→20 dans odoodoosys | copie odoodoosys (2026-12-13) | helpdesk_mgmt |
+| `mis_builder` | 20.0.1.2.2 | AGPL-3 | OCA/mis-builder 19.0 | 19.0→20.0 (Owl 3, _read_group, ir.access.csv) (2026-12-13) | account, board, report_xlsx, date_range |
+| `mis_builder_budget` | 20.0.1.0.1 | AGPL-3 | OCA/mis-builder 19.0 | 19.0→20.0 (2026-12-13) | mis_builder, account |
+| `mis_builder_cash_flow` | 20.0.1.0.1 | AGPL-3 | OCA/account-financial-reporting 19.0 | 19.0→20.0 (2026-12-13) | mis_builder |
 | `product_contract` | 20.0.2.0.1 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | product, contract_termination, sale |
 | `project_task_default_stage` | 20.0.1.0.0 | AGPL-3 | OCA/project 20.0 | copie (2026-12-13) | project |
 | `queue_job` | 20.0.1.0.0 | LGPL-3 | OCA/queue 20.0 | copie (2026-12-13) | mail, base_sparse_field, web |
@@ -41,4 +60,4 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 | `web_environment_ribbon` | 20.0.1.0.0 | AGPL-3 | OCA/web 20.0 | copie (2026-12-13) | web |
 | `web_responsive` | 20.0.1.0.1 | LGPL-3 | OCA/web 20.0 | copie (2026-12-13) | web, web_tour, mail |
 
-36 modules.
+55 modules.
