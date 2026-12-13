@@ -51,6 +51,8 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 | `mis_builder` | 20.0.1.2.2 | AGPL-3 | OCA/mis-builder 19.0 | 19.0→20.0 (Owl 3, _read_group, ir.access.csv) (2026-12-13) | account, board, report_xlsx, date_range |
 | `mis_builder_budget` | 20.0.1.0.1 | AGPL-3 | OCA/mis-builder 19.0 | 19.0→20.0 (2026-12-13) | mis_builder, account |
 | `mis_builder_cash_flow` | 20.0.1.0.1 | AGPL-3 | OCA/account-financial-reporting 19.0 | 19.0→20.0 (2026-12-13) | mis_builder |
+| `payroll` | 20.0.1.0.2 | LGPL-3 | OCA/payroll 19.0 (branche 20.0 vide ; le payroll Doosys 18 = OCA 18.0.1.4.0 non modifié) | 19.0→20.0 (ir.access.csv, get_bool, icônes Material, congés : hr.leave.type → hr.work.entry.type, list_leaves → _leave_intervals_batch, calendar.tz supprimé, tests) (2026-12-13) | hr_holidays, mail |
+| `payroll_account` | 20.0.1.0.0 | LGPL-3 | OCA/payroll 19.0 | 19.0→20.0 (ir.access.csv, test : res.bank supprimé, account_number) (2026-12-13) | payroll, account |
 | `product_contract` | 20.0.2.0.1 | AGPL-3 | OCA/contract porté 19→20 dans odoodoosys (13/12) | copie odoodoosys (2026-12-13) | product, contract_termination, sale |
 | `project_task_default_stage` | 20.0.1.0.0 | AGPL-3 | OCA/project 20.0 | copie (2026-12-13) | project |
 | `queue_job` | 20.0.1.0.0 | LGPL-3 | OCA/queue 20.0 | copie (2026-12-13) | mail, base_sparse_field, web |
@@ -60,4 +62,4 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 | `web_environment_ribbon` | 20.0.1.0.0 | AGPL-3 | OCA/web 20.0 | copie (2026-12-13) | web |
 | `web_responsive` | 20.0.1.0.1 | LGPL-3 | OCA/web 20.0 | copie (2026-12-13) | web, web_tour, mail |
 
-55 modules.
+57 modules.

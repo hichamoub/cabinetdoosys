@@ -328,6 +328,20 @@
   "portage": "19.0→20.0",
   "version": "20.0.1.0.1"
  },
+ "payroll": {
+  "date": "2026-12-13",
+  "licence": "LGPL-3",
+  "origine": "OCA/payroll 19.0 (branche 20.0 vide ; le payroll Doosys 18 = OCA 18.0.1.4.0 non modifié)",
+  "portage": "19.0→20.0 (ir.access.csv, get_bool, icônes Material, congés : hr.leave.type → hr.work.entry.type, list_leaves → _leave_intervals_batch, calendar.tz supprimé, tests)",
+  "version": "20.0.1.0.2"
+ },
+ "payroll_account": {
+  "date": "2026-12-13",
+  "licence": "LGPL-3",
+  "origine": "OCA/payroll 19.0",
+  "portage": "19.0→20.0 (ir.access.csv, test : res.bank supprimé, account_number)",
+  "version": "20.0.1.0.0"
+ },
  "product_contract": {
   "date": "2026-12-13",
   "licence": "AGPL-3",
