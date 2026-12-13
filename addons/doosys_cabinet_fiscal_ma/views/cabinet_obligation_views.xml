@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cabinet_obligation_form_fiscal" model="ir.ui.view">
+        <field name="name">cabinet.obligation.form.fiscal</field>
+        <field name="model">cabinet.obligation</field>
+        <field name="inherit_id" ref="doosys_cabinet.view_cabinet_obligation_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_tva_declaration" type="object" class="oe_stat_button" icon="receipt_long"
+                        invisible="not tva_declaration_id">
+                    <div class="o_stat_info"><span class="o_stat_text">Déclaration TVA</span></div>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

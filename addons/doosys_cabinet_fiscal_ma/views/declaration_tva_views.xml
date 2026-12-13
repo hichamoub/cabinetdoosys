@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_declaration_tva_edi_form_cabinet" model="ir.ui.view">
+        <field name="name">declaration.tva.edi.form.cabinet</field>
+        <field name="model">declaration.tva.edi</field>
+        <field name="inherit_id" ref="declaration_tva.view_declaration_tva_edi_form"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="after">
+                <field name="cabinet_dossier_id" invisible="not cabinet_dossier_id"/>
+                <field name="cabinet_obligation_id" invisible="not cabinet_obligation_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

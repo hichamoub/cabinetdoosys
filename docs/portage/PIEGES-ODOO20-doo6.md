@@ -74,3 +74,4 @@
 - Tests de localisation : `@AccountTestInvoicingCommon.setup_country('ma')` + `setup_chart_template('ma')` sur `setUpClass` ; taxes par `env['account.chart.template'].with_company(c).ref('vat_in_20_146')` ; les taxes d'achat `l10n_ma` sont toutes `on_payment`, aucune à 0 %.
 - Paiement en test : `account.payment.register` avec `active_model/active_ids` puis `_create_payments()` ; retrouvé par `move._get_reconciled_payments()`.
 - Le conteneur ne peut pas écrire dans `/mnt/addons` (bind mount) : un script `odoo shell` écrit dans `/tmp` puis `docker cp`. Détails : `docs/portage/2026-12-13-lot5-declaration_tva.md`.
+- `ir.attachment.create({'datas': b64})` échoue (`AssertionError: _check_contents should handle that`) → passer `raw` (octets) ; une valeur `Binary` lue est un `BinaryValue` : `rec.champ.content` donne les octets.
