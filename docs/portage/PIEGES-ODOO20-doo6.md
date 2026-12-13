@@ -29,3 +29,13 @@
 - Second processus `odoo` dans le conteneur : `--no-http` (le port 8069 est pris ; le bruit `Address already in use` reste sans effet).
 - `drop database … with (force)` : le serveur web garde des sessions sur une base visitée.
 - `--with-demo` obligatoire pour charger les données de démo (défaut = sans démo depuis Odoo 19).
+
+## Complément (portage account_financial_report)
+- **`account.group` supprimé** : hiérarchie = `account.account.parent_id`, `parent_path`, `parent_ids` (inclut le compte), `code_path`/`name_path`. Tout code OCA sur `account.group`, `code_prefix_start/end`, `compute_account_ids` est à réécrire.
+- **QWeb `t-call`** : un `<t t-set>` dans le corps n'atteint plus le gabarit appelé (rendu paresseux) → variables en attributs `<t t-call="x" var="expr"/>`. Les tests OCA n'attrapent pas ce cas : **toujours rendre PDF/HTML** lors d'un portage.
+- Gabarits QWeb en base : une modification XML exige `-u module`.
+- `_sql_constraints` (liste) ignoré silencieusement → `models.Constraint(...)`.
+- `formatted_read_group` existe encore (hérité via `web/models/models.py`) ; `_read_group` reste préférable.
+- Processus odoo secondaire : `--no-http` ne suffit pas toujours → `--http-port=8569 --gevent-port=8572` ; le résumé des tests est en INFO (`--log-level=info` pour le voir).
+- `ir.attachment.raw` d'un bundle = `LocalBinaryFile` → `bytes(raw)`.
+- `pg_terminate_backend` avant `drop database` (connexions poolées du serveur principal).

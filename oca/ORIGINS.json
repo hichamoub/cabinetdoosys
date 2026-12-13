@@ -6,6 +6,13 @@
   "portage": "copie",
   "version": "20.0.1.0.0"
  },
+ "account_financial_report": {
+  "date": "2026-12-13",
+  "licence": "AGPL-3",
+  "origine": "OCA/account-financial-reporting 19.0",
+  "portage": "19.0→20.0 (account.group → account.account.parent_id, t-call QWeb, Owl 3)",
+  "version": "20.0.0.0.27"
+ },
  "account_financial_risk": {
   "date": "2026-12-13",
   "licence": "AGPL-3",

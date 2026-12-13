@@ -9,7 +9,7 @@ Généré par `scripts/oca_sources.py` depuis `oca/ORIGINS.json`. Chaque module 
 | `account_credit_control` | 20.0.1.0.0 | AGPL-3 | OCA/credit-control 20.0 | copie (2026-12-13) | base, account, mail |
 | `account_cutoff_base` | 20.0.1.0.1 | AGPL-3 | ? | ? () | account |
 | `account_cutoff_start_end_dates` | 20.0.1.1.0 | AGPL-3 | ? | ? () | account_cutoff_base, account_invoice_start_end_dates |
-| `account_financial_report` | 20.0.0.0.27 | AGPL-3 | ? | ? () | account, date_range, report_xlsx |
+| `account_financial_report` | 20.0.0.0.27 | AGPL-3 | OCA/account-financial-reporting 19.0 | 19.0→20.0 (account.group → account.account.parent_id, t-call QWeb, Owl 3) (2026-12-13) | account, date_range, report_xlsx |
 | `account_financial_risk` | 20.0.1.0.0 | AGPL-3 | OCA/credit-control 20.0 | copie (2026-12-13) | contacts, account |
 | `account_fiscal_year` | 20.0.1.0.1 | AGPL-3 | ? | ? () | account |
 | `account_fiscal_year_closing` | 20.0.1.0.1 | AGPL-3 | ? | ? () | account |
