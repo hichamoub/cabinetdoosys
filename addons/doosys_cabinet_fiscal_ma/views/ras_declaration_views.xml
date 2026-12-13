@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ras_declaration_form_cabinet" model="ir.ui.view">
+        <field name="name">ras.declaration.form.cabinet</field>
+        <field name="model">ras.declaration</field>
+        <field name="inherit_id" ref="ras_declaration.view_ras_declaration_form"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="after">
+                <field name="cabinet_dossier_id" invisible="not cabinet_dossier_id"/>
+                <field name="cabinet_obligation_id" invisible="not cabinet_obligation_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -10,6 +10,10 @@
                         invisible="not tva_declaration_id">
                     <div class="o_stat_info"><span class="o_stat_text">Déclaration TVA</span></div>
                 </button>
+                <button name="action_view_ras_declarations" type="object" class="oe_stat_button" icon="receipt_long"
+                        invisible="not ras_declaration_count">
+                    <field name="ras_declaration_count" widget="statinfo" string="Déclarations RAS"/>
+                </button>
             </div>
         </field>
     </record>

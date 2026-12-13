@@ -15,11 +15,12 @@ Doosys Cabinet — fiscal Maroc
     'author': 'Doosys',
     'website': 'https://doo6.ma',
     'license': 'AGPL-3',
-    'depends': ['doosys_cabinet', 'declaration_tva'],
+    'depends': ['doosys_cabinet', 'declaration_tva', 'ras_declaration'],
     'data': [
         'data/cabinet_obligation_type_data.xml',
         'views/cabinet_obligation_views.xml',
         'views/declaration_tva_views.xml',
+        'views/ras_declaration_views.xml',
     ],
     'installable': True,
     'auto_install': True,

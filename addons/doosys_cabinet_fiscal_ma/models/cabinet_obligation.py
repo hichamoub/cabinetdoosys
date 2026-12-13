@@ -7,11 +7,15 @@ class CabinetObligation(models.Model):
 
     tva_declaration_id = fields.Many2one('declaration.tva.edi', string="Déclaration TVA", readonly=True, copy=False)
     tva_declaration_count = fields.Integer(compute='_compute_declaration_counts')
+    ras_declaration_ids = fields.Many2many('ras.declaration', 'cabinet_obligation_ras_declaration_rel', 'obligation_id',
+                                           'declaration_id', string="Déclarations RAS", readonly=True, copy=False)
+    ras_declaration_count = fields.Integer(compute='_compute_declaration_counts')
 
-    @api.depends('tva_declaration_id')
+    @api.depends('tva_declaration_id', 'ras_declaration_ids')
     def _compute_declaration_counts(self):
         for obl in self:
             obl.tva_declaration_count = 1 if obl.tva_declaration_id else 0
+            obl.ras_declaration_count = len(obl.ras_declaration_ids)
 
     def _attach_declaration_file(self, filename, content, mimetype='application/octet-stream'):
         """Attache un fichier produit par un assistant à l'obligation (visible au portail) et la passe « En cours »."""
@@ -33,3 +37,9 @@ class CabinetObligation(models.Model):
             'type': 'ir.actions.act_window', 'res_model': 'declaration.tva.edi', 'res_id': self.tva_declaration_id.id,
             'views': [(False, 'form')], 'target': 'current', 'name': _("Déclaration TVA"),
         }
+
+    def action_view_ras_declarations(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window']._for_xml_id('ras_declaration.action_ras_declaration')
+        action['domain'] = [('id', 'in', self.ras_declaration_ids.ids)]
+        return action
