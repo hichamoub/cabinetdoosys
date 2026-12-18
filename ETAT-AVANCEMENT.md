@@ -171,3 +171,15 @@ curl -s http://127.0.0.1:8121/health ; curl -s http://127.0.0.1:8120/health
   `extension.yml` (RAM VPS limite : ~2,2 Go disponibles ; une 2e base dans la même pile reproduit la mécanique).
 - Autre session Claude : lot 5 identifiants (350d74d) et **lot 8 paie** (1f6cebd, 1703f03) poussés ; `doosys_cabinet` mis à jour sur
   cab_demo et cab_test (doosys_ma_identifiers installé). Reste pour le lot 8 : Tower (maître).
+
+## 2026-12-18 — pile demo déplacée de 141.95 vers doo6 (158.69.27.163)
+
+- Code, `.env`, images `doo6/*:dev`, bases (`demo`, `cab_demo`, `cab_test`, `nextcloud`) et volumes (`odoo-data`, `nc-data`) copiés ;
+  contrôles : mêmes nombres de modules, connexion admin cab_demo/cab_test, pièce jointe téléchargée, Nextcloud `files:scan` sans erreur,
+  services IA `/health` ok. Pile supprimée du 141 (accès Tailscale 10169 retiré).
+- Accès : https://demo.doo6.ma (sélecteur de base ; `web.base.url` = cette URL, gelée) et https://nc.demo.doo6.ma. Détails, sauvegarde
+  et Tower : `deploy/README.md` § Production.
+- Pièges de restauration : créer `unaccent` et `pg_trgm` puis `ALTER FUNCTION public.unaccent(text) IMMUTABLE` AVANT `pg_restore`
+  (sinon les index de recherche échouent) ; ne pas utiliser `--no-owner` pour `nextcloud` (tables au rôle `oc_admin`).
+- Constat (déjà vrai sur le 141) : aucun `fs.storage` dans les 3 bases et l'utilisateur Nextcloud `odoo` (`NEXTCLOUD_ODOO_USER`)
+  n'existe pas → l'archivage des pièces dans Nextcloud n'est pas en service sur cette pile.

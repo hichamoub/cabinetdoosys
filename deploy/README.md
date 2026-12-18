@@ -44,7 +44,12 @@ L'image Odoo rend sa configuration au démarrage depuis `odoo.conf.tpl` et l'env
 - Secrets : uniquement dans `deploy/stacks/<nom>/.env` (mode 600). Clés LLM et jeton Telegram : ceux du cabinet.
 - Sauvegardes et déplacement de pile : plans de vol Cetmix Tower (lot 8). En attendant : `docker compose ... exec db pg_dumpall`
   + volumes `odoo-data`, `nc-data`.
-- Le VPS de développement actuel ne peut pas héberger Traefik (80/443 occupés par Nextcloud AIO) : accès local par ports.
+- Hôte actuel (depuis le 2026-12-18) : doo6, 158.69.27.163, `/root/cabinetdoosys`. Pas de Traefik : le Nginx Proxy Manager de l'hôte
+  (conteneur `nginx`, branché sur `doo6-net`) publie `https://demo.doo6.ma` → `doo6-demo-odoo:8069` et `https://nc.demo.doo6.ma`
+  → `doo6-demo-nextcloud:80` (confs custom `proxy_host/doo6-demo.doo6.ma.conf` et `doo6-nc.demo.doo6.ma.conf`, gestionnaire de bases bloqué).
+- Sauvegarde : `deploy/scripts/backup-stack.sh <pile> [dossier] [jours]` (dump -Fc par base, rôles, volumes, SHA256SUMS ; rétention 7 j).
+- Cetmix Tower (cetmix18) : Jet Template `doo6_cabinet_stack` « doo6 - Pile cabinet » (Démarrer / Arrêter / Redémarrer / Sauvegarder /
+  État), Jet `doo6_demo` (variable `doo6_stack=demo`), sauvegarde quotidienne 03:30 UTC dans `/root/backups/doo6/`.
 
 ## Santé
 - Odoo : `GET /web/database/selector` (200). Nextcloud : `GET /status.php`. ocr : `GET :8020/health`. mcp : `GET :8021/health`.
